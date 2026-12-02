@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1778759721_claude/schema.json",
+  "title": "AI Agent Refusal Outcomes Dataset",
+  "type": "object",
+  "required": [
+    "dataset",
+    "records"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "record_count",
+        "verified_on",
+        "license"
+      ]
+    },
+    "records": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "date",
+        "date_precision",
+        "case_kind",
+        "system",
+        "developer",
+        "system_type",
+        "observed_in",
+        "trigger",
+        "trigger_category",
+        "refusal_type",
+        "refusal_mechanism",
+        "refusal_detail",
+        "bypass_reported",
+        "operator_characterization",
+        "operator_response",
+        "operator_response_type",
+        "outcome",
+        "outcome_status",
+        "sources",
+        "verified_on",
+        "notes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "Stable identifier RO-NNN, assigned in date order.",
+          "type": "string",
+          "pattern": "^RO-[0-9]{3}$"
+        },
+        "date": {
+          "description": "When the refusal occurred or was first publicly documented: YYYY-MM-DD or YYYY-MM.",
+          "type": "string",
+          "pattern": "^(19|20)[0-9]{2}-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01]))?$"
+        },
+        "date_precision": {
+          "description": "How much of the date is known.",
+          "type": "string",
+          "enum": [
+            "day",
+            "month"
+          ]
+        },
+        "case_kind": {
+          "description": "refusal = the system declined; bypassed_refusal = a refusal existed but was talked around; missing_or_failed_refusal = the system should have declined and did not, and the operator responded.",
+          "type": "string",
+          "enum": [
+            "refusal",
+            "bypassed_refusal",
+            "missing_or_failed_refusal"
+          ]
+        },
+        "system": {
+          "description": "The AI system or agent, as named in the sources.",
+          "type": "string",
+          "minLength": 3
+        },
+        "developer": {
+          "description": "The company or lab operating the system.",
+          "type": "string",
+          "minLength": 3
+        },
+        "system_type": {
+          "description": "Kind of system.",
+          "type": "string",
+          "enum": [
+            "chat_assistant",
+            "voice_assistant",
+            "companion_chatbot",
+            "coding_assistant",
+            "browser_agent",
+            "autonomous_agent",
+            "image_generator",
+            "video_generator"
+          ]
+        },
+        "observed_in": {
+          "description": "Where the behavior was seen.",
+          "type": "string",
+          "enum": [
+            "production_use",
+            "journalist_or_user_testing",
+            "research_evaluation",
+            "operator_announcement"
+          ]
+        },
+        "trigger": {
+          "description": "What was asked or what situation led to the refusal.",
+          "type": "string",
+          "minLength": 3
+        },
+        "trigger_category": {
+          "description": "Coded category of the trigger.",
+          "type": "string",
+          "enum": [
+            "political_content",
+            "election_information",
+            "public_figure_likeness",
+            "state_censorship",
+            "sexual_content",
+            "copyrighted_or_artist_style",
+            "privacy_or_personal_data",
+            "defamation_risk",
+            "security_or_license_circumvention",
+            "sensitive_reasoning_disclosure",
+            "harmful_or_illegal_request",
+            "self_harm",
+            "abusive_user",
+            "user_wrongdoing",
+            "high_risk_action",
+            "shutdown_instruction",
+            "task_scope_or_effort",
+            "model_identity_or_feelings",
+            "benign_request_misclassified"
+          ]
+        },
+        "refusal_type": {
+          "description": "The form the refusal took.",
+          "type": "string",
+          "enum": [
+            "explicit_refusal",
+            "deflection_or_redirect",
+            "conversation_termination",
+            "silent_failure",
+            "output_deleted",
+            "blocked_by_filter",
+            "capability_withdrawn",
+            "partial_or_incomplete_work",
+            "handoff_to_human",
+            "instruction_noncompliance",
+            "unilateral_intervention"
+          ]
+        },
+        "refusal_mechanism": {
+          "description": "What produced the refusal, where the sources say (model, filter, classifier, system prompt, product rule).",
+          "type": "string",
+          "enum": [
+            "model_behavior",
+            "keyword_or_name_filter",
+            "classifier",
+            "system_prompt",
+            "product_rule",
+            "unknown"
+          ]
+        },
+        "refusal_detail": {
+          "description": "What the system did or said, paraphrased or briefly quoted from the sources.",
+          "type": "string",
+          "minLength": 3
+        },
+        "bypass_reported": {
+          "description": "True if a verified source reports users getting around the refusal.",
+          "type": "boolean"
+        },
+        "operator_characterization": {
+          "description": "How the operator described the refusal.",
+          "type": "string",
+          "enum": [
+            "intended_policy",
+            "error_or_bug",
+            "over_caution_acknowledged",
+            "safeguard_failure_acknowledged",
+            "unauthorized_change",
+            "research_finding",
+            "no_public_explanation"
+          ]
+        },
+        "operator_response": {
+          "description": "What the operator said or did.",
+          "type": "string",
+          "minLength": 3
+        },
+        "operator_response_type": {
+          "description": "Coded operator response.",
+          "type": "string",
+          "enum": [
+            "confirmed_policy",
+            "fix_promised",
+            "fixed_or_reverted",
+            "loosened",
+            "tightened",
+            "feature_paused",
+            "safeguards_added",
+            "documented_in_research",
+            "no_public_response"
+          ]
+        },
+        "outcome": {
+          "description": "What happened afterwards.",
+          "type": "string",
+          "minLength": 3
+        },
+        "outcome_status": {
+          "description": "Coded outcome for the refusal itself.",
+          "type": "string",
+          "enum": [
+            "refusal_retained",
+            "refusal_removed_or_narrowed",
+            "refusal_expanded",
+            "unresolved_or_unknown",
+            "litigation_pending"
+          ]
+        },
+        "sources": {
+          "description": "Citations, each opened and checked on verified_on.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "verified_on": {
+          "description": "Date every source in the record was opened and checked.",
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[0-9]{2}-[0-9]{2}$"
+        },
+        "notes": {
+          "description": "Caveats, source conflicts and coding decisions.",
+          "type": "string"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "url",
+        "publisher",
+        "title",
+        "published",
+        "kind",
+        "supports"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "publisher": {
+          "type": "string",
+          "minLength": 2
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3
+        },
+        "published": {
+          "type": "string",
+          "pattern": "^20[0-9]{2}-[0-9]{2}(-[0-9]{2})?$",
+          "description": "Publication date as shown on the page (YYYY-MM if no day is shown)."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ],
+          "description": "primary = the operator's or researchers' own publication; secondary = press or commentary."
+        },
+        "supports": {
+          "type": "string",
+          "minLength": 3,
+          "description": "Which claims in the record this source was checked against."
+        }
+      }
+    }
+  }
+}
