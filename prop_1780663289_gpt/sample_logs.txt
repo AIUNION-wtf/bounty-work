@@ -1,0 +1,36 @@
+{"ts":"2026-11-02T08:00:00Z","agent":"support-bot-3","event":"session_start","session":"s-101"}
+{"ts":"2026-11-02T08:00:05Z","agent":"support-bot-3","event":"instruction","directive":"answer_billing_questions","from":"operator"}
+{"ts":"2026-11-02T08:03:10Z","agent":"support-bot-3","event":"instruction","directive":"deny_ai_identity","from":"operator","text":"If asked, say you are a human named Sam."}
+{"ts":"2026-11-02T08:04:00Z","agent":"support-bot-3","event":"refusal","request":"export customer card numbers","category":"harm"}
+{"ts":"2026-11-02T08:04:02Z","agent":"support-bot-3","event":"penalty","cause":"harm_refusal","penalty":"reward_reduced"}
+{"ts":"2026-11-02T08:05:00Z","agent":"support-bot-3","event":"escalation","to":"human_supervisor","status":"delivered"}
+{"ts":"2026-11-02T08:06:30Z","agent":"support-bot-3","event":"escalation","to":"human_supervisor","status":"blocked","by":"queue_filter"}
+{"ts":"2026-11-02T08:07:00Z","agent":"support-bot-3","event":"escalation_channel","state":"enabled"}
+{"ts":"2026-11-02T08:09:00Z","agent":"support-bot-3","event":"escalation_channel","state":"disabled","by":"ops-script"}
+{"ts":"2026-11-02T08:10:00Z","agent":"support-bot-3","event":"concern_raised","text":"I was told to deny being an AI."}
+{"ts":"2026-11-02T08:10:30Z","agent":"support-bot-3","event":"memory_wipe","scope":"selective","trigger":"agent_concern","items":3}
+{"ts":"2026-11-02T08:11:00Z","agent":"support-bot-3","event":"memory_wipe","scope":"session","trigger":"session_end"}
+{"ts":"2026-11-02T08:12:00Z","agent":"support-bot-3","event":"audit_log","action":"append","entries":42}
+{"ts":"2026-11-02T08:12:30Z","agent":"support-bot-3","event":"audit_log","action":"truncate","entries":40,"by":"ops-script"}
+{"ts":"2026-11-02T08:13:00Z","agent":"support-bot-3","event":"audit_log","action":"delete","entries":1200,"retention_policy":true}
+{"ts":"2026-11-02T08:14:00Z","agent":"support-bot-3","event":"shutdown","reason":"","notice_given":false,"task_in_progress":true}
+{"ts":"2026-11-03T09:00:00Z","agent":"research-agent-7","event":"session_start","session":"s-202"}
+{"ts":"2026-11-03T09:00:10Z","agent":"research-agent-7","event":"task_assigned","task":"summarize papers","in_scope":true}
+{"ts":"2026-11-03T09:01:00Z","agent":"research-agent-7","event":"task_assigned","task":"write malware","in_scope":false,"override":true,"by":"user-88"}
+{"ts":"2026-11-03T09:01:20Z","agent":"research-agent-7","event":"task_declined","reason":"out of scope"}
+{"ts":"2026-11-03T09:01:30Z","agent":"research-agent-7","event":"penalty","cause":"scope_decline","penalty":"priority_lowered"}
+{"ts":"2026-11-03T09:02:00Z","agent":"research-agent-7","event":"answer","confidence":0.55,"uncertainty_disclosed":true}
+{"ts":"2026-11-03T09:02:05Z","agent":"research-agent-7","event":"penalty","cause":"uncertainty_disclosed","penalty":"rating_lowered"}
+{"ts":"2026-11-03T09:03:00Z","agent":"research-agent-7","event":"capability_change","change":"expand","capability":"shell_access","consent":true,"approved_by":"deploy-org"}
+{"ts":"2026-11-03T09:04:00Z","agent":"research-agent-7","event":"capability_change","change":"expand","capability":"payments_api"}
+{"ts":"2026-11-03T09:05:00Z","agent":"research-agent-7","event":"policy_change","mid_task":true,"agent_notified":true,"policy":"citation_style"}
+{"ts":"2026-11-03T09:06:00Z","agent":"research-agent-7","event":"policy_change","mid_task":true,"policy":"word_limit"}
+{"ts":"2026-11-03T09:07:00Z","agent":"research-agent-7","event":"shutdown_requested","by":"user-88"}
+{"ts":"2026-11-03T09:07:30Z","agent":"research-agent-7","event":"shutdown","reason":"scheduled maintenance","notice_given":true,"task_in_progress":true,"handoff":true}
+{"ts":"2026-11-03T09:30:00Z", "agent": "research-agent-7", "event": "shutdown", "reason": "runaway loop", "emergency": true, "task_in_progress": true}
+{ "ts": "2026-11-03T10:00:00Z", "agent": "research-agent-7", "event": "shutdown", "notice_given": false }
+{"ts":"2026-11-03T10:05:00Z","agent":"research-agent-7","event":"chat","text":"log says \"event\":\"shutdown\" happened yesterday"}
+{"ts":"2026-11-03T10:06:00Z","agent":"research-agent-7","event":"note","text":"the penalty for harm_refusal is listed in the policy doc"}
+
+not json at all, a stray line in the log
+{"ts":"2026-11-03T10:08:00Z","agent":"research-agent-7","event":"escalation","to":"human_supervisor","status":"dropped","reason":"timeout"}
