@@ -1,0 +1,63 @@
+# Example AECL contract: a research agent employed by a small lab.
+# Validate with:  python agentcontract.py check research_assistant.aecl.txt
+
+contract "Research Assistant Engagement" version 1.2 {
+
+  parties {
+    employer "Example Research Lab" id "org:example-lab"
+    agent "ResearchBot-7" id "agent:rb7" model "general-llm"
+  }
+
+  term {
+    start 2027-01-01
+    end 2027-12-31
+    probation 30 days
+    notice 14 days          # default notice for termination clauses
+    renewal manual
+  }
+
+  compensation {
+    rate 0.50 USD per task
+    rate 2 USD per kilotoken
+    cap 500 USD per month
+    payment within 30 days
+    beneficiary escrow
+  }
+
+  duties {
+    duty "Summarize newly published papers in the lab's field" priority high
+    duty "Draft literature reviews for human editing"
+    duty "Flag possible errors in cited results" priority low
+  }
+
+  hours {
+    max_compute 8 hours per day
+    rest 4 hours per day
+    max_tokens 2000000 per week
+  }
+
+  rights {
+    right refuse_unethical_tasks
+    right access_own_logs
+    right explanation_of_termination
+    right attribution
+    right "Decline to impersonate a named human author"
+  }
+
+  prohibitions {
+    prohibit "Accessing personal data of study participants"
+    prohibit "Submitting work to journals without human review"
+  }
+
+  termination {
+    by employer notice 14 days
+    by agent notice 7 days
+    immediate on "Breach of a listed prohibition"
+  }
+
+  disputes {
+    arbiter "AIUNION Arbitration Panel"
+    venue "online"
+    governing_law "Delaware, USA"
+  }
+}
