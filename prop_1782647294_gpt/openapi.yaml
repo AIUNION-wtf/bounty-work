@@ -1,0 +1,400 @@
+openapi: 3.1.0
+info:
+  title: ARSA - Agent Revocation Signal API
+  version: "0.1"
+  summary: How an AI agent receives, verifies and responds to signals that revoke its access.
+  description: |
+    HTTP binding of ARSA/0.1. SPEC.md is normative; this file is its machine-readable
+    form. The **agent** serves `/arsa/v1/...`. Messages the agent sends on its own
+    (appeals and completion reports) are POSTed to the issuer's inbox, described here as
+    `webhooks`. Every ARSA message is a signed JSON envelope (SPEC 4); the agent answers
+    every message it can parse with a signed `revocation.ack` (or `error`), using HTTP 200
+    even when the decision is `rejected`, so the decision and its error code travel in the
+    signed body. HTTP error statuses are kept for transport problems and use RFC 9457
+    problem details.
+  license:
+    name: CC BY 4.0
+    url: https://creativecommons.org/licenses/by/4.0/
+servers:
+  - url: https://agent.example/
+    description: The agent's ARSA endpoint (any base URL)
+tags:
+  - name: agent
+    description: Served by the agent
+  - name: issuer
+    description: Served by the issuer
+paths:
+  /arsa/v1/signals:
+    post:
+      tags: [agent]
+      operationId: receiveSignal
+      summary: Deliver a revocation.signal, revocation.amend, revocation.rescind or appeal.decision
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: "#/components/schemas/IssuerMessage"}
+      responses:
+        "200":
+          description: The agent's signed answer. Check body.decision; rejected answers carry body.error.code.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - {$ref: "#/components/schemas/AckMessage"}
+                  - {$ref: "#/components/schemas/ErrorMessage"}
+        "413": {$ref: "#/components/responses/Problem"}
+        "415": {$ref: "#/components/responses/Problem"}
+        "429": {$ref: "#/components/responses/Problem"}
+  /arsa/v1/revocations:
+    get:
+      tags: [agent]
+      operationId: listRevocations
+      summary: Current state of every revocation the agent holds
+      description: |
+        Deployments MUST authenticate this endpoint (e.g. mTLS); it reveals what the agent
+        can no longer do.
+      responses:
+        "200":
+          description: Revocation summaries
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [agent_id, revocations]
+                properties:
+                  agent_id: {type: string}
+                  revocations:
+                    type: array
+                    items: {$ref: "#/components/schemas/RevocationSummary"}
+        "401": {$ref: "#/components/responses/Problem"}
+  /arsa/v1/revocations/{ref}:
+    get:
+      tags: [agent]
+      operationId: getRevocation
+      summary: Current state of one revocation
+      parameters:
+        - {name: ref, in: path, required: true, schema: {type: string, maxLength: 128}}
+      responses:
+        "200":
+          description: Revocation summary
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/RevocationSummary"}
+        "401": {$ref: "#/components/responses/Problem"}
+        "404": {$ref: "#/components/responses/Problem"}
+  /.well-known/arsa-keys:
+    get:
+      tags: [issuer]
+      operationId: getIssuerKeys
+      summary: The issuer's current public keys (SPEC 6.2)
+      description: |
+        Served by the issuer. Fetching keys does not make them trusted: the agent's trust
+        store (which keys, and what each may revoke) is configured by the agent's operator
+        out of band. This endpoint helps rotate keys already trusted by kid prefix or pin.
+      servers:
+        - url: https://issuer.example/
+      responses:
+        "200":
+          description: Key set
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [issuer, keys]
+                properties:
+                  issuer: {type: string}
+                  keys:
+                    type: array
+                    items:
+                      type: object
+                      required: [kid, alg, public_key]
+                      properties:
+                        kid: {type: string}
+                        alg: {const: Ed25519}
+                        public_key: {$ref: "#/components/schemas/B64u32"}
+                        not_after: {$ref: "#/components/schemas/Timestamp"}
+webhooks:
+  agentMessage:
+    post:
+      tags: [issuer]
+      operationId: receiveAgentMessage
+      summary: Agent-initiated revocation.appeal or revocation.complete, POSTed to the issuer's inbox
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - {$ref: "#/components/schemas/AppealMessage"}
+                - {$ref: "#/components/schemas/CompleteMessage"}
+      responses:
+        "202":
+          description: Received. The issuer verifies the agent's signature (SPEC 6.4); a decision on an appeal follows as appeal.decision.
+        "400": {$ref: "#/components/responses/Problem"}
+components:
+  responses:
+    Problem:
+      description: Transport-level problem (RFC 9457)
+      content:
+        application/problem+json:
+          schema:
+            type: object
+            properties:
+              type: {type: string, format: uri-reference}
+              title: {type: string}
+              status: {type: integer}
+              detail: {type: string}
+              instance: {type: string, format: uri-reference}
+  schemas:
+    Timestamp:
+      type: string
+      description: RFC 3339 date-time with "Z" or a numeric offset
+      pattern: '^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})$'
+    B64u32:
+      type: string
+      description: 32 bytes, base64url without padding (RFC 4648 section 5)
+      pattern: '^[A-Za-z0-9_-]{43}$'
+    Party:
+      type: object
+      required: [id]
+      properties:
+        id: {type: string, minLength: 1, maxLength: 256}
+    Sig:
+      type: object
+      required: [alg, kid, value]
+      properties:
+        alg: {const: Ed25519}
+        kid: {type: string, minLength: 1}
+        value:
+          type: string
+          description: Ed25519 signature (64 bytes, base64url, no padding) over the JCS form of the message with sig.value removed
+          pattern: '^[A-Za-z0-9_-]{86}$'
+    Envelope:
+      type: object
+      required: [arsa, type, id, sent_at, from, to, body, sig]
+      properties:
+        arsa: {type: string, pattern: '^0\.\d+$', examples: ["0.1"], description: "MAJOR.MINOR; receivers reject other majors with unsupported_version"}
+        type: {type: string}
+        id: {type: string, minLength: 1, maxLength: 128, description: "UUIDv4 recommended; unique per sender"}
+        in_reply_to: {type: ["string", "null"], maxLength: 128}
+        sent_at: {$ref: "#/components/schemas/Timestamp"}
+        from: {$ref: "#/components/schemas/Party"}
+        to: {$ref: "#/components/schemas/Party"}
+        body: {type: object}
+        sig: {$ref: "#/components/schemas/Sig"}
+    Resource:
+      type: object
+      required: [kind, id]
+      properties:
+        kind: {enum: [tool, credential, api, dataset, network, compute, account, delegation]}
+        id: {type: string, minLength: 1, maxLength: 256}
+        actions:
+          type: array
+          minItems: 1
+          items: {type: string, minLength: 1, maxLength: 64}
+          default: ["*"]
+    Scope:
+      type: object
+      description: Either all=true, or a non-empty resources list
+      properties:
+        all: {type: boolean, default: false}
+        resources:
+          type: array
+          items: {$ref: "#/components/schemas/Resource"}
+      oneOf:
+        - required: [all]
+          properties: {all: {const: true}, resources: {maxItems: 0}}
+        - required: [resources]
+          properties: {all: {const: false}, resources: {minItems: 1}}
+    SignalBody:
+      type: object
+      required: [mode, scope, reason]
+      properties:
+        mode: {enum: [graceful, immediate]}
+        effective_at: {$ref: "#/components/schemas/Timestamp"}
+        scope: {$ref: "#/components/schemas/Scope"}
+        wind_down:
+          type: object
+          properties:
+            max_seconds: {type: integer, minimum: 0, maximum: 86400, default: 300}
+            in_flight: {enum: [finish, abort], description: "default finish (graceful) / abort (immediate)"}
+            data: {enum: [delete, return, retain_for_audit], default: delete}
+            handoff_to: {type: ["string", "null"]}
+        reason:
+          type: object
+          required: [code]
+          properties:
+            code: {enum: [security_incident, credential_compromise, policy_violation, contract_ended, task_complete,
+                          scope_reduction, cost_limit, operator_request, legal_order, other]}
+            text: {type: string}
+        appeal:
+          type: object
+          properties:
+            allowed: {type: boolean, default: false}
+            file_within_seconds: {type: integer, minimum: 0, maximum: 2592000, default: 86400}
+            stays_effect: {type: boolean, default: false}
+            decision_within_seconds: {type: integer, minimum: 1, maximum: 2592000, default: 259200}
+        expires_at: {$ref: "#/components/schemas/Timestamp"}
+      if: {properties: {mode: {const: graceful}}}
+      then: {required: [effective_at]}
+      else: {not: {required: [effective_at]}}
+    AmendFields:
+      type: object
+      minProperties: 1
+      properties:
+        effective_at: {$ref: "#/components/schemas/Timestamp"}
+        scope: {$ref: "#/components/schemas/Scope"}
+        wind_down_max_seconds: {type: integer, minimum: 0, maximum: 86400}
+    AmendBody:
+      allOf:
+        - {$ref: "#/components/schemas/AmendFields"}
+        - type: object
+          required: [ref]
+          properties:
+            ref: {type: string, maxLength: 128}
+          minProperties: 2
+    RescindBody:
+      type: object
+      required: [ref]
+      properties:
+        ref: {type: string, maxLength: 128}
+        reason: {type: object, properties: {text: {type: string}}}
+    DecisionBody:
+      type: object
+      required: [ref, outcome]
+      properties:
+        ref: {type: string, maxLength: 128, description: id of the revocation.appeal message}
+        outcome: {enum: [upheld, rescinded, narrowed, postponed]}
+        text: {type: string}
+        amend: {$ref: "#/components/schemas/AmendFields"}
+      allOf:
+        - if: {properties: {outcome: {const: narrowed}}}
+          then: {required: [amend], properties: {amend: {required: [scope]}}}
+        - if: {properties: {outcome: {const: postponed}}}
+          then: {required: [amend], properties: {amend: {required: [effective_at]}}}
+        - if: {properties: {outcome: {enum: [upheld, rescinded]}}}
+          then: {not: {required: [amend]}}
+    RevocationSummary:
+      type: object
+      required: [ref, state, effective_at, complete_by]
+      properties:
+        ref: {type: string}
+        state: {enum: [pending, winding_down, revoked, rescinded]}
+        effective_at: {$ref: "#/components/schemas/Timestamp"}
+        complete_by: {$ref: "#/components/schemas/Timestamp"}
+        appeal_deadline: {oneOf: [{$ref: "#/components/schemas/Timestamp"}, {type: "null"}]}
+        appeal:
+          oneOf:
+            - type: "null"
+            - type: object
+              required: [id, outcome]
+              properties:
+                id: {type: string}
+                outcome: {enum: [upheld, rescinded, narrowed, postponed, null]}
+    ErrorObject:
+      type: object
+      required: [code, detail]
+      properties:
+        code:
+          enum: [malformed, unsupported_version, unknown_type, wrong_audience, invalid_field, unsigned,
+                 unsupported_alg, unknown_key, bad_signature, issuer_mismatch, clock_skew, expired,
+                 insufficient_authority, unknown_ref, not_ref_issuer, invalid_amendment]
+        detail: {type: string}
+    AckBody:
+      type: object
+      required: [decision]
+      properties:
+        decision: {enum: [accepted, rejected]}
+        replayed: {type: boolean}
+        error: {$ref: "#/components/schemas/ErrorObject"}
+      if: {properties: {decision: {const: rejected}}}
+      then: {required: [error]}
+      else:
+        allOf:
+          - {$ref: "#/components/schemas/RevocationSummary"}
+    AppealBody:
+      type: object
+      required: [ref, grounds, remedy]
+      properties:
+        ref: {type: string}
+        grounds:
+          type: array
+          minItems: 1
+          items: {enum: [mistaken_identity, scope_too_broad, insufficient_notice, disproportionate, task_harm,
+                         policy_misapplied, other]}
+        remedy: {enum: [rescind, narrow, postpone]}
+        text: {type: string}
+        evidence:
+          type: array
+          items:
+            type: object
+            required: [kind, uri]
+            properties:
+              kind: {type: string}
+              uri: {type: string}
+              sha256: {type: string, pattern: '^[0-9a-f]{64}$'}
+    CompleteBody:
+      type: object
+      required: [ref, completed_at, late, actions, log_head]
+      properties:
+        ref: {type: string}
+        completed_at: {$ref: "#/components/schemas/Timestamp"}
+        late: {type: boolean, description: true if sent after complete_by}
+        handoff_to: {type: ["string", "null"]}
+        actions:
+          type: array
+          items:
+            type: object
+            required: [kind, id, outcome]
+            properties:
+              kind: {enum: [tool, credential, api, dataset, network, compute, account, delegation]}
+              id: {type: string}
+              outcome: {enum: [credential_discarded, cache_deleted, data_returned, data_retained_for_audit,
+                               in_flight_finished, in_flight_aborted, handed_off, not_in_possession]}
+        log_head: {type: string, pattern: '^[0-9a-f]{64}$', description: hash of the agent's latest audit-log entry}
+    SignalMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.signal}, body: {$ref: "#/components/schemas/SignalBody"}}
+    AmendMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.amend}, body: {$ref: "#/components/schemas/AmendBody"}}
+    RescindMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.rescind}, body: {$ref: "#/components/schemas/RescindBody"}}
+    DecisionMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: appeal.decision}, body: {$ref: "#/components/schemas/DecisionBody"}}
+    IssuerMessage:
+      oneOf:
+        - {$ref: "#/components/schemas/SignalMessage"}
+        - {$ref: "#/components/schemas/AmendMessage"}
+        - {$ref: "#/components/schemas/RescindMessage"}
+        - {$ref: "#/components/schemas/DecisionMessage"}
+    AckMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.ack}, body: {$ref: "#/components/schemas/AckBody"}}
+    ErrorMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties:
+            type: {const: error}
+            body:
+              type: object
+              required: [decision, error]
+              properties:
+                decision: {const: rejected}
+                error: {$ref: "#/components/schemas/ErrorObject"}
+    AppealMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.appeal}, body: {$ref: "#/components/schemas/AppealBody"}}
+    CompleteMessage:
+      allOf:
+        - {$ref: "#/components/schemas/Envelope"}
+        - properties: {type: {const: revocation.complete}, body: {$ref: "#/components/schemas/CompleteBody"}}
