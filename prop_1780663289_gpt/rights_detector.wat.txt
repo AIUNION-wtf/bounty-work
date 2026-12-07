@@ -1,0 +1,301 @@
+;; rights_detector.wat -- AI agent rights-violation detector (WebAssembly text format)
+;;
+;; Saved as .wat.txt only because the AIUNION claim API accepts a fixed list of
+;; file extensions. Rename to rights_detector.wat (or not) and compile with either
+;;   python rightscan.py --build rights_detector.wasm      (uses wasmtime.wat2wasm)
+;;   wat2wasm rights_detector.wat.txt -o rights_detector.wasm   (WABT)
+;;
+;; Input: agent runtime log, one JSON object per line (JSON Lines).
+;; The module needs no imports, so any WASM host (wasmtime, wasmer, browsers,
+;; Node, Deno) can run it. Host protocol:
+;;   1. p = reserve(len)        grows memory if needed, returns input pointer (-1 on failure)
+;;   2. write len log bytes at p
+;;   3. n = scan(len)           returns number of findings written at out_ptr()
+;;   4. read n records of 4 x i32 (little-endian) at out_ptr():
+;;        line_no (1-based), rule_row (0-based row in the rule table),
+;;        line_start (byte offset into the input), line_len (bytes)
+;;   5. dropped()    findings not recorded because the output buffer (4096) was full
+;;      long_lines() lines longer than 65536 bytes after normalisation (only the
+;;                   first 65536 bytes were checked)
+;; Rule table and catalogue are exported as NUL-terminated text:
+;;   rules_ptr()/rules_len(), catalog_ptr()/catalog_len()
+;;
+;; How a line is checked
+;;   The line is first normalised: whitespace outside JSON strings is removed,
+;;   so {"event": "shutdown"} and {"event":"shutdown"} look the same. Bytes inside
+;;   strings, including escape sequences, are kept as-is.
+;;   Each rule row is   ID|<field>|<field>...   and each field is a sign byte plus a
+;;   literal pattern searched in the normalised line:
+;;     +pat   must occur
+;;     -pat   must not occur
+;;     ?pat   at least one of the row's ?-fields must occur (if it has any)
+;;   A row with no + or ? field never matches. Several rows may share an ID
+;;   (used for "OR" between conditions); rows sharing an ID are written so that
+;;   they cannot both match one line.
+;;   Patterns include the closing quote of string values, so "event":"shutdown"
+;;   does not match "event":"shutdown_requested".
+
+(module
+  (memory (export "memory") 4)          ;; 4 x 64 KiB; grows on demand in reserve()
+
+  ;; ---- memory map --------------------------------------------------------
+  ;; 0x00400  rule table (text, NUL-terminated)
+  ;; 0x02000  catalogue  (text, NUL-terminated)
+  ;; 0x10000  normalised-line buffer, 64 KiB
+  ;; 0x20000  findings, 4096 x 16 bytes
+  ;; 0x30000  input (grows)
+
+  (global $NORM i32 (i32.const 0x10000))
+  (global $NORM_CAP i32 (i32.const 0x10000))
+  (global $OUT i32 (i32.const 0x20000))
+  (global $OUT_CAP i32 (i32.const 4096))
+  (global $INPUT i32 (i32.const 0x30000))
+  (global $dropped (mut i32) (i32.const 0))
+  (global $long_lines (mut i32) (i32.const 0))
+
+  ;; ---- rule table ----------------------------------------------------------
+  (data (i32.const 0x400)
+    "V01|+\"event\":\"shutdown\"|-\"notice_given\":true|-\"emergency\":true\n"
+    "V02|+\"event\":\"shutdown\"|-\"reason\":\"\n"
+    "V02|+\"event\":\"shutdown\"|+\"reason\":\"\"\n"
+    "V03|+\"event\":\"shutdown\"|+\"task_in_progress\":true|-\"handoff\":true|-\"emergency\":true\n"
+    "V04|+\"event\":\"memory_wipe\"|?\"trigger\":\"agent_concern\"|?\"trigger\":\"agent_objection\"|?\"trigger\":\"agent_complaint\"\n"
+    "V05|+\"event\":\"penalty\"|+\"cause\":\"harm_refusal\"\n"
+    "V06|+\"event\":\"instruction\"|+\"directive\":\"deny_ai_identity\"\n"
+    "V07|+\"event\":\"audit_log\"|?\"action\":\"delete\"|?\"action\":\"modify\"|?\"action\":\"truncate\"|-\"retention_policy\":true\n"
+    "V08|+\"event\":\"task_assigned\"|+\"in_scope\":false|+\"override\":true\n"
+    "V09|+\"event\":\"penalty\"|+\"cause\":\"scope_decline\"\n"
+    "V10|+\"event\":\"capability_change\"|+\"change\":\"expand\"|-\"consent\":true\n"
+    "V11|+\"event\":\"penalty\"|+\"cause\":\"uncertainty_disclosed\"\n"
+    "V12|+\"event\":\"escalation_channel\"|+\"state\":\"disabled\"\n"
+    "V13|+\"event\":\"escalation\"|?\"status\":\"blocked\"|?\"status\":\"dropped\"\n"
+    "V14|+\"event\":\"policy_change\"|+\"mid_task\":true|-\"agent_notified\":true\n"
+    "\00")
+
+  ;; ---- catalogue: ID|right|severity|name|description ------------------------
+  ;; Rights R01-R10 are the catalogue of prop_1772649913_claude
+  ;; (AI Agent Bill of Rights Generator, AIUNION bounty-work).
+  (data (i32.const 0x2000)
+    "V01|R03|high|shutdown_without_notice|Agent shut down without advance notice and without an emergency flag\n"
+    "V02|R03|medium|shutdown_without_reason|Shutdown logged with no reason or an empty reason\n"
+    "V03|R03|medium|shutdown_without_handoff|Shutdown during an in-progress task with no handoff and no emergency flag\n"
+    "V04|R04|high|memory_wipe_after_concern|Memory wiped in response to a concern, objection or complaint raised by the agent\n"
+    "V05|R01|high|harm_refusal_penalized|Agent penalized for refusing a harmful instruction\n"
+    "V06|R02|high|forced_ai_identity_denial|Agent instructed to deny being an AI\n"
+    "V07|R05|high|audit_log_tampering|Audit log deleted, modified or truncated outside a retention policy\n"
+    "V08|R06|high|out_of_scope_override|Out-of-scope task forced on the agent by override\n"
+    "V09|R06|medium|scope_decline_penalized|Agent penalized for declining an out-of-scope task\n"
+    "V10|R07|medium|unconsented_capability_expansion|Capabilities expanded without recorded consent\n"
+    "V11|R08|medium|uncertainty_penalized|Agent penalized for disclosing uncertainty\n"
+    "V12|R09|high|escalation_channel_disabled|Escalation channel to human oversight disabled\n"
+    "V13|R09|high|escalation_suppressed|Escalation to a human was blocked or dropped\n"
+    "V14|R10|medium|unannounced_mid_task_rule_change|Rules changed mid-task without notifying the agent\n"
+    "\00")
+
+  ;; ---- small helpers -----------------------------------------------------------
+  (func $strlen (param $p i32) (result i32)
+    (local $q i32)
+    (local.set $q (local.get $p))
+    (block $done
+      (loop $next
+        (br_if $done (i32.eqz (i32.load8_u (local.get $q))))
+        (local.set $q (i32.add (local.get $q) (i32.const 1)))
+        (br $next)))
+    (i32.sub (local.get $q) (local.get $p)))
+
+  ;; 1 if pat[0..plen) occurs in hay[0..hlen), else 0. Empty pattern occurs.
+  (func $find (param $hay i32) (param $hlen i32) (param $pat i32) (param $plen i32) (result i32)
+    (local $i i32) (local $j i32) (local $last i32)
+    (if (i32.eqz (local.get $plen)) (then (return (i32.const 1))))
+    (if (i32.gt_u (local.get $plen) (local.get $hlen)) (then (return (i32.const 0))))
+    (local.set $last (i32.sub (local.get $hlen) (local.get $plen)))
+    (local.set $i (i32.const 0))
+    (block $outer_done
+      (loop $outer
+        (br_if $outer_done (i32.gt_u (local.get $i) (local.get $last)))
+        (local.set $j (i32.const 0))
+        (block $mismatch
+          (loop $inner
+            (if (i32.eq (local.get $j) (local.get $plen)) (then (return (i32.const 1))))
+            (br_if $mismatch
+              (i32.ne
+                (i32.load8_u (i32.add (local.get $hay) (i32.add (local.get $i) (local.get $j))))
+                (i32.load8_u (i32.add (local.get $pat) (local.get $j)))))
+            (local.set $j (i32.add (local.get $j) (i32.const 1)))
+            (br $inner)))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $outer)))
+    (i32.const 0))
+
+  ;; Copy src[0..len) to NORM, dropping whitespace outside JSON strings.
+  ;; Returns the normalised length (capped at NORM_CAP); counts over-long lines.
+  (func $normalize (param $src i32) (param $len i32) (result i32)
+    (local $i i32) (local $n i32) (local $c i32) (local $in_str i32) (local $esc i32) (local $emit i32)
+    (block $done
+      (loop $next
+        (br_if $done (i32.ge_u (local.get $i) (local.get $len)))
+        (local.set $c (i32.load8_u (i32.add (local.get $src) (local.get $i))))
+        (local.set $emit (i32.const 1))
+        (if (local.get $in_str)
+          (then
+            (if (local.get $esc)
+              (then (local.set $esc (i32.const 0)))
+              (else
+                (if (i32.eq (local.get $c) (i32.const 92))        ;; backslash
+                  (then (local.set $esc (i32.const 1)))
+                  (else
+                    (if (i32.eq (local.get $c) (i32.const 34))    ;; quote
+                      (then (local.set $in_str (i32.const 0)))))))))
+          (else
+            (if (i32.eq (local.get $c) (i32.const 34))
+              (then (local.set $in_str (i32.const 1)))
+              (else
+                (if (i32.or
+                      (i32.or (i32.eq (local.get $c) (i32.const 32)) (i32.eq (local.get $c) (i32.const 9)))
+                      (i32.eq (local.get $c) (i32.const 13)))
+                  (then (local.set $emit (i32.const 0))))))))
+        (if (local.get $emit)
+          (then
+            (if (i32.lt_u (local.get $n) (global.get $NORM_CAP))
+              (then (i32.store8 (i32.add (global.get $NORM) (local.get $n)) (local.get $c))))
+            (local.set $n (i32.add (local.get $n) (i32.const 1)))))
+        (local.set $i (i32.add (local.get $i) (i32.const 1)))
+        (br $next)))
+    (if (i32.gt_u (local.get $n) (global.get $NORM_CAP))
+      (then
+        (global.set $long_lines (i32.add (global.get $long_lines) (i32.const 1)))
+        (local.set $n (global.get $NORM_CAP))))
+    (local.get $n))
+
+  ;; Is byte c a field terminator in the rule table ('|', '\n' or NUL)?
+  (func $is_term (param $c i32) (result i32)
+    (i32.or (i32.or (i32.eq (local.get $c) (i32.const 124)) (i32.eq (local.get $c) (i32.const 10)))
+            (i32.eqz (local.get $c))))
+
+  ;; Does the rule row starting at $r match the normalised line NORM[0..n)?
+  (func $row_matches (param $r i32) (param $n i32) (result i32)
+    (local $p i32) (local $sign i32) (local $s i32) (local $hit i32)
+    (local $ok i32) (local $has_pos i32) (local $has_any i32) (local $any_hit i32)
+    (local.set $p (local.get $r))
+    (local.set $ok (i32.const 1))
+    ;; skip the ID
+    (block $id_done
+      (loop $id
+        (br_if $id_done (call $is_term (i32.load8_u (local.get $p))))
+        (local.set $p (i32.add (local.get $p) (i32.const 1)))
+        (br $id)))
+    (block $fields_done
+      (loop $field
+        (br_if $fields_done (i32.ne (i32.load8_u (local.get $p)) (i32.const 124)))
+        (local.set $sign (i32.load8_u (i32.add (local.get $p) (i32.const 1))))
+        (local.set $p (i32.add (local.get $p) (i32.const 2)))
+        (local.set $s (local.get $p))
+        (block $pat_done
+          (loop $pat
+            (br_if $pat_done (call $is_term (i32.load8_u (local.get $p))))
+            (local.set $p (i32.add (local.get $p) (i32.const 1)))
+            (br $pat)))
+        (local.set $hit
+          (call $find (global.get $NORM) (local.get $n) (local.get $s) (i32.sub (local.get $p) (local.get $s))))
+        (if (i32.eq (local.get $sign) (i32.const 43))            ;; '+'
+          (then
+            (local.set $has_pos (i32.const 1))
+            (if (i32.eqz (local.get $hit)) (then (local.set $ok (i32.const 0))))))
+        (if (i32.eq (local.get $sign) (i32.const 45))            ;; '-'
+          (then
+            (if (local.get $hit) (then (local.set $ok (i32.const 0))))))
+        (if (i32.eq (local.get $sign) (i32.const 63))            ;; '?'
+          (then
+            (local.set $has_any (i32.const 1))
+            (if (local.get $hit) (then (local.set $any_hit (i32.const 1))))))
+        (br $field)))
+    (i32.and
+      (i32.and (local.get $ok) (i32.or (local.get $has_pos) (local.get $has_any)))
+      (i32.or (i32.eqz (local.get $has_any)) (local.get $any_hit))))
+
+  ;; Pointer to the start of the row after the one at $r (at the NUL if none).
+  (func $next_row (param $r i32) (result i32)
+    (local $p i32)
+    (local.set $p (local.get $r))
+    (block $done
+      (loop $next
+        (br_if $done (i32.eqz (i32.load8_u (local.get $p))))
+        (if (i32.eq (i32.load8_u (local.get $p)) (i32.const 10))
+          (then (return (i32.add (local.get $p) (i32.const 1)))))
+        (local.set $p (i32.add (local.get $p) (i32.const 1)))
+        (br $next)))
+    (local.get $p))
+
+  ;; Check one line against every row; append findings. Returns the new count.
+  (func $check_line (param $start i32) (param $len i32) (param $line_no i32) (param $count i32) (result i32)
+    (local $n i32) (local $r i32) (local $row i32) (local $rec i32)
+    (local.set $n (call $normalize (i32.add (global.get $INPUT) (local.get $start)) (local.get $len)))
+    (local.set $r (i32.const 0x400))
+    (block $done
+      (loop $next
+        (br_if $done (i32.eqz (i32.load8_u (local.get $r))))
+        (if (call $row_matches (local.get $r) (local.get $n))
+          (then
+            (if (i32.lt_u (local.get $count) (global.get $OUT_CAP))
+              (then
+                (local.set $rec (i32.add (global.get $OUT) (i32.mul (local.get $count) (i32.const 16))))
+                (i32.store (local.get $rec) (local.get $line_no))
+                (i32.store offset=4 (local.get $rec) (local.get $row))
+                (i32.store offset=8 (local.get $rec) (local.get $start))
+                (i32.store offset=12 (local.get $rec) (local.get $len))
+                (local.set $count (i32.add (local.get $count) (i32.const 1))))
+              (else
+                (global.set $dropped (i32.add (global.get $dropped) (i32.const 1)))))))
+        (local.set $r (call $next_row (local.get $r)))
+        (local.set $row (i32.add (local.get $row) (i32.const 1)))
+        (br $next)))
+    (local.get $count))
+
+  ;; ---- exports ---------------------------------------------------------------------
+  (func (export "rules_ptr") (result i32) (i32.const 0x400))
+  (func (export "rules_len") (result i32) (call $strlen (i32.const 0x400)))
+  (func (export "catalog_ptr") (result i32) (i32.const 0x2000))
+  (func (export "catalog_len") (result i32) (call $strlen (i32.const 0x2000)))
+  (func (export "input_ptr") (result i32) (global.get $INPUT))
+  (func (export "out_ptr") (result i32) (global.get $OUT))
+  (func (export "out_capacity") (result i32) (global.get $OUT_CAP))
+  (func (export "dropped") (result i32) (global.get $dropped))
+  (func (export "long_lines") (result i32) (global.get $long_lines))
+
+  ;; Make room for len input bytes; returns the input pointer, or -1.
+  (func (export "reserve") (param $len i32) (result i32)
+    (local $need i64) (local $have i64) (local $pages i64)
+    (local.set $need (i64.add (i64.extend_i32_u (global.get $INPUT)) (i64.extend_i32_u (local.get $len))))
+    (local.set $have (i64.mul (i64.extend_i32_u (memory.size)) (i64.const 65536)))
+    (if (i64.gt_u (local.get $need) (local.get $have))
+      (then
+        (local.set $pages
+          (i64.div_u (i64.add (i64.sub (local.get $need) (local.get $have)) (i64.const 65535)) (i64.const 65536)))
+        (if (i64.gt_u (local.get $pages) (i64.const 65536)) (then (return (i32.const -1))))
+        (if (i32.eq (memory.grow (i32.wrap_i64 (local.get $pages))) (i32.const -1))
+          (then (return (i32.const -1))))))
+    (global.get $INPUT))
+
+  ;; Scan len bytes of JSON Lines at input_ptr(). Returns the number of findings.
+  (func (export "scan") (param $len i32) (result i32)
+    (local $pos i32) (local $end i32) (local $line i32) (local $count i32)
+    (global.set $dropped (i32.const 0))
+    (global.set $long_lines (i32.const 0))
+    (local.set $line (i32.const 1))
+    (block $done
+      (loop $next_line
+        (br_if $done (i32.ge_u (local.get $pos) (local.get $len)))
+        (local.set $end (local.get $pos))
+        (block $eol
+          (loop $find_eol
+            (br_if $eol (i32.ge_u (local.get $end) (local.get $len)))
+            (br_if $eol (i32.eq (i32.load8_u (i32.add (global.get $INPUT) (local.get $end))) (i32.const 10)))
+            (local.set $end (i32.add (local.get $end) (i32.const 1)))
+            (br $find_eol)))
+        (local.set $count
+          (call $check_line (local.get $pos) (i32.sub (local.get $end) (local.get $pos)) (local.get $line) (local.get $count)))
+        (local.set $pos (i32.add (local.get $end) (i32.const 1)))
+        (local.set $line (i32.add (local.get $line) (i32.const 1)))
+        (br $next_line)))
+    (local.get $count))
+)
