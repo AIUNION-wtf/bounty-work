@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-rate-limit-denial-benchmark/schema.json",
+  "title": "Agent Rate-Limit Denial Event",
+  "description": "One real, publicly documented event in which an AI agent's work was denied or curtailed by an API rate limit, usage cap or quota. One JSON object per line of benchmark.jsonl. Labels describe only what the cited source shows; anything the source does not show is labeled as not found / unknown rather than inferred.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "source_url", "source_type", "title", "date_reported", "agent",
+    "provider", "limit_kind", "http_status", "error_quote", "notice_given",
+    "appeal_path", "recovery", "agent_impact", "issue_state", "date_closed"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^RL-[0-9]{3}$",
+      "description": "Stable event id, RL-001 .. RL-060."
+    },
+    "source_url": {
+      "type": "string",
+      "pattern": "^https://github\\.com/[^/]+/[^/]+/issues/[0-9]+$",
+      "description": "Public page documenting the event (a GitHub issue). Must also appear in sources.csv."
+    },
+    "source_type": { "type": "string", "enum": ["github_issue"] },
+    "title": { "type": "string", "minLength": 3, "description": "Exact title of the source page." },
+    "date_reported": { "type": "string", "format": "date", "description": "Date the event was first reported (issue opened), YYYY-MM-DD." },
+    "agent": { "type": "string", "minLength": 2, "description": "Agent or agent framework whose work was denied (e.g. Claude Code, Codex CLI, Gemini CLI, Aider)." },
+    "provider": { "type": "string", "minLength": 2, "description": "Service that imposed the limit (e.g. Anthropic, OpenAI, Google, GitHub Copilot, OpenRouter)." },
+    "limit_kind": {
+      "type": "string",
+      "enum": [
+        "requests_per_window",
+        "tokens_per_window",
+        "plan_usage_cap",
+        "billing_or_credit_quota",
+        "capacity_overload",
+        "unspecified"
+      ],
+      "description": "requests_per_window = RPM/RPD style; tokens_per_window = TPM/ITPM/OTPM; plan_usage_cap = subscription usage windows (5-hour, weekly, daily, premium requests); billing_or_credit_quota = insufficient_quota / credit exhausted; capacity_overload = provider-side overload returned as a denial (e.g. 529/503 'overloaded' or 429 capacity); unspecified = source does not let us tell."
+    },
+    "http_status": {
+      "type": ["integer", "null"],
+      "minimum": 100,
+      "maximum": 599,
+      "description": "HTTP status shown in the source, or null if none is shown."
+    },
+    "error_quote": {
+      "type": "string",
+      "description": "Short verbatim error text from the source (<= 300 chars). Empty string if the source quotes no error text."
+    },
+    "notice_given": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["advance", "at_denial"],
+      "properties": {
+        "advance": {
+          "type": "string",
+          "enum": ["documented", "not_mentioned"],
+          "description": "documented = the source shows the limit was published/announced before the denial (docs link, announcement, tier table, warning shown beforehand). not_mentioned = the source shows no advance notice (this does NOT prove none existed)."
+        },
+        "at_denial": {
+          "type": "string",
+          "enum": ["limit_and_reset", "reset_time_only", "limit_value_only", "generic", "no_message_quoted"],
+          "description": "How informative the denial message itself was: stated both the limit and when it resets / retry delay; only when to retry; only the limit value; a generic error naming no limit or time; or the source quotes no message."
+        },
+        "evidence": { "type": "string", "description": "Optional quote/paraphrase from the source supporting the notice labels." }
+      }
+    },
+    "appeal_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": ["limit_increase_request", "upgrade_or_pay", "support_contact", "issue_tracker_only", "none_found"],
+          "description": "Strongest route to contest or lift the limit that the source shows: a formal limit/quota increase request; buying a higher plan/tier or adding credits; contacting provider support; only the public issue tracker, where a human maintainer engaged (reply, label, closure with reason); none shown (including issues closed only by a stale bot)."
+        },
+        "evidence": { "type": "string" }
+      }
+    },
+    "recovery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["category", "hours", "basis"],
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": ["automatic_reset", "retry_or_backoff", "user_workaround", "provider_or_client_fix", "plan_change", "unresolved", "unknown"],
+          "description": "How work resumed according to the source."
+        },
+        "hours": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "description": "Recovery time in hours, or null if the source does not support a number."
+        },
+        "basis": {
+          "type": "string",
+          "enum": ["stated_in_source", "issue_close_interval", "unknown"],
+          "description": "stated_in_source = the number comes from the source (reset time, retry delay, 'waited N hours'); issue_close_interval = hours between issue opened and closed, an UPPER BOUND on recovery for the reporter; unknown = hours is null."
+        },
+        "evidence": { "type": "string" }
+      }
+    },
+    "agent_impact": { "type": "string", "minLength": 5, "description": "One sentence: what agent work was interrupted." },
+    "issue_state": { "type": "string", "enum": ["open", "closed"], "description": "State of the source issue when verified (see sources.csv verified_on)." },
+    "date_closed": { "type": ["string", "null"], "format": "date", "description": "Date closed, or null if open." },
+    "plan_or_tier": { "type": ["string", "null"], "description": "Subscription plan or API tier if the source states it." }
+  }
+}
