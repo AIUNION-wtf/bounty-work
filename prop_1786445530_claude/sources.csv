@@ -1,0 +1,61 @@
+id,source_url,repo,issue_number,title,verified_on
+RL-001,https://github.com/anthropics/claude-code/issues/114526,anthropics/claude-code,114526,"[Re-raised, still happening] [BUG] Background agents killed by the usage limit are reported as failed even when their report was already delivered",2026-12-07
+RL-002,https://github.com/anthropics/claude-code/issues/113689,anthropics/claude-code,113689,"[BUG] Desktop app (Code tab): stale ""usage limit reached"" UI made me use my limit reset twice",2026-12-07
+RL-003,https://github.com/anthropics/claude-code/issues/113534,anthropics/claude-code,113534,You've hit your weekly limit · resets 6pm (Europe/Paris),2026-12-07
+RL-004,https://github.com/anthropics/claude-code/issues/112934,anthropics/claude-code,112934,"[BUG] Desktop app (Code tab) keeps responding after 5-hour usage limit is reached, while CLI sessions are blocked",2026-12-07
+RL-005,https://github.com/anthropics/claude-code/issues/111918,anthropics/claude-code,111918,"[BUG] Remote PC control blocked as ""usage limit reached"" while overall usage is only 62% (Claude Code shows 100%)",2026-12-07
+RL-006,https://github.com/anthropics/claude-code/issues/111315,anthropics/claude-code,111315,"[BUG] [BUG] Severe Claude Code Pro usage degradation: 3 rate limits in 12 hours, repeated failures, ignored instructions and endless debugging loops",2026-12-07
+RL-007,https://github.com/anthropics/claude-code/issues/110480,anthropics/claude-code,110480,"[BUG] Premium seat usage limits exhausted ~3–5x faster on non-Fable models since week of Nov 9, 2026 (org-wide)",2026-12-07
+RL-008,https://github.com/anthropics/claude-code/issues/108539,anthropics/claude-code,108539,[BUG] Hitting weekly usage limit in VS Code extension forces a full re-login,2026-12-07
+RL-009,https://github.com/anthropics/claude-code/issues/108211,anthropics/claude-code,108211,"Headless `claude -p` silently waits through a usage limit and auto-resumes — looks finished, caused duplicate runs that burned ~50% of the weekly limit",2026-12-07
+RL-010,https://github.com/anthropics/claude-code/issues/107390,anthropics/claude-code,107390,"[BUG] Claude Team weekly usage reached 100% ~30.5 hours after reset (Nov 4–5, 2026)",2026-12-07
+RL-011,https://github.com/anthropics/claude-code/issues/89863,anthropics/claude-code,89863,You've hit your limit · resets 2:50pm (America/Toronto),2026-12-07
+RL-012,https://github.com/anthropics/claude-code/issues/113935,anthropics/claude-code,113935,"[BUG] Remote Control: web returns 429 on session events and WS subscribe for every session, while mobile app works on same account and IP",2026-12-07
+RL-013,https://github.com/google-gemini/gemini-cli/issues/29772,google-gemini/gemini-cli,29772,Persistent 429 RESOURCE_EXHAUSTED on Gemini Code Assist Standard,2026-12-07
+RL-014,https://github.com/google-gemini/gemini-cli/issues/29425,google-gemini/gemini-cli,29425,Code Assist Standard: QUOTA_EXHAUSTED despite 95.8% Flash / 100% Pro quota remaining,2026-12-07
+RL-015,https://github.com/google-gemini/gemini-cli/issues/28772,google-gemini/gemini-cli,28772,Persistent `MODEL_CAPACITY_EXHAUSTED` (429) on `gemini-3.5-flash` with Gemini Code Assist Standard,2026-12-07
+RL-016,https://github.com/google-gemini/gemini-cli/issues/23362,google-gemini/gemini-cli,23362,Bug Report: 429 Resource Exhausted (MODEL_CAPACITY_EXHAUSTED) in Gemini CLI,2026-12-07
+RL-017,https://github.com/google-gemini/gemini-cli/issues/27989,google-gemini/gemini-cli,27989,Persistent 429 RESOURCE_EXHAUSTED (MODEL_CAPACITY_EXHAUSTED) in Agent Mode using gemini-3.1-pro-preview,2026-12-07
+RL-018,https://github.com/google-gemini/gemini-cli/issues/26862,google-gemini/gemini-cli,26862,"429 Model Capacity Issues, No sufficient re-routing",2026-12-07
+RL-019,https://github.com/google-gemini/gemini-cli/issues/26375,google-gemini/gemini-cli,26375,429 RESOURCE_EXHAUSTED on ALL models via OAuth — Google One AI Pro subscriber,2026-12-07
+RL-020,https://github.com/google-gemini/gemini-cli/issues/28761,google-gemini/gemini-cli,28761,[Bug] Usage limit reached despite 1–8% usage on Gemini Code Assist Standard (CLI 0.54.4),2026-12-07
+RL-021,https://github.com/google-gemini/gemini-cli/issues/26840,google-gemini/gemini-cli,26840,TerminalQuotaError (QUOTA_EXHAUSTED) does not trigger model fallback in headless -p mode (OAuth users),2026-12-07
+RL-022,https://github.com/google-gemini/gemini-cli/issues/25736,google-gemini/gemini-cli,25736,CRITICAL: Agent silent hang for 1+ hour on 429 Rate Limit (Ultra Subscriber Impact),2026-12-07
+RL-023,https://github.com/google-gemini/gemini-cli/issues/2596,google-gemini/gemini-cli,2596,Rate limit exceeded. Free tier limits have been reached.,2026-12-07
+RL-024,https://github.com/openai/codex/issues/47356,openai/codex,47356,Rate limit error on Pro,2026-12-07
+RL-025,https://github.com/openai/codex/issues/19607,openai/codex,19607,Rate limit usage,2026-12-07
+RL-026,https://github.com/openai/codex/issues/44436,openai/codex,44436,Codex damages projects due to rate limits,2026-12-07
+RL-027,https://github.com/openai/codex/issues/12299,openai/codex,12299,"""You've hit your usage limit."" Despite 10% Rate Limit Usage Remaining",2026-12-07
+RL-028,https://github.com/openai/codex/issues/61807,openai/codex,61807,"exceeded retry limit, last status: 429 Too Many Requests,",2026-12-07
+RL-029,https://github.com/openai/codex/issues/55507,openai/codex,55507,"exceeded retry limit, last status: 429 Too Many Requests",2026-12-07
+RL-030,https://github.com/openai/codex/issues/54017,openai/codex,54017,Third concurrent Codex desktop chat fails with HTTP 429,2026-12-07
+RL-031,https://github.com/openai/codex/issues/64747,openai/codex,64747,GPT-6 Astra returns persistent 429 errors despite 78% weekly usage remaining on $100 Pro plan,2026-12-07
+RL-032,https://github.com/openai/codex/issues/57072,openai/codex,57072,Subject: Codex VS Code – repeated HTTP 429 errors despite 99% usage remaining,2026-12-07
+RL-033,https://github.com/openai/codex/issues/62365,openai/codex,62365,[CLI][Plus][Rate Limits] Missing 5-hour limit and unusually rapid weekly quota depletion (~5% per request),2026-12-07
+RL-034,https://github.com/openai/codex/issues/63792,openai/codex,63792,Windows desktop and web show HTTP 429 when reopening saved conversations,2026-12-07
+RL-035,https://github.com/OpenHands/OpenHands/issues/9259,OpenHands/OpenHands,9259,"[Bug]: This request would exceed the rate limit for your organization (...) of 20,000 input tokens per minute",2026-12-07
+RL-036,https://github.com/OpenHands/OpenHands/issues/6890,OpenHands/OpenHands,6890,[Bug]: Rate Limit Error,2026-12-07
+RL-037,https://github.com/OpenHands/OpenHands/issues/7921,OpenHands/OpenHands,7921,[Bug]: Hitting rate limits doesn't appear in UI,2026-12-07
+RL-038,https://github.com/OpenHands/OpenHands/issues/16996,OpenHands/OpenHands,16996,Cloud Canvas blocks free OpenHands/MiniMax M2.7 with 429 budget_exceeded when user budget is $0,2026-12-07
+RL-039,https://github.com/OpenHands/OpenHands/issues/13556,OpenHands/OpenHands,13556,Spurious rate limit errors: 'Rate limit exceeded: x per 1 second',2026-12-07
+RL-040,https://github.com/microsoft/vscode/issues/325598,microsoft/vscode,325598,Copilot session rate limit error gives no reset time or duration,2026-12-07
+RL-041,https://github.com/microsoft/vscode/issues/311205,microsoft/vscode,311205,"Copilot weekly rate limit triggered unexpectedly on Claude Opus 4.6, 4.7 (Pro account)",2026-12-07
+RL-042,https://github.com/microsoft/vscode/issues/310828,microsoft/vscode,310828,Copilot Pro+ – Weekly Rate Limit Not Resetting After Expected Reset (Copilot),2026-12-07
+RL-043,https://github.com/microsoft/vscode/issues/311789,microsoft/vscode,311789,Showing You've used 99% of your session rate limit. Your session rate limit will reset on April 22 at 6:21 AM. When I still have 60% left. in Github Copilot Agent,2026-12-07
+RL-044,https://github.com/continuedev/continue/issues/13195,continuedev/continue,13195,Error: GLM 5.2 - 502,2026-12-07
+RL-045,https://github.com/Aider-AI/aider/issues/3918,Aider-AI/aider,3918,Aider should return error when was unable to realize changes,2026-12-07
+RL-046,https://github.com/Aider-AI/aider/issues/3265,Aider-AI/aider,3265,Handle retry-after HTTP header (Groq API),2026-12-07
+RL-047,https://github.com/Aider-AI/aider/issues/4164,Aider-AI/aider,4164,Bug report: AWS Bedrock doesn't work with Sonnet 4,2026-12-07
+RL-048,https://github.com/Aider-AI/aider/issues/4241,Aider-AI/aider,4241,Aider making thousands of requests into vertexAI API for one question...,2026-12-07
+RL-049,https://github.com/Aider-AI/aider/issues/2108,Aider-AI/aider,2108,Error: 429 Too Many Requests,2026-12-07
+RL-050,https://github.com/Aider-AI/aider/issues/4166,Aider-AI/aider,4166,gemini-exp Rate Limit Error on Free Plan,2026-12-07
+RL-051,https://github.com/cline/cline/issues/5301,cline/cline,5301,Rate limit error even after adding 10 credits,2026-12-07
+RL-052,https://github.com/cline/cline/issues/4165,cline/cline,4165,Cline + VSCODE LM API + Claude models - giving constant rate limit error,2026-12-07
+RL-053,https://github.com/cline/cline/issues/923,cline/cline,923,Rate Limit,2026-12-07
+RL-054,https://github.com/cline/cline/issues/4826,cline/cline,4826,Rate limits using Grok-4 with Cline,2026-12-07
+RL-055,https://github.com/cline/cline/issues/4351,cline/cline,4351,Anthropic rate limit too many connections issue,2026-12-07
+RL-056,https://github.com/cline/cline/issues/1434,cline/cline,1434,rate limit exceeded bug in vscode LM,2026-12-07
+RL-057,https://github.com/langchain-ai/langchain/issues/634,langchain-ai/langchain,634,Rate limit error,2026-12-07
+RL-058,https://github.com/Significant-Gravitas/AutoGPT/issues/22,Significant-Gravitas/AutoGPT,22,Build in Rate-Limit Error Handling,2026-12-07
+RL-059,https://github.com/Significant-Gravitas/AutoGPT/issues/75,Significant-Gravitas/AutoGPT,75,API Rate Limit Reached with new key,2026-12-07
+RL-060,https://github.com/microsoft/autogen/issues/4793,microsoft/autogen,4793,Autogen rate_limit_reached_error - how to set a rate limit?,2026-12-07
