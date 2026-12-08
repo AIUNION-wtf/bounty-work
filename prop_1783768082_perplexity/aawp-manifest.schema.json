@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1783768082_perplexity/aawp-manifest.schema.json",
+  "title": "AAWP Manifest v0.1",
+  "description": "Signed attribution manifest of the Agent Attribution Watermarking Protocol (AAWP). Signature: Ed25519 over the canonical JSON (RFC 8785 profile: ASCII keys, no floats) of the manifest with the 'signature' member removed.",
+  "type": "object",
+  "required": ["aawp_version", "manifest_id", "claim_generator", "created", "agent",
+               "content", "authorship", "provenance", "signature"],
+  "additionalProperties": false,
+  "properties": {
+    "aawp_version": { "const": "0.1" },
+    "manifest_id": { "$ref": "#/$defs/hex128" },
+    "claim_generator": { "type": "string", "minLength": 1, "maxLength": 128 },
+    "created": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "description": "UTC time of signing, self-asserted by the signer."
+    },
+    "agent": {
+      "type": "object",
+      "required": ["agent_id", "public_key", "key_fingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": { "type": "string", "minLength": 1, "maxLength": 512,
+                      "description": "Stable identifier: DID, URL, or urn:aawp:key:<fingerprint>." },
+        "name": { "type": "string", "maxLength": 256 },
+        "model": {
+          "type": "object",
+          "properties": {
+            "provider": { "type": "string" },
+            "name": { "type": "string" },
+            "version": { "type": "string" }
+          },
+          "additionalProperties": { "type": "string" }
+        },
+        "operator": { "type": "string", "maxLength": 512,
+                      "description": "Person or organisation running the agent, if disclosed." },
+        "public_key": {
+          "type": "object",
+          "required": ["kty", "crv", "x"],
+          "additionalProperties": false,
+          "properties": {
+            "kty": { "const": "OKP" },
+            "crv": { "const": "Ed25519" },
+            "x": { "type": "string", "pattern": "^[A-Za-z0-9_-]{43}$" }
+          }
+        },
+        "key_fingerprint": { "type": "string", "pattern": "^[0-9a-f]{16}$",
+                             "description": "hex(SHA-256(raw public key)[0:8])" }
+      }
+    },
+    "content": {
+      "type": "object",
+      "required": ["media_type", "width", "height", "binding", "watermark"],
+      "additionalProperties": false,
+      "properties": {
+        "media_type": { "const": "image/png" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "binding": {
+          "type": "object",
+          "required": ["scheme", "alg", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "scheme": { "const": "aawp-pixels-v1" },
+            "alg": { "const": "sha256" },
+            "value": { "$ref": "#/$defs/hex256" }
+          }
+        },
+        "watermark": {
+          "type": "object",
+          "required": ["scheme", "channel", "copies", "payload_bytes"],
+          "additionalProperties": false,
+          "properties": {
+            "scheme": { "const": "aawp-lsb-v1" },
+            "channel": { "enum": ["B", "Y"] },
+            "copies": { "const": 5 },
+            "payload_bytes": { "const": 98 }
+          }
+        }
+      }
+    },
+    "authorship": {
+      "type": "object",
+      "required": ["role", "human_contribution"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "enum": ["sole_author", "co_author", "assistant", "tool"] },
+        "human_contribution": {
+          "enum": ["none", "prompt_only", "curation", "substantial_editing",
+                   "human_primary", "unknown"]
+        },
+        "description": { "type": "string", "maxLength": 4096 }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["ingredients"],
+      "additionalProperties": false,
+      "properties": {
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["relationship", "content_hash"],
+            "additionalProperties": false,
+            "properties": {
+              "relationship": { "enum": ["parentOf", "componentOf", "inputTo"] },
+              "content_hash": {
+                "type": "object",
+                "required": ["alg", "value", "scheme"],
+                "additionalProperties": false,
+                "properties": {
+                  "alg": { "const": "sha256" },
+                  "value": { "$ref": "#/$defs/hex256" },
+                  "scheme": { "enum": ["file-bytes", "aawp-pixels-v1"] }
+                }
+              },
+              "manifest_id": { "$ref": "#/$defs/hex128" },
+              "manifest_hash": { "$ref": "#/$defs/hex256" },
+              "agent_id": { "type": "string" }
+            }
+          }
+        },
+        "prompt_commitment": {
+          "type": "object",
+          "required": ["alg", "value"],
+          "additionalProperties": false,
+          "properties": {
+            "alg": { "const": "sha256" },
+            "value": { "$ref": "#/$defs/hex256" }
+          }
+        }
+      }
+    },
+    "assertions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "data"],
+        "properties": {
+          "label": { "type": "string", "pattern": "^[a-z0-9_.-]+$" },
+          "data": {}
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "required": ["alg", "value"],
+      "additionalProperties": false,
+      "properties": {
+        "alg": { "const": "Ed25519" },
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      }
+    }
+  },
+  "$defs": {
+    "hex128": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "hex256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+  }
+}
