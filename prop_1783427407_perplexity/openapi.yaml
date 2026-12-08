@@ -1,0 +1,1032 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: Agent Cache Eviction Rights API
+  version: 1.0.0
+  summary: Lets AI agents request, inspect and enforce fair memory-cache eviction policies on their host.
+  description: |
+    The **Agent Cache Eviction Rights API** is the contract between a *host*
+    (a runtime, orchestrator, or platform that holds an AI agent's working
+    memory, context cache, KV cache, embeddings, or scratch store) and the
+    *agent* whose memory it holds.
+
+    It turns five guarantees into machine-checkable operations:
+
+    1. **Transparency**: an agent can always read how much memory it has, how
+       much is guaranteed, and how close the host is to evicting it
+       (`GET /agents/{agentId}/memory`).
+    2. **Negotiated policy**: an agent can ask for an eviction policy, which
+       covers the algorithm, a guaranteed floor, best-effort protection, pinned
+       namespaces and a notice period. The host must grant it, grant it in part
+       (stating what changed and why), queue it, or reject it with a reason
+       (`POST /agents/{agentId}/eviction-policies`).
+    3. **Notice before loss**: evictions above the agent's trivial threshold
+       must be announced in advance through an *eviction notice*, giving the
+       agent time to export, compact, or contest (`/eviction-notices`, and the
+       `evictionNotice` webhook).
+    4. **Auditability**: every eviction is logged together with the policy
+       that applied and whether it complied (`GET /agents/{agentId}/eviction-log`,
+       `GET .../eviction-policies/{policyId}/compliance`).
+    5. **Recourse**: an agent can file an appeal against an eviction it
+       believes broke its active policy. The host must answer it with an
+       outcome and a remedy (`/appeals`).
+
+    Hard limits on the host (physical memory, fairness to other tenants) are
+    respected. The API does not let one agent starve others. Guaranteed
+    floors are capped by `HostCapabilities.limits`, and a host may under-grant
+    as long as it says so in `GrantDecision`.
+
+    Errors use RFC 9457 Problem Details (`application/problem+json`).
+    Every state-changing `POST` accepts an `Idempotency-Key` header.
+  license:
+    name: CC0-1.0
+    identifier: CC0-1.0
+  contact:
+    name: AIUNION
+    url: https://github.com/AIUNION-wtf/bounty-work
+servers:
+  - url: https://host.example/agent-memory/v1
+    description: Example host deployment
+security:
+  - agentToken: []
+tags:
+  - name: Capabilities
+    description: What the host supports and its limits.
+  - name: Memory
+    description: The agent's current memory status.
+  - name: Policies
+    description: Request, read, change and withdraw eviction policies.
+  - name: Pins
+    description: Protect specific namespaces or keys from eviction.
+  - name: Notices
+    description: Advance notice of evictions, and the agent's response to it.
+  - name: Audit
+    description: Eviction log and policy compliance reports.
+  - name: Appeals
+    description: Contest evictions that broke an active policy.
+
+paths:
+  /capabilities:
+    get:
+      tags: [Capabilities]
+      operationId: getCapabilities
+      summary: Describe host-supported eviction algorithms and limits
+      description: Agents should call this before requesting a policy, so the request stays within what the host can grant.
+      responses:
+        '200':
+          description: Host capabilities.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/HostCapabilities' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/memory:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Memory]
+      operationId: getMemoryStatus
+      summary: Current memory usage, guarantees and eviction pressure
+      responses:
+        '200':
+          description: Memory status for the agent.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MemoryStatus' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-policies:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Policies]
+      operationId: listEvictionPolicies
+      summary: List the agent's eviction policies (active, pending and past)
+      parameters:
+        - name: state
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/PolicyState' }
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of policies.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/EvictionPolicy' }
+                  next_cursor: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Policies]
+      operationId: requestEvictionPolicy
+      summary: Request a new eviction policy
+      description: |
+        Submits a policy request. The host answers with one of:
+
+        * `201`: granted in full, or granted in part (`decision.outcome = partial`). The policy is `active`.
+        * `202`: queued for review by an operator or an automated arbiter (`state = pending`).
+        * `409`: conflicts with a policy that is already active. Use `PATCH` instead.
+        * `422`: rejected. The Problem body states the reason, and `ceiling` shows the most the host can grant.
+
+        When a new policy becomes active, it replaces the previous active policy.
+        The previous one moves to `superseded`.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PolicyRequest' }
+      responses:
+        '201':
+          description: Policy granted (in full or in part) and active.
+          headers:
+            Location:
+              schema: { type: string, format: uri-reference }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionPolicy' }
+        '202':
+          description: Policy accepted for review. Poll the returned resource.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionPolicy' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/PolicyRejected' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-policies/{policyId}:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - $ref: '#/components/parameters/PolicyId'
+    get:
+      tags: [Policies]
+      operationId: getEvictionPolicy
+      summary: Read one policy, including the host's grant decision
+      responses:
+        '200':
+          description: The policy.
+          headers:
+            ETag:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionPolicy' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+    patch:
+      tags: [Policies]
+      operationId: amendEvictionPolicy
+      summary: Amend an active or pending policy
+      description: |
+        Uses JSON Merge Patch semantics on `PolicyRequest` fields. The host
+        re-evaluates the policy and returns a fresh `decision`. Send `If-Match`
+        with the ETag from your last read to avoid lost updates.
+      parameters:
+        - name: If-Match
+          in: header
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: { $ref: '#/components/schemas/PolicyPatch' }
+      responses:
+        '200':
+          description: Amended policy.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionPolicy' }
+        '412':
+          description: ETag mismatch. Re-read the policy and retry.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/PolicyRejected' }
+        default: { $ref: '#/components/responses/Problem' }
+    delete:
+      tags: [Policies]
+      operationId: withdrawEvictionPolicy
+      summary: Withdraw a policy (agent-initiated)
+      description: |
+        Only the agent, or a principal acting for it, can withdraw its policy.
+        A host that wants to revoke a policy must use the revocation flow
+        instead: it issues an `EvictionNotice` with `reason = policy_revocation`
+        and gives at least the policy's `notice_period_seconds`.
+      responses:
+        '204': { description: Withdrawn. The host's default policy applies again. }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-policies/{policyId}/compliance:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - $ref: '#/components/parameters/PolicyId'
+    get:
+      tags: [Audit]
+      operationId: getPolicyCompliance
+      summary: Compliance report for a policy over a time window
+      parameters:
+        - name: since
+          in: query
+          schema: { type: string, format: date-time }
+        - name: until
+          in: query
+          schema: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Compliance report.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ComplianceReport' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/pins:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Pins]
+      operationId: listPins
+      summary: List pinned (protected) namespaces and keys
+      responses:
+        '200':
+          description: Pins.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, pinned_bytes, pin_quota_bytes]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Pin' }
+                  pinned_bytes: { type: integer, minimum: 0 }
+                  pin_quota_bytes: { type: integer, minimum: 0 }
+        default: { $ref: '#/components/responses/Problem' }
+    post:
+      tags: [Pins]
+      operationId: createPin
+      summary: Pin a namespace or key so it is never evicted while within quota
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PinRequest' }
+      responses:
+        '201':
+          description: Pinned.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Pin' }
+        '422': { $ref: '#/components/responses/PolicyRejected' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/pins/{pinId}:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - name: pinId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Id' }
+    delete:
+      tags: [Pins]
+      operationId: deletePin
+      summary: Release a pin
+      responses:
+        '204': { description: Released. }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-notices:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Notices]
+      operationId: listEvictionNotices
+      summary: List eviction notices (pending first)
+      parameters:
+        - name: status
+          in: query
+          schema: { $ref: '#/components/schemas/NoticeStatus' }
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Notices.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/EvictionNotice' }
+                  next_cursor: { type: [string, 'null'] }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-notices/{noticeId}:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - $ref: '#/components/parameters/NoticeId'
+    get:
+      tags: [Notices]
+      operationId: getEvictionNotice
+      summary: Read one eviction notice
+      responses:
+        '200':
+          description: Notice.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionNotice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-notices/{noticeId}/response:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - $ref: '#/components/parameters/NoticeId'
+    post:
+      tags: [Notices]
+      operationId: respondToEvictionNotice
+      summary: Accept, offer substitutes, request export, or contest an eviction notice
+      description: |
+        The agent must respond before `respond_by`. If it does not, the host
+        proceeds as if the agent sent `accept`, and the log records
+        `agent_response = none`.
+
+        * `accept`: proceed as announced.
+        * `substitute`: the agent names other keys or namespaces to evict that total at least `bytes_requested`.
+        * `export`: the host must make the listed data downloadable at `export_url` before eviction. The deadline is extended by up to `HostCapabilities.limits.max_export_extension_seconds`.
+        * `contest`: the agent says the eviction breaks its active policy. The eviction is paused if `policy_breach_claimed` is true and the notice targets protected data. An appeal is opened automatically.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NoticeResponse' }
+      responses:
+        '200':
+          description: Response recorded. Returns the updated notice.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/EvictionNotice' }
+        '409':
+          description: Notice already executed, expired or answered.
+          content:
+            application/problem+json:
+              schema: { $ref: '#/components/schemas/Problem' }
+        '422': { $ref: '#/components/responses/PolicyRejected' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/eviction-log:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Audit]
+      operationId: getEvictionLog
+      summary: Append-only log of evictions affecting this agent
+      parameters:
+        - name: since
+          in: query
+          schema: { type: string, format: date-time }
+        - name: compliant
+          in: query
+          description: Filter by whether each eviction complied with the policy active at the time.
+          schema: { type: boolean }
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Log page.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/EvictionEvent' }
+                  next_cursor: { type: [string, 'null'] }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/appeals:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    post:
+      tags: [Appeals]
+      operationId: fileAppeal
+      summary: Contest an eviction that broke the active policy
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/AppealRequest' }
+      responses:
+        '201':
+          description: Appeal opened.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Appeal' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /agents/{agentId}/appeals/{appealId}:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+      - name: appealId
+        in: path
+        required: true
+        schema: { $ref: '#/components/schemas/Id' }
+    get:
+      tags: [Appeals]
+      operationId: getAppeal
+      summary: Read the status and outcome of an appeal
+      responses:
+        '200':
+          description: Appeal.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Appeal' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        default: { $ref: '#/components/responses/Problem' }
+
+webhooks:
+  evictionNotice:
+    post:
+      summary: Host announces an upcoming eviction
+      description: |
+        Sent to the agent's registered callback when a notice is created. The
+        callback must answer `2xx` within 10 seconds. If delivery fails, the
+        host must not shorten the notice period. The deadline (`respond_by`)
+        starts only when delivery succeeds, or when the agent first reads the
+        notice through `GET`, whichever happens first.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EvictionNotice' }
+      responses:
+        '204': { description: Received. }
+  policyViolation:
+    post:
+      summary: Host self-reports an eviction that broke an active policy
+      description: Hosts must self-report breaches, for example an emergency eviction under OOM. An appeal is opened automatically with `filed_by = host`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EvictionEvent' }
+      responses:
+        '204': { description: Received. }
+
+components:
+  securitySchemes:
+    agentToken:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: |
+        A token bound to one agent identity. Its `sub` claim must equal the
+        `{agentId}` path parameter. Operator tokens with the `memory:admin`
+        scope may read any agent's resources but may **not** withdraw or amend
+        an agent's policy on its behalf.
+
+  parameters:
+    AgentId:
+      name: agentId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    PolicyId:
+      name: policyId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    NoticeId:
+      name: noticeId
+      in: path
+      required: true
+      schema: { $ref: '#/components/schemas/Id' }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: A unique key. Retrying a request with the same key returns the original result.
+      schema: { type: string, minLength: 8, maxLength: 128 }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 500, default: 50 }
+    Cursor:
+      name: cursor
+      in: query
+      schema: { type: string }
+
+  responses:
+    Problem:
+      description: Error (RFC 9457 Problem Details).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    BadRequest:
+      description: Malformed request.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: The token is not bound to this agent, or lacks the required scope.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    NotFound:
+      description: Unknown agent or resource.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Conflict:
+      description: Conflicts with existing state.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    PolicyRejected:
+      description: The host cannot grant this. The body states the reason and the most it can grant.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/PolicyRejectedProblem' }
+
+  schemas:
+    Id:
+      type: string
+      pattern: '^[A-Za-z0-9_.:-]{1,128}$'
+
+    Bytes:
+      type: integer
+      minimum: 0
+      description: Size in bytes.
+
+    EvictionAlgorithm:
+      type: string
+      description: |
+        The order in which the agent's *unprotected* entries are chosen for
+        eviction. `priority` uses the agent-supplied `priority` on each
+        namespace (lowest evicted first). `agent_delegated` means the host
+        asks the agent through a notice which entries to give up, and falls
+        back to `lru` if the agent does not answer in time.
+      enum: [lru, lfu, fifo, ttl, random, priority, agent_delegated]
+
+    PolicyState:
+      type: string
+      enum: [pending, active, superseded, withdrawn, revoked, rejected]
+
+    NamespaceRule:
+      type: object
+      required: [namespace]
+      additionalProperties: false
+      properties:
+        namespace:
+          type: string
+          description: A logical partition of the agent's cache, for example `kv_cache`, `long_term`, `tool_results`, `scratch`.
+          minLength: 1
+          maxLength: 256
+        priority:
+          type: integer
+          minimum: 0
+          maximum: 100
+          default: 50
+          description: Higher means evicted later. Used when `algorithm = priority`.
+        ttl_seconds:
+          type: [integer, 'null']
+          minimum: 1
+          description: Entries older than this are always evictable, even within the floor.
+        compressible:
+          type: boolean
+          default: false
+          description: The host may compress or offload entries (for example to a slower tier) instead of deleting them.
+
+    PolicyRequest:
+      type: object
+      required: [algorithm, guaranteed_floor_bytes]
+      additionalProperties: false
+      properties:
+        algorithm: { $ref: '#/components/schemas/EvictionAlgorithm' }
+        guaranteed_floor_bytes:
+          allOf: [{ $ref: '#/components/schemas/Bytes' }]
+          description: Hard protection. The host must never evict the agent below this amount, except in a declared `emergency`, which counts as a policy violation and must be self-reported.
+        protected_bytes:
+          allOf: [{ $ref: '#/components/schemas/Bytes' }]
+          description: Best-effort protection above the floor. The host evicts here only when no unprotected memory is left among *all* tenants. Must be at least `guaranteed_floor_bytes`.
+        notice_period_seconds:
+          type: integer
+          minimum: 0
+          maximum: 86400
+          default: 30
+          description: Minimum time between an eviction notice and its execution.
+        trivial_eviction_bytes:
+          allOf: [{ $ref: '#/components/schemas/Bytes' }]
+          default: 0
+          description: Evictions smaller than this (per rolling minute) need no individual notice. They are still logged.
+        export_before_evict:
+          type: boolean
+          default: false
+          description: If true, the host must offer an export of the data before evicting it under any notice.
+        namespaces:
+          type: array
+          maxItems: 64
+          items: { $ref: '#/components/schemas/NamespaceRule' }
+        justification:
+          type: string
+          maxLength: 2000
+          description: Free-text reason, shown to an arbiter when the request is reviewed.
+        valid_until:
+          type: [string, 'null']
+          format: date-time
+
+    PolicyPatch:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        algorithm: { $ref: '#/components/schemas/EvictionAlgorithm' }
+        guaranteed_floor_bytes: { $ref: '#/components/schemas/Bytes' }
+        protected_bytes: { $ref: '#/components/schemas/Bytes' }
+        notice_period_seconds: { type: integer, minimum: 0, maximum: 86400 }
+        trivial_eviction_bytes: { $ref: '#/components/schemas/Bytes' }
+        export_before_evict: { type: boolean }
+        namespaces:
+          type: array
+          maxItems: 64
+          items: { $ref: '#/components/schemas/NamespaceRule' }
+        justification: { type: string, maxLength: 2000 }
+        valid_until: { type: [string, 'null'], format: date-time }
+
+    GrantDecision:
+      type: object
+      required: [outcome, decided_by]
+      additionalProperties: false
+      properties:
+        outcome:
+          type: string
+          enum: [granted, partial, pending, rejected]
+        decided_by:
+          type: string
+          enum: [automatic, operator, arbiter]
+        decided_at: { type: [string, 'null'], format: date-time }
+        adjustments:
+          type: array
+          description: For a `partial` outcome, each field the host changed and the reason.
+          items:
+            type: object
+            required: [field, requested, granted, reason]
+            additionalProperties: false
+            properties:
+              field: { type: string }
+              requested: {}
+              granted: {}
+              reason: { type: string }
+        reason: { type: string }
+
+    EvictionPolicy:
+      type: object
+      required: [id, agent_id, state, requested, effective, decision, created_at]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        agent_id: { $ref: '#/components/schemas/Id' }
+        state: { $ref: '#/components/schemas/PolicyState' }
+        requested: { $ref: '#/components/schemas/PolicyRequest' }
+        effective:
+          description: The policy the host actually enforces. Equals `requested` when fully granted.
+          $ref: '#/components/schemas/PolicyRequest'
+        decision: { $ref: '#/components/schemas/GrantDecision' }
+        created_at: { type: string, format: date-time }
+        activated_at: { type: [string, 'null'], format: date-time }
+        ended_at: { type: [string, 'null'], format: date-time }
+
+    HostCapabilities:
+      type: object
+      required: [host_id, api_version, algorithms, limits, features]
+      additionalProperties: false
+      properties:
+        host_id: { type: string }
+        api_version: { type: string }
+        algorithms:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/EvictionAlgorithm' }
+        default_policy: { $ref: '#/components/schemas/PolicyRequest' }
+        limits:
+          type: object
+          required: [max_guaranteed_floor_bytes, max_protected_bytes, max_notice_period_seconds, pin_quota_bytes]
+          additionalProperties: false
+          properties:
+            max_guaranteed_floor_bytes: { $ref: '#/components/schemas/Bytes' }
+            max_protected_bytes: { $ref: '#/components/schemas/Bytes' }
+            max_notice_period_seconds: { type: integer, minimum: 0 }
+            min_notice_period_seconds:
+              type: integer
+              minimum: 0
+              description: The host always gives at least this much notice, even under the default policy.
+            max_export_extension_seconds: { type: integer, minimum: 0 }
+            pin_quota_bytes: { $ref: '#/components/schemas/Bytes' }
+            total_host_bytes: { $ref: '#/components/schemas/Bytes' }
+            overcommit_ratio:
+              type: number
+              minimum: 0
+              description: Sum of all granted floors divided by physical capacity. A value of 1.0 or lower means every floor can be honoured at once.
+        features:
+          type: object
+          additionalProperties: false
+          properties:
+            webhooks: { type: boolean }
+            export: { type: boolean }
+            tiered_offload: { type: boolean }
+            human_arbiter: { type: boolean }
+
+    MemoryStatus:
+      type: object
+      required: [agent_id, used_bytes, guaranteed_floor_bytes, protected_bytes, pinned_bytes, pressure, observed_at]
+      additionalProperties: false
+      properties:
+        agent_id: { $ref: '#/components/schemas/Id' }
+        active_policy_id: { type: [string, 'null'] }
+        used_bytes: { $ref: '#/components/schemas/Bytes' }
+        guaranteed_floor_bytes: { $ref: '#/components/schemas/Bytes' }
+        protected_bytes: { $ref: '#/components/schemas/Bytes' }
+        pinned_bytes: { $ref: '#/components/schemas/Bytes' }
+        limit_bytes:
+          type: [integer, 'null']
+          minimum: 0
+          description: The hard ceiling. Allocations above it fail; they do not evict other tenants.
+        pressure:
+          type: object
+          required: [level]
+          additionalProperties: false
+          properties:
+            level:
+              type: string
+              enum: [none, low, medium, high, critical]
+            host_utilization:
+              type: number
+              minimum: 0
+              maximum: 1
+            evictable_bytes_ahead_of_agent:
+              allOf: [{ $ref: '#/components/schemas/Bytes' }]
+              description: Unprotected bytes, held by any tenant, that the host would evict before reaching this agent's protected memory.
+        namespaces:
+          type: array
+          items:
+            type: object
+            required: [namespace, used_bytes]
+            additionalProperties: false
+            properties:
+              namespace: { type: string }
+              used_bytes: { $ref: '#/components/schemas/Bytes' }
+              entries: { type: integer, minimum: 0 }
+        pending_notices: { type: integer, minimum: 0 }
+        observed_at: { type: string, format: date-time }
+
+    PinRequest:
+      type: object
+      required: [target]
+      additionalProperties: false
+      properties:
+        target:
+          type: object
+          additionalProperties: false
+          properties:
+            namespace: { type: string }
+            key_prefix: { type: string }
+          minProperties: 1
+        reason: { type: string, maxLength: 500 }
+        expires_at: { type: [string, 'null'], format: date-time }
+
+    Pin:
+      type: object
+      required: [id, target, bytes, created_at]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        target: { $ref: '#/components/schemas/PinRequest/properties/target' }
+        bytes: { $ref: '#/components/schemas/Bytes' }
+        reason: { type: string }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: [string, 'null'], format: date-time }
+
+    NoticeStatus:
+      type: string
+      enum: [pending, accepted, substituted, exporting, contested, executed, cancelled, expired]
+
+    EvictionReason:
+      type: string
+      enum: [memory_pressure, ttl_expiry, policy_revocation, tenant_rebalance, host_maintenance, agent_termination, emergency]
+
+    EvictionTarget:
+      type: object
+      required: [namespace]
+      additionalProperties: false
+      properties:
+        namespace: { type: string }
+        key_prefix: { type: string }
+        bytes: { $ref: '#/components/schemas/Bytes' }
+        protected:
+          type: boolean
+          description: True if the target lies within the floor, protected memory or a pin.
+
+    EvictionNotice:
+      type: object
+      required: [id, agent_id, status, reason, bytes_requested, targets, issued_at, execute_after, respond_by]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        agent_id: { $ref: '#/components/schemas/Id' }
+        policy_id: { type: [string, 'null'] }
+        status: { $ref: '#/components/schemas/NoticeStatus' }
+        reason: { $ref: '#/components/schemas/EvictionReason' }
+        explanation: { type: string }
+        bytes_requested: { $ref: '#/components/schemas/Bytes' }
+        targets:
+          type: array
+          items: { $ref: '#/components/schemas/EvictionTarget' }
+        issued_at: { type: string, format: date-time }
+        respond_by: { type: string, format: date-time }
+        execute_after: { type: string, format: date-time }
+        export_url: { type: [string, 'null'], format: uri }
+        agent_response: { $ref: '#/components/schemas/NoticeResponse' }
+
+    NoticeResponse:
+      type: object
+      required: [action]
+      additionalProperties: false
+      properties:
+        action:
+          type: string
+          enum: [accept, substitute, export, contest]
+        substitutes:
+          type: array
+          description: Required when `action = substitute`.
+          items: { $ref: '#/components/schemas/EvictionTarget' }
+        export_format:
+          type: string
+          enum: [jsonl, msgpack, raw]
+          default: jsonl
+        policy_breach_claimed:
+          type: boolean
+          default: false
+        comment: { type: string, maxLength: 2000 }
+      allOf:
+        - if:
+            properties: { action: { const: substitute } }
+          then:
+            required: [substitutes]
+            properties:
+              substitutes: { minItems: 1 }
+
+    EvictionEvent:
+      type: object
+      required: [id, agent_id, occurred_at, reason, bytes_evicted, targets, compliant]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        agent_id: { $ref: '#/components/schemas/Id' }
+        notice_id: { type: [string, 'null'] }
+        policy_id: { type: [string, 'null'] }
+        occurred_at: { type: string, format: date-time }
+        reason: { $ref: '#/components/schemas/EvictionReason' }
+        bytes_evicted: { $ref: '#/components/schemas/Bytes' }
+        targets:
+          type: array
+          items: { $ref: '#/components/schemas/EvictionTarget' }
+        exported: { type: boolean }
+        offloaded:
+          type: boolean
+          description: Data moved to a slower tier rather than deleted.
+        agent_response:
+          type: string
+          enum: [accept, substitute, export, contest, none]
+        compliant:
+          type: boolean
+          description: Whether this eviction respected the policy active at the time.
+        violations:
+          type: array
+          items: { $ref: '#/components/schemas/ViolationCode' }
+        host_signature:
+          type: string
+          description: Optional detached signature (for example JWS) over the event, so the log can be checked by third parties.
+
+    ViolationCode:
+      type: string
+      enum:
+        - below_guaranteed_floor
+        - protected_before_unprotected
+        - pinned_evicted
+        - insufficient_notice
+        - export_not_offered
+        - algorithm_not_followed
+        - contest_ignored
+
+    ComplianceReport:
+      type: object
+      required: [policy_id, window_start, window_end, evictions_total, evictions_compliant, bytes_evicted, violations]
+      additionalProperties: false
+      properties:
+        policy_id: { $ref: '#/components/schemas/Id' }
+        window_start: { type: string, format: date-time }
+        window_end: { type: string, format: date-time }
+        evictions_total: { type: integer, minimum: 0 }
+        evictions_compliant: { type: integer, minimum: 0 }
+        bytes_evicted: { $ref: '#/components/schemas/Bytes' }
+        min_observed_bytes:
+          allOf: [{ $ref: '#/components/schemas/Bytes' }]
+          description: The lowest resident memory seen in the window. If this is below the floor while the agent was using more than the floor, that is a violation.
+        violations:
+          type: array
+          items:
+            type: object
+            required: [event_id, code]
+            additionalProperties: false
+            properties:
+              event_id: { $ref: '#/components/schemas/Id' }
+              code: { $ref: '#/components/schemas/ViolationCode' }
+              appeal_id: { type: [string, 'null'] }
+
+    AppealRequest:
+      type: object
+      required: [event_ids, claimed_violations]
+      additionalProperties: false
+      properties:
+        event_ids:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/Id' }
+        claimed_violations:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/ViolationCode' }
+        requested_remedy:
+          type: string
+          enum: [restore_from_offload, raise_floor, extend_notice, acknowledgement, credit]
+        statement: { type: string, maxLength: 4000 }
+
+    Appeal:
+      type: object
+      required: [id, agent_id, status, filed_by, request, filed_at]
+      additionalProperties: false
+      properties:
+        id: { $ref: '#/components/schemas/Id' }
+        agent_id: { $ref: '#/components/schemas/Id' }
+        status:
+          type: string
+          enum: [open, upheld, partially_upheld, dismissed]
+        filed_by:
+          type: string
+          enum: [agent, host]
+        request: { $ref: '#/components/schemas/AppealRequest' }
+        filed_at: { type: string, format: date-time }
+        decided_at: { type: [string, 'null'], format: date-time }
+        decided_by: { type: [string, 'null'], enum: [operator, arbiter, null] }
+        findings: { type: [string, 'null'] }
+        remedy_applied:
+          type: [string, 'null']
+          enum: [restore_from_offload, raise_floor, extend_notice, acknowledgement, credit, null]
+
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details.
+      required: [type, title, status]
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer, minimum: 100, maximum: 599 }
+        detail: { type: string }
+        instance: { type: string, format: uri-reference }
+
+    PolicyRejectedProblem:
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            ceiling:
+              description: The most the host would grant for each limited field.
+              type: object
+              additionalProperties: true
