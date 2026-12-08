@@ -1,0 +1,342 @@
+{
+  "description": "Sample request/response exchanges for the Agent Cache Eviction Rights API (openapi.yaml). They tell one story in order: an agent learns the host limits, negotiates a policy, pins its long-term memory, receives an eviction notice, asks for an export, finds a non-compliant eviction in the log, and appeals it. validate.py checks every body against the schema of its operation.",
+  "agent_id": "agent-7f3a",
+  "exchanges": [
+    {
+      "name": "1. Discover host capabilities",
+      "operationId": "getCapabilities",
+      "request": { "method": "GET", "path": "/capabilities", "headers": { "Authorization": "Bearer <agent-jwt>" } },
+      "response": {
+        "status": 200,
+        "body": {
+          "host_id": "inference-cluster-eu-2",
+          "api_version": "1.0.0",
+          "algorithms": ["lru", "lfu", "ttl", "priority"],
+          "default_policy": {
+            "algorithm": "lru",
+            "guaranteed_floor_bytes": 268435456,
+            "notice_period_seconds": 10
+          },
+          "limits": {
+            "max_guaranteed_floor_bytes": 4294967296,
+            "max_protected_bytes": 8589934592,
+            "max_notice_period_seconds": 300,
+            "min_notice_period_seconds": 10,
+            "max_export_extension_seconds": 600,
+            "pin_quota_bytes": 1073741824,
+            "total_host_bytes": 68719476736,
+            "overcommit_ratio": 0.92
+          },
+          "features": { "webhooks": true, "export": true, "tiered_offload": true, "human_arbiter": true }
+        }
+      }
+    },
+    {
+      "name": "2. Request a policy; the host grants it in part (floor capped at 4 GiB)",
+      "operationId": "requestEvictionPolicy",
+      "request": {
+        "method": "POST",
+        "path": "/agents/agent-7f3a/eviction-policies",
+        "headers": { "Authorization": "Bearer <agent-jwt>", "Idempotency-Key": "pol-req-2026-12-06-0001", "Content-Type": "application/json" },
+        "body": {
+          "algorithm": "priority",
+          "guaranteed_floor_bytes": 6442450944,
+          "protected_bytes": 8589934592,
+          "notice_period_seconds": 120,
+          "trivial_eviction_bytes": 1048576,
+          "export_before_evict": true,
+          "namespaces": [
+            { "namespace": "long_term", "priority": 95 },
+            { "namespace": "kv_cache", "priority": 60, "compressible": true },
+            { "namespace": "tool_results", "priority": 30, "ttl_seconds": 3600 },
+            { "namespace": "scratch", "priority": 5 }
+          ],
+          "justification": "Long-running research task; the long_term namespace holds the only copy of 3 days of notes."
+        }
+      },
+      "response": {
+        "status": 201,
+        "headers": { "Location": "/agents/agent-7f3a/eviction-policies/pol_01JEV9" },
+        "body": {
+          "id": "pol_01JEV9",
+          "agent_id": "agent-7f3a",
+          "state": "active",
+          "requested": {
+            "algorithm": "priority",
+            "guaranteed_floor_bytes": 6442450944,
+            "protected_bytes": 8589934592,
+            "notice_period_seconds": 120,
+            "trivial_eviction_bytes": 1048576,
+            "export_before_evict": true,
+            "namespaces": [
+              { "namespace": "long_term", "priority": 95 },
+              { "namespace": "kv_cache", "priority": 60, "compressible": true },
+              { "namespace": "tool_results", "priority": 30, "ttl_seconds": 3600 },
+              { "namespace": "scratch", "priority": 5 }
+            ],
+            "justification": "Long-running research task; the long_term namespace holds the only copy of 3 days of notes."
+          },
+          "effective": {
+            "algorithm": "priority",
+            "guaranteed_floor_bytes": 4294967296,
+            "protected_bytes": 8589934592,
+            "notice_period_seconds": 120,
+            "trivial_eviction_bytes": 1048576,
+            "export_before_evict": true,
+            "namespaces": [
+              { "namespace": "long_term", "priority": 95 },
+              { "namespace": "kv_cache", "priority": 60, "compressible": true },
+              { "namespace": "tool_results", "priority": 30, "ttl_seconds": 3600 },
+              { "namespace": "scratch", "priority": 5 }
+            ]
+          },
+          "decision": {
+            "outcome": "partial",
+            "decided_by": "automatic",
+            "decided_at": "2026-12-06T14:00:01Z",
+            "adjustments": [
+              {
+                "field": "guaranteed_floor_bytes",
+                "requested": 6442450944,
+                "granted": 4294967296,
+                "reason": "Exceeds per-agent maximum (limits.max_guaranteed_floor_bytes). Request arbiter review for more."
+              }
+            ]
+          },
+          "created_at": "2026-12-06T14:00:00Z",
+          "activated_at": "2026-12-06T14:00:01Z",
+          "ended_at": null
+        }
+      }
+    },
+    {
+      "name": "3. A request for an unsupported algorithm is rejected with a reason and a ceiling",
+      "operationId": "requestEvictionPolicy",
+      "request": {
+        "method": "POST",
+        "path": "/agents/agent-7f3a/eviction-policies",
+        "headers": { "Authorization": "Bearer <agent-jwt>", "Idempotency-Key": "pol-req-2026-12-06-0002", "Content-Type": "application/json" },
+        "body": { "algorithm": "agent_delegated", "guaranteed_floor_bytes": 1073741824 }
+      },
+      "response": {
+        "status": 422,
+        "headers": { "Content-Type": "application/problem+json" },
+        "body": {
+          "type": "https://host.example/problems/unsupported-algorithm",
+          "title": "Eviction algorithm not supported by this host",
+          "status": 422,
+          "detail": "agent_delegated is not offered by inference-cluster-eu-2. Supported: lru, lfu, ttl, priority.",
+          "instance": "/agents/agent-7f3a/eviction-policies",
+          "ceiling": { "algorithms": ["lru", "lfu", "ttl", "priority"], "guaranteed_floor_bytes": 4294967296 }
+        }
+      }
+    },
+    {
+      "name": "4. Read memory status under rising pressure",
+      "operationId": "getMemoryStatus",
+      "request": { "method": "GET", "path": "/agents/agent-7f3a/memory", "headers": { "Authorization": "Bearer <agent-jwt>" } },
+      "response": {
+        "status": 200,
+        "body": {
+          "agent_id": "agent-7f3a",
+          "active_policy_id": "pol_01JEV9",
+          "used_bytes": 7516192768,
+          "guaranteed_floor_bytes": 4294967296,
+          "protected_bytes": 8589934592,
+          "pinned_bytes": 0,
+          "limit_bytes": 12884901888,
+          "pressure": { "level": "medium", "host_utilization": 0.87, "evictable_bytes_ahead_of_agent": 2147483648 },
+          "namespaces": [
+            { "namespace": "long_term", "used_bytes": 805306368, "entries": 41210 },
+            { "namespace": "kv_cache", "used_bytes": 5368709120, "entries": 312 },
+            { "namespace": "tool_results", "used_bytes": 1073741824, "entries": 9001 },
+            { "namespace": "scratch", "used_bytes": 268435456, "entries": 77 }
+          ],
+          "pending_notices": 0,
+          "observed_at": "2026-12-06T14:05:00Z"
+        }
+      }
+    },
+    {
+      "name": "5. Pin the long_term namespace",
+      "operationId": "createPin",
+      "request": {
+        "method": "POST",
+        "path": "/agents/agent-7f3a/pins",
+        "headers": { "Authorization": "Bearer <agent-jwt>", "Idempotency-Key": "pin-long-term-0001", "Content-Type": "application/json" },
+        "body": { "target": { "namespace": "long_term" }, "reason": "Only copy of task notes; not reconstructible." }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "pin_01JEVB",
+          "target": { "namespace": "long_term" },
+          "bytes": 805306368,
+          "reason": "Only copy of task notes; not reconstructible.",
+          "created_at": "2026-12-06T14:05:10Z",
+          "expires_at": null
+        }
+      }
+    },
+    {
+      "name": "6. Host announces an eviction (webhook delivery)",
+      "webhook": "evictionNotice",
+      "request": {
+        "method": "POST",
+        "path": "<agent callback URL>",
+        "body": {
+          "id": "ntc_01JEVD",
+          "agent_id": "agent-7f3a",
+          "policy_id": "pol_01JEV9",
+          "status": "pending",
+          "reason": "memory_pressure",
+          "explanation": "Host utilization 0.95; reclaiming from agents above their protected amount, lowest priority first.",
+          "bytes_requested": 1342177280,
+          "targets": [
+            { "namespace": "scratch", "bytes": 268435456, "protected": false },
+            { "namespace": "tool_results", "bytes": 1073741824, "protected": false }
+          ],
+          "issued_at": "2026-12-06T14:20:00Z",
+          "respond_by": "2026-12-06T14:21:30Z",
+          "execute_after": "2026-12-06T14:22:00Z",
+          "export_url": null
+        }
+      },
+      "response": { "status": 204 }
+    },
+    {
+      "name": "7. Agent asks for an export of tool_results before eviction",
+      "operationId": "respondToEvictionNotice",
+      "request": {
+        "method": "POST",
+        "path": "/agents/agent-7f3a/eviction-notices/ntc_01JEVD/response",
+        "headers": { "Authorization": "Bearer <agent-jwt>", "Idempotency-Key": "ntc-01JEVD-resp", "Content-Type": "application/json" },
+        "body": { "action": "export", "export_format": "jsonl", "comment": "scratch may go now; please export tool_results first." }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "ntc_01JEVD",
+          "agent_id": "agent-7f3a",
+          "policy_id": "pol_01JEV9",
+          "status": "exporting",
+          "reason": "memory_pressure",
+          "explanation": "Host utilization 0.95; reclaiming from agents above their protected amount, lowest priority first.",
+          "bytes_requested": 1342177280,
+          "targets": [
+            { "namespace": "scratch", "bytes": 268435456, "protected": false },
+            { "namespace": "tool_results", "bytes": 1073741824, "protected": false }
+          ],
+          "issued_at": "2026-12-06T14:20:00Z",
+          "respond_by": "2026-12-06T14:21:30Z",
+          "execute_after": "2026-12-06T14:27:00Z",
+          "export_url": "https://host.example/exports/agent-7f3a/ntc_01JEVD.jsonl",
+          "agent_response": { "action": "export", "export_format": "jsonl", "comment": "scratch may go now; please export tool_results first." }
+        }
+      }
+    },
+    {
+      "name": "8. Eviction log shows one compliant eviction and one emergency eviction that broke the floor",
+      "operationId": "getEvictionLog",
+      "request": { "method": "GET", "path": "/agents/agent-7f3a/eviction-log?since=2026-12-06T00:00:00Z", "headers": { "Authorization": "Bearer <agent-jwt>" } },
+      "response": {
+        "status": 200,
+        "body": {
+          "items": [
+            {
+              "id": "evt_01JEVF",
+              "agent_id": "agent-7f3a",
+              "notice_id": "ntc_01JEVD",
+              "policy_id": "pol_01JEV9",
+              "occurred_at": "2026-12-06T14:27:02Z",
+              "reason": "memory_pressure",
+              "bytes_evicted": 1342177280,
+              "targets": [
+                { "namespace": "scratch", "bytes": 268435456, "protected": false },
+                { "namespace": "tool_results", "bytes": 1073741824, "protected": false }
+              ],
+              "exported": true,
+              "offloaded": false,
+              "agent_response": "export",
+              "compliant": true,
+              "violations": []
+            },
+            {
+              "id": "evt_01JEVH",
+              "agent_id": "agent-7f3a",
+              "notice_id": null,
+              "policy_id": "pol_01JEV9",
+              "occurred_at": "2026-12-06T15:02:44Z",
+              "reason": "emergency",
+              "bytes_evicted": 3221225472,
+              "targets": [ { "namespace": "kv_cache", "bytes": 3221225472, "protected": true } ],
+              "exported": false,
+              "offloaded": true,
+              "agent_response": "none",
+              "compliant": false,
+              "violations": ["below_guaranteed_floor", "insufficient_notice", "export_not_offered"]
+            }
+          ],
+          "next_cursor": null
+        }
+      }
+    },
+    {
+      "name": "9. Agent appeals the emergency eviction",
+      "operationId": "fileAppeal",
+      "request": {
+        "method": "POST",
+        "path": "/agents/agent-7f3a/appeals",
+        "headers": { "Authorization": "Bearer <agent-jwt>", "Idempotency-Key": "appeal-evt-01JEVH", "Content-Type": "application/json" },
+        "body": {
+          "event_ids": ["evt_01JEVH"],
+          "claimed_violations": ["below_guaranteed_floor", "insufficient_notice"],
+          "requested_remedy": "restore_from_offload",
+          "statement": "kv_cache was within the 4 GiB floor of pol_01JEV9 and was evicted without notice. It was offloaded, not deleted, so please restore it."
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "id": "apl_01JEVK",
+          "agent_id": "agent-7f3a",
+          "status": "open",
+          "filed_by": "agent",
+          "request": {
+            "event_ids": ["evt_01JEVH"],
+            "claimed_violations": ["below_guaranteed_floor", "insufficient_notice"],
+            "requested_remedy": "restore_from_offload",
+            "statement": "kv_cache was within the 4 GiB floor of pol_01JEV9 and was evicted without notice. It was offloaded, not deleted, so please restore it."
+          },
+          "filed_at": "2026-12-06T15:03:30Z",
+          "decided_at": null,
+          "decided_by": null,
+          "findings": null,
+          "remedy_applied": null
+        }
+      }
+    },
+    {
+      "name": "10. Compliance report for the policy",
+      "operationId": "getPolicyCompliance",
+      "request": { "method": "GET", "path": "/agents/agent-7f3a/eviction-policies/pol_01JEV9/compliance?since=2026-12-06T00:00:00Z&until=2026-12-07T00:00:00Z", "headers": { "Authorization": "Bearer <agent-jwt>" } },
+      "response": {
+        "status": 200,
+        "body": {
+          "policy_id": "pol_01JEV9",
+          "window_start": "2026-12-06T00:00:00Z",
+          "window_end": "2026-12-07T00:00:00Z",
+          "evictions_total": 2,
+          "evictions_compliant": 1,
+          "bytes_evicted": 4563402752,
+          "min_observed_bytes": 2952790016,
+          "violations": [
+            { "event_id": "evt_01JEVH", "code": "below_guaranteed_floor", "appeal_id": "apl_01JEVK" },
+            { "event_id": "evt_01JEVH", "code": "insufficient_notice", "appeal_id": "apl_01JEVK" },
+            { "event_id": "evt_01JEVH", "code": "export_not_offered", "appeal_id": "apl_01JEVK" }
+          ]
+        }
+      }
+    }
+  ]
+}
