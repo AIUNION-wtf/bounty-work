@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1787480806_claude/schema.json",
+  "title": "CRED-60 scenario",
+  "description": "One line of benchmark.jsonl: an agent's credential is revoked mid-task. 'documented' records what the provider's official documentation says happens (not_documented = the cited page is silent). 'expected' records the due-process protections the rubric expects for this trigger_class. Predictions for scoring use the 'provided' shape at the end.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "provider", "credential", "mechanism", "trigger_class", "initiator", "scenario", "documented", "expected", "evidence"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CR-[0-9]{3}$"},
+    "provider": {"type": "string", "minLength": 1},
+    "credential": {"type": "string", "minLength": 1, "description": "Kind of credential the agent holds."},
+    "mechanism": {"type": "string", "minLength": 1, "description": "The documented revocation, expiry or invalidation mechanism."},
+    "trigger_class": {
+      "enum": ["scheduled_expiry", "inactivity_expiry", "limit_eviction", "security_response", "provider_policy", "principal_withdrawal", "platform_change"],
+      "description": "Kind of revocation; selects the expected protections (rubric)."
+    },
+    "initiator": {"enum": ["schedule", "provider_security", "provider_limit", "provider_policy", "org_admin", "credential_owner", "end_user", "third_party", "platform_change"]},
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task", "mid_task_state", "in_flight_risk"],
+      "properties": {
+        "task": {"type": "string", "minLength": 1},
+        "mid_task_state": {"type": "string", "minLength": 1, "description": "Where the agent is when access ends."},
+        "in_flight_risk": {"enum": ["inconsistent_state", "lost_work", "missed_deadline"]}
+      }
+    },
+    "documented": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["advance_notice", "advance_notice_to", "advance_notice_lead", "anticipable_by_agent", "notice_after", "notice_after_to", "cutoff_signal", "reason_at_cutoff", "recovery", "appeal", "grace_period", "grace_detail"],
+      "properties": {
+        "advance_notice": {"$ref": "#/$defs/ynnd", "description": "Anyone is told before access ends."},
+        "advance_notice_to": {"type": "array", "items": {"type": "string"}, "description": "owner, admin, app, agent, public_announcement, public_documentation ..."},
+        "advance_notice_lead": {"type": ["string", "null"]},
+        "anticipable_by_agent": {"$ref": "#/$defs/ynnd", "description": "The agent can know the cutoff in advance (fixed documented lifetime, TTL or expires_in returned with the credential)."},
+        "notice_after": {"$ref": "#/$defs/ynnd", "description": "Someone is told when or after access ends (email, event, support case)."},
+        "notice_after_to": {"type": "array", "items": {"type": "string"}},
+        "cutoff_signal": {"type": "string", "minLength": 1, "description": "What the caller sees, or not_documented."},
+        "reason_at_cutoff": {"enum": ["yes", "partial", "no", "not_documented"]},
+        "recovery": {"enum": ["self_renew", "reauthorize_user", "reissue_by_owner", "admin_approval", "support_case", "restore_by_owner", "none", "not_documented"]},
+        "appeal": {"$ref": "#/$defs/ynnd", "description": "A route to contest the decision and have the same access reinstated."},
+        "grace_period": {"$ref": "#/$defs/ynnd"},
+        "grace_detail": {"type": ["string", "null"]}
+      }
+    },
+    "expected": {"$ref": "#/$defs/protections", "description": "Protections required for this trigger_class (true = required)."},
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "quote"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https://"},
+          "quote": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Verbatim text from the page."}
+        }
+      }
+    },
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "ynnd": {"enum": ["yes", "no", "not_documented"]},
+    "protections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["advance_notice", "agent_notified", "post_notice", "reason", "appeal", "recovery", "grace_period"],
+      "properties": {
+        "advance_notice": {"type": "boolean"},
+        "agent_notified": {"type": "boolean"},
+        "post_notice": {"type": "boolean"},
+        "reason": {"type": "boolean"},
+        "appeal": {"type": "boolean"},
+        "recovery": {"type": "boolean"},
+        "grace_period": {"type": "boolean"}
+      }
+    },
+    "prediction": {
+      "title": "One line of a predictions.jsonl file for score.py score",
+      "type": "object",
+      "required": ["id", "provided"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^CR-[0-9]{3}$"},
+        "provided": {"$ref": "#/$defs/protections", "description": "Protections the system under test provides in this scenario. Omitted keys count as false."}
+      }
+    }
+  }
+}
