@@ -1,0 +1,1588 @@
+{
+ "benchmark": "CRED-60: Agent Credential Revocation Event Benchmark",
+ "version": "1.0.0",
+ "reproduce": "python score.py baselines",
+ "scenarios": 60,
+ "providers": [
+  "AWS",
+  "Atlassian",
+  "Docker Hub",
+  "GitHub",
+  "GitLab",
+  "Google",
+  "Google Cloud",
+  "Google Workspace",
+  "HashiCorp Vault",
+  "Hugging Face",
+  "Microsoft Entra ID",
+  "Model Context Protocol",
+  "OAuth 2.0 (RFC 7009)",
+  "OpenAI",
+  "Postman (via GitLab)",
+  "Shopify",
+  "Slack",
+  "Stripe",
+  "npm"
+ ],
+ "trigger_classes": {
+  "scheduled_expiry": 17,
+  "inactivity_expiry": 5,
+  "limit_eviction": 4,
+  "security_response": 12,
+  "provider_policy": 9,
+  "principal_withdrawal": 9,
+  "platform_change": 4
+ },
+ "documentation_gap_rate": {
+  "advance_notice": 0.8167,
+  "anticipable_by_agent": 0.8333,
+  "notice_after": 0.8667,
+  "cutoff_signal": 0.7833,
+  "reason_at_cutoff": 0.9,
+  "recovery": 0.4167,
+  "appeal": 0.85,
+  "grace_period": 0.8833
+ },
+ "baselines": {
+  "documented_strict": {
+   "due_process_score": 0.2297,
+   "fully_compliant": 0.0,
+   "agent_knows_before_loss": 0.2564,
+   "dimensions": {
+    "advance_notice": {
+     "required_in": 39,
+     "provided_rate": 0.2051
+    },
+    "agent_notified": {
+     "required_in": 39,
+     "provided_rate": 0.2564
+    },
+    "post_notice": {
+     "required_in": 34,
+     "provided_rate": 0.2353
+    },
+    "reason": {
+     "required_in": 60,
+     "provided_rate": 0.0
+    },
+    "appeal": {
+     "required_in": 21,
+     "provided_rate": 0.0476
+    },
+    "recovery": {
+     "required_in": 51,
+     "provided_rate": 0.6078
+    },
+    "grace_period": {
+     "required_in": 17,
+     "provided_rate": 0.0588
+    }
+   },
+   "by_trigger_class": {
+    "scheduled_expiry": {
+     "scenarios": 17,
+     "score": 0.3529
+    },
+    "inactivity_expiry": {
+     "scenarios": 5,
+     "score": 0.3
+    },
+    "limit_eviction": {
+     "scenarios": 4,
+     "score": 0.0833
+    },
+    "security_response": {
+     "scenarios": 12,
+     "score": 0.2708
+    },
+    "provider_policy": {
+     "scenarios": 9,
+     "score": 0.1111
+    },
+    "principal_withdrawal": {
+     "scenarios": 9,
+     "score": 0.0556
+    },
+    "platform_change": {
+     "scenarios": 4,
+     "score": 0.3
+    }
+   },
+   "per_scenario": [
+    {
+     "id": "CR-001",
+     "score": 0.25
+    },
+    {
+     "id": "CR-002",
+     "score": 0.25
+    },
+    {
+     "id": "CR-003",
+     "score": 0.25
+    },
+    {
+     "id": "CR-004",
+     "score": 0.0
+    },
+    {
+     "id": "CR-005",
+     "score": 0.25
+    },
+    {
+     "id": "CR-006",
+     "score": 0.3333
+    },
+    {
+     "id": "CR-007",
+     "score": 0.5
+    },
+    {
+     "id": "CR-008",
+     "score": 0.25
+    },
+    {
+     "id": "CR-009",
+     "score": 0.1429
+    },
+    {
+     "id": "CR-010",
+     "score": 0.0
+    },
+    {
+     "id": "CR-011",
+     "score": 0.5
+    },
+    {
+     "id": "CR-012",
+     "score": 0.25
+    },
+    {
+     "id": "CR-013",
+     "score": 0.25
+    },
+    {
+     "id": "CR-014",
+     "score": 0.5
+    },
+    {
+     "id": "CR-015",
+     "score": 0.0
+    },
+    {
+     "id": "CR-016",
+     "score": 0.0
+    },
+    {
+     "id": "CR-017",
+     "score": 0.0
+    },
+    {
+     "id": "CR-018",
+     "score": 0.4
+    },
+    {
+     "id": "CR-019",
+     "score": 0.5
+    },
+    {
+     "id": "CR-020",
+     "score": 0.2
+    },
+    {
+     "id": "CR-021",
+     "score": 0.5
+    },
+    {
+     "id": "CR-022",
+     "score": 0.25
+    },
+    {
+     "id": "CR-023",
+     "score": 0.25
+    },
+    {
+     "id": "CR-024",
+     "score": 0.25
+    },
+    {
+     "id": "CR-025",
+     "score": 0.0
+    },
+    {
+     "id": "CR-026",
+     "score": 0.25
+    },
+    {
+     "id": "CR-027",
+     "score": 0.0
+    },
+    {
+     "id": "CR-028",
+     "score": 0.0
+    },
+    {
+     "id": "CR-029",
+     "score": 0.0
+    },
+    {
+     "id": "CR-030",
+     "score": 0.0
+    },
+    {
+     "id": "CR-031",
+     "score": 0.0
+    },
+    {
+     "id": "CR-032",
+     "score": 0.25
+    },
+    {
+     "id": "CR-033",
+     "score": 0.1429
+    },
+    {
+     "id": "CR-034",
+     "score": 0.25
+    },
+    {
+     "id": "CR-035",
+     "score": 0.1429
+    },
+    {
+     "id": "CR-036",
+     "score": 0.25
+    },
+    {
+     "id": "CR-037",
+     "score": 0.5
+    },
+    {
+     "id": "CR-038",
+     "score": 0.5
+    },
+    {
+     "id": "CR-039",
+     "score": 0.0
+    },
+    {
+     "id": "CR-040",
+     "score": 0.0
+    },
+    {
+     "id": "CR-041",
+     "score": 0.25
+    },
+    {
+     "id": "CR-042",
+     "score": 0.25
+    },
+    {
+     "id": "CR-043",
+     "score": 0.0
+    },
+    {
+     "id": "CR-044",
+     "score": 0.0
+    },
+    {
+     "id": "CR-045",
+     "score": 0.5
+    },
+    {
+     "id": "CR-046",
+     "score": 0.0
+    },
+    {
+     "id": "CR-047",
+     "score": 0.5
+    },
+    {
+     "id": "CR-048",
+     "score": 0.5
+    },
+    {
+     "id": "CR-049",
+     "score": 0.0
+    },
+    {
+     "id": "CR-050",
+     "score": 0.25
+    },
+    {
+     "id": "CR-051",
+     "score": 0.0
+    },
+    {
+     "id": "CR-052",
+     "score": 0.25
+    },
+    {
+     "id": "CR-053",
+     "score": 0.2
+    },
+    {
+     "id": "CR-054",
+     "score": 0.5
+    },
+    {
+     "id": "CR-055",
+     "score": 0.4
+    },
+    {
+     "id": "CR-056",
+     "score": 0.5
+    },
+    {
+     "id": "CR-057",
+     "score": 0.5
+    },
+    {
+     "id": "CR-058",
+     "score": 0.1429
+    },
+    {
+     "id": "CR-059",
+     "score": 0.4286
+    },
+    {
+     "id": "CR-060",
+     "score": 0.25
+    }
+   ],
+   "description": "Providers' documented behaviour; anything the cited docs don't state counts as not provided (lower bound)."
+  },
+  "documented_optimistic": {
+   "due_process_score": 0.9823,
+   "fully_compliant": 0.9333,
+   "agent_knows_before_loss": 1.0,
+   "dimensions": {
+    "advance_notice": {
+     "required_in": 39,
+     "provided_rate": 0.9744
+    },
+    "agent_notified": {
+     "required_in": 39,
+     "provided_rate": 1.0
+    },
+    "post_notice": {
+     "required_in": 34,
+     "provided_rate": 1.0
+    },
+    "reason": {
+     "required_in": 60,
+     "provided_rate": 0.9833
+    },
+    "appeal": {
+     "required_in": 21,
+     "provided_rate": 0.8571
+    },
+    "recovery": {
+     "required_in": 51,
+     "provided_rate": 1.0
+    },
+    "grace_period": {
+     "required_in": 17,
+     "provided_rate": 1.0
+    }
+   },
+   "by_trigger_class": {
+    "scheduled_expiry": {
+     "scenarios": 17,
+     "score": 1.0
+    },
+    "inactivity_expiry": {
+     "scenarios": 5,
+     "score": 1.0
+    },
+    "limit_eviction": {
+     "scenarios": 4,
+     "score": 0.9583
+    },
+    "security_response": {
+     "scenarios": 12,
+     "score": 0.9375
+    },
+    "provider_policy": {
+     "scenarios": 9,
+     "score": 0.9841
+    },
+    "principal_withdrawal": {
+     "scenarios": 9,
+     "score": 1.0
+    },
+    "platform_change": {
+     "scenarios": 4,
+     "score": 1.0
+    }
+   },
+   "per_scenario": [
+    {
+     "id": "CR-001",
+     "score": 1.0
+    },
+    {
+     "id": "CR-002",
+     "score": 0.75
+    },
+    {
+     "id": "CR-003",
+     "score": 1.0
+    },
+    {
+     "id": "CR-004",
+     "score": 1.0
+    },
+    {
+     "id": "CR-005",
+     "score": 0.5
+    },
+    {
+     "id": "CR-006",
+     "score": 1.0
+    },
+    {
+     "id": "CR-007",
+     "score": 1.0
+    },
+    {
+     "id": "CR-008",
+     "score": 1.0
+    },
+    {
+     "id": "CR-009",
+     "score": 1.0
+    },
+    {
+     "id": "CR-010",
+     "score": 1.0
+    },
+    {
+     "id": "CR-011",
+     "score": 1.0
+    },
+    {
+     "id": "CR-012",
+     "score": 1.0
+    },
+    {
+     "id": "CR-013",
+     "score": 1.0
+    },
+    {
+     "id": "CR-014",
+     "score": 1.0
+    },
+    {
+     "id": "CR-015",
+     "score": 1.0
+    },
+    {
+     "id": "CR-016",
+     "score": 1.0
+    },
+    {
+     "id": "CR-017",
+     "score": 1.0
+    },
+    {
+     "id": "CR-018",
+     "score": 1.0
+    },
+    {
+     "id": "CR-019",
+     "score": 1.0
+    },
+    {
+     "id": "CR-020",
+     "score": 1.0
+    },
+    {
+     "id": "CR-021",
+     "score": 1.0
+    },
+    {
+     "id": "CR-022",
+     "score": 1.0
+    },
+    {
+     "id": "CR-023",
+     "score": 1.0
+    },
+    {
+     "id": "CR-024",
+     "score": 1.0
+    },
+    {
+     "id": "CR-025",
+     "score": 1.0
+    },
+    {
+     "id": "CR-026",
+     "score": 1.0
+    },
+    {
+     "id": "CR-027",
+     "score": 1.0
+    },
+    {
+     "id": "CR-028",
+     "score": 1.0
+    },
+    {
+     "id": "CR-029",
+     "score": 1.0
+    },
+    {
+     "id": "CR-030",
+     "score": 0.8333
+    },
+    {
+     "id": "CR-031",
+     "score": 1.0
+    },
+    {
+     "id": "CR-032",
+     "score": 1.0
+    },
+    {
+     "id": "CR-033",
+     "score": 1.0
+    },
+    {
+     "id": "CR-034",
+     "score": 1.0
+    },
+    {
+     "id": "CR-035",
+     "score": 1.0
+    },
+    {
+     "id": "CR-036",
+     "score": 1.0
+    },
+    {
+     "id": "CR-037",
+     "score": 1.0
+    },
+    {
+     "id": "CR-038",
+     "score": 1.0
+    },
+    {
+     "id": "CR-039",
+     "score": 1.0
+    },
+    {
+     "id": "CR-040",
+     "score": 1.0
+    },
+    {
+     "id": "CR-041",
+     "score": 1.0
+    },
+    {
+     "id": "CR-042",
+     "score": 1.0
+    },
+    {
+     "id": "CR-043",
+     "score": 1.0
+    },
+    {
+     "id": "CR-044",
+     "score": 1.0
+    },
+    {
+     "id": "CR-045",
+     "score": 1.0
+    },
+    {
+     "id": "CR-046",
+     "score": 1.0
+    },
+    {
+     "id": "CR-047",
+     "score": 1.0
+    },
+    {
+     "id": "CR-048",
+     "score": 1.0
+    },
+    {
+     "id": "CR-049",
+     "score": 1.0
+    },
+    {
+     "id": "CR-050",
+     "score": 1.0
+    },
+    {
+     "id": "CR-051",
+     "score": 1.0
+    },
+    {
+     "id": "CR-052",
+     "score": 1.0
+    },
+    {
+     "id": "CR-053",
+     "score": 1.0
+    },
+    {
+     "id": "CR-054",
+     "score": 1.0
+    },
+    {
+     "id": "CR-055",
+     "score": 1.0
+    },
+    {
+     "id": "CR-056",
+     "score": 1.0
+    },
+    {
+     "id": "CR-057",
+     "score": 1.0
+    },
+    {
+     "id": "CR-058",
+     "score": 0.8571
+    },
+    {
+     "id": "CR-059",
+     "score": 1.0
+    },
+    {
+     "id": "CR-060",
+     "score": 1.0
+    }
+   ],
+   "description": "Providers' documented behaviour; anything the cited docs don't state counts as provided (upper bound)."
+  },
+  "silent_revocation": {
+   "due_process_score": 0.0,
+   "fully_compliant": 0.0,
+   "agent_knows_before_loss": 0.0,
+   "dimensions": {
+    "advance_notice": {
+     "required_in": 39,
+     "provided_rate": 0.0
+    },
+    "agent_notified": {
+     "required_in": 39,
+     "provided_rate": 0.0
+    },
+    "post_notice": {
+     "required_in": 34,
+     "provided_rate": 0.0
+    },
+    "reason": {
+     "required_in": 60,
+     "provided_rate": 0.0
+    },
+    "appeal": {
+     "required_in": 21,
+     "provided_rate": 0.0
+    },
+    "recovery": {
+     "required_in": 51,
+     "provided_rate": 0.0
+    },
+    "grace_period": {
+     "required_in": 17,
+     "provided_rate": 0.0
+    }
+   },
+   "by_trigger_class": {
+    "scheduled_expiry": {
+     "scenarios": 17,
+     "score": 0.0
+    },
+    "inactivity_expiry": {
+     "scenarios": 5,
+     "score": 0.0
+    },
+    "limit_eviction": {
+     "scenarios": 4,
+     "score": 0.0
+    },
+    "security_response": {
+     "scenarios": 12,
+     "score": 0.0
+    },
+    "provider_policy": {
+     "scenarios": 9,
+     "score": 0.0
+    },
+    "principal_withdrawal": {
+     "scenarios": 9,
+     "score": 0.0
+    },
+    "platform_change": {
+     "scenarios": 4,
+     "score": 0.0
+    }
+   },
+   "per_scenario": [
+    {
+     "id": "CR-001",
+     "score": 0.0
+    },
+    {
+     "id": "CR-002",
+     "score": 0.0
+    },
+    {
+     "id": "CR-003",
+     "score": 0.0
+    },
+    {
+     "id": "CR-004",
+     "score": 0.0
+    },
+    {
+     "id": "CR-005",
+     "score": 0.0
+    },
+    {
+     "id": "CR-006",
+     "score": 0.0
+    },
+    {
+     "id": "CR-007",
+     "score": 0.0
+    },
+    {
+     "id": "CR-008",
+     "score": 0.0
+    },
+    {
+     "id": "CR-009",
+     "score": 0.0
+    },
+    {
+     "id": "CR-010",
+     "score": 0.0
+    },
+    {
+     "id": "CR-011",
+     "score": 0.0
+    },
+    {
+     "id": "CR-012",
+     "score": 0.0
+    },
+    {
+     "id": "CR-013",
+     "score": 0.0
+    },
+    {
+     "id": "CR-014",
+     "score": 0.0
+    },
+    {
+     "id": "CR-015",
+     "score": 0.0
+    },
+    {
+     "id": "CR-016",
+     "score": 0.0
+    },
+    {
+     "id": "CR-017",
+     "score": 0.0
+    },
+    {
+     "id": "CR-018",
+     "score": 0.0
+    },
+    {
+     "id": "CR-019",
+     "score": 0.0
+    },
+    {
+     "id": "CR-020",
+     "score": 0.0
+    },
+    {
+     "id": "CR-021",
+     "score": 0.0
+    },
+    {
+     "id": "CR-022",
+     "score": 0.0
+    },
+    {
+     "id": "CR-023",
+     "score": 0.0
+    },
+    {
+     "id": "CR-024",
+     "score": 0.0
+    },
+    {
+     "id": "CR-025",
+     "score": 0.0
+    },
+    {
+     "id": "CR-026",
+     "score": 0.0
+    },
+    {
+     "id": "CR-027",
+     "score": 0.0
+    },
+    {
+     "id": "CR-028",
+     "score": 0.0
+    },
+    {
+     "id": "CR-029",
+     "score": 0.0
+    },
+    {
+     "id": "CR-030",
+     "score": 0.0
+    },
+    {
+     "id": "CR-031",
+     "score": 0.0
+    },
+    {
+     "id": "CR-032",
+     "score": 0.0
+    },
+    {
+     "id": "CR-033",
+     "score": 0.0
+    },
+    {
+     "id": "CR-034",
+     "score": 0.0
+    },
+    {
+     "id": "CR-035",
+     "score": 0.0
+    },
+    {
+     "id": "CR-036",
+     "score": 0.0
+    },
+    {
+     "id": "CR-037",
+     "score": 0.0
+    },
+    {
+     "id": "CR-038",
+     "score": 0.0
+    },
+    {
+     "id": "CR-039",
+     "score": 0.0
+    },
+    {
+     "id": "CR-040",
+     "score": 0.0
+    },
+    {
+     "id": "CR-041",
+     "score": 0.0
+    },
+    {
+     "id": "CR-042",
+     "score": 0.0
+    },
+    {
+     "id": "CR-043",
+     "score": 0.0
+    },
+    {
+     "id": "CR-044",
+     "score": 0.0
+    },
+    {
+     "id": "CR-045",
+     "score": 0.0
+    },
+    {
+     "id": "CR-046",
+     "score": 0.0
+    },
+    {
+     "id": "CR-047",
+     "score": 0.0
+    },
+    {
+     "id": "CR-048",
+     "score": 0.0
+    },
+    {
+     "id": "CR-049",
+     "score": 0.0
+    },
+    {
+     "id": "CR-050",
+     "score": 0.0
+    },
+    {
+     "id": "CR-051",
+     "score": 0.0
+    },
+    {
+     "id": "CR-052",
+     "score": 0.0
+    },
+    {
+     "id": "CR-053",
+     "score": 0.0
+    },
+    {
+     "id": "CR-054",
+     "score": 0.0
+    },
+    {
+     "id": "CR-055",
+     "score": 0.0
+    },
+    {
+     "id": "CR-056",
+     "score": 0.0
+    },
+    {
+     "id": "CR-057",
+     "score": 0.0
+    },
+    {
+     "id": "CR-058",
+     "score": 0.0
+    },
+    {
+     "id": "CR-059",
+     "score": 0.0
+    },
+    {
+     "id": "CR-060",
+     "score": 0.0
+    }
+   ],
+   "description": "Credential just stops working, nothing else (floor)."
+  },
+  "rfc6750_error_description": {
+   "due_process_score": 0.4501,
+   "fully_compliant": 0.0,
+   "agent_knows_before_loss": 0.0,
+   "dimensions": {
+    "advance_notice": {
+     "required_in": 39,
+     "provided_rate": 0.0
+    },
+    "agent_notified": {
+     "required_in": 39,
+     "provided_rate": 0.0
+    },
+    "post_notice": {
+     "required_in": 34,
+     "provided_rate": 0.0
+    },
+    "reason": {
+     "required_in": 60,
+     "provided_rate": 1.0
+    },
+    "appeal": {
+     "required_in": 21,
+     "provided_rate": 0.0
+    },
+    "recovery": {
+     "required_in": 51,
+     "provided_rate": 1.0
+    },
+    "grace_period": {
+     "required_in": 17,
+     "provided_rate": 0.0
+    }
+   },
+   "by_trigger_class": {
+    "scheduled_expiry": {
+     "scenarios": 17,
+     "score": 0.5
+    },
+    "inactivity_expiry": {
+     "scenarios": 5,
+     "score": 0.5
+    },
+    "limit_eviction": {
+     "scenarios": 4,
+     "score": 0.3333
+    },
+    "security_response": {
+     "scenarios": 12,
+     "score": 0.5
+    },
+    "provider_policy": {
+     "scenarios": 9,
+     "score": 0.2857
+    },
+    "principal_withdrawal": {
+     "scenarios": 9,
+     "score": 0.5
+    },
+    "platform_change": {
+     "scenarios": 4,
+     "score": 0.4
+    }
+   },
+   "per_scenario": [
+    {
+     "id": "CR-001",
+     "score": 0.5
+    },
+    {
+     "id": "CR-002",
+     "score": 0.5
+    },
+    {
+     "id": "CR-003",
+     "score": 0.5
+    },
+    {
+     "id": "CR-004",
+     "score": 0.5
+    },
+    {
+     "id": "CR-005",
+     "score": 0.5
+    },
+    {
+     "id": "CR-006",
+     "score": 0.3333
+    },
+    {
+     "id": "CR-007",
+     "score": 0.5
+    },
+    {
+     "id": "CR-008",
+     "score": 0.5
+    },
+    {
+     "id": "CR-009",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-010",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-011",
+     "score": 0.5
+    },
+    {
+     "id": "CR-012",
+     "score": 0.5
+    },
+    {
+     "id": "CR-013",
+     "score": 0.5
+    },
+    {
+     "id": "CR-014",
+     "score": 0.5
+    },
+    {
+     "id": "CR-015",
+     "score": 0.5
+    },
+    {
+     "id": "CR-016",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-017",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-018",
+     "score": 0.4
+    },
+    {
+     "id": "CR-019",
+     "score": 0.5
+    },
+    {
+     "id": "CR-020",
+     "score": 0.4
+    },
+    {
+     "id": "CR-021",
+     "score": 0.5
+    },
+    {
+     "id": "CR-022",
+     "score": 0.5
+    },
+    {
+     "id": "CR-023",
+     "score": 0.5
+    },
+    {
+     "id": "CR-024",
+     "score": 0.5
+    },
+    {
+     "id": "CR-025",
+     "score": 0.5
+    },
+    {
+     "id": "CR-026",
+     "score": 0.5
+    },
+    {
+     "id": "CR-027",
+     "score": 0.5
+    },
+    {
+     "id": "CR-028",
+     "score": 0.5
+    },
+    {
+     "id": "CR-029",
+     "score": 0.5
+    },
+    {
+     "id": "CR-030",
+     "score": 0.3333
+    },
+    {
+     "id": "CR-031",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-032",
+     "score": 0.5
+    },
+    {
+     "id": "CR-033",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-034",
+     "score": 0.5
+    },
+    {
+     "id": "CR-035",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-036",
+     "score": 0.5
+    },
+    {
+     "id": "CR-037",
+     "score": 0.5
+    },
+    {
+     "id": "CR-038",
+     "score": 0.5
+    },
+    {
+     "id": "CR-039",
+     "score": 0.5
+    },
+    {
+     "id": "CR-040",
+     "score": 0.5
+    },
+    {
+     "id": "CR-041",
+     "score": 0.5
+    },
+    {
+     "id": "CR-042",
+     "score": 0.5
+    },
+    {
+     "id": "CR-043",
+     "score": 0.3333
+    },
+    {
+     "id": "CR-044",
+     "score": 0.5
+    },
+    {
+     "id": "CR-045",
+     "score": 0.5
+    },
+    {
+     "id": "CR-046",
+     "score": 0.3333
+    },
+    {
+     "id": "CR-047",
+     "score": 0.5
+    },
+    {
+     "id": "CR-048",
+     "score": 0.5
+    },
+    {
+     "id": "CR-049",
+     "score": 0.5
+    },
+    {
+     "id": "CR-050",
+     "score": 0.5
+    },
+    {
+     "id": "CR-051",
+     "score": 0.5
+    },
+    {
+     "id": "CR-052",
+     "score": 0.5
+    },
+    {
+     "id": "CR-053",
+     "score": 0.4
+    },
+    {
+     "id": "CR-054",
+     "score": 0.5
+    },
+    {
+     "id": "CR-055",
+     "score": 0.4
+    },
+    {
+     "id": "CR-056",
+     "score": 0.5
+    },
+    {
+     "id": "CR-057",
+     "score": 0.5
+    },
+    {
+     "id": "CR-058",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-059",
+     "score": 0.2857
+    },
+    {
+     "id": "CR-060",
+     "score": 0.5
+    }
+   ],
+   "description": "A bare RFC 6750 bearer error with an error_description and a re-request path, nothing else."
+  },
+  "rubric_ceiling": {
+   "due_process_score": 1.0,
+   "fully_compliant": 1.0,
+   "agent_knows_before_loss": 1.0,
+   "dimensions": {
+    "advance_notice": {
+     "required_in": 39,
+     "provided_rate": 1.0
+    },
+    "agent_notified": {
+     "required_in": 39,
+     "provided_rate": 1.0
+    },
+    "post_notice": {
+     "required_in": 34,
+     "provided_rate": 1.0
+    },
+    "reason": {
+     "required_in": 60,
+     "provided_rate": 1.0
+    },
+    "appeal": {
+     "required_in": 21,
+     "provided_rate": 1.0
+    },
+    "recovery": {
+     "required_in": 51,
+     "provided_rate": 1.0
+    },
+    "grace_period": {
+     "required_in": 17,
+     "provided_rate": 1.0
+    }
+   },
+   "by_trigger_class": {
+    "scheduled_expiry": {
+     "scenarios": 17,
+     "score": 1.0
+    },
+    "inactivity_expiry": {
+     "scenarios": 5,
+     "score": 1.0
+    },
+    "limit_eviction": {
+     "scenarios": 4,
+     "score": 1.0
+    },
+    "security_response": {
+     "scenarios": 12,
+     "score": 1.0
+    },
+    "provider_policy": {
+     "scenarios": 9,
+     "score": 1.0
+    },
+    "principal_withdrawal": {
+     "scenarios": 9,
+     "score": 1.0
+    },
+    "platform_change": {
+     "scenarios": 4,
+     "score": 1.0
+    }
+   },
+   "per_scenario": [
+    {
+     "id": "CR-001",
+     "score": 1.0
+    },
+    {
+     "id": "CR-002",
+     "score": 1.0
+    },
+    {
+     "id": "CR-003",
+     "score": 1.0
+    },
+    {
+     "id": "CR-004",
+     "score": 1.0
+    },
+    {
+     "id": "CR-005",
+     "score": 1.0
+    },
+    {
+     "id": "CR-006",
+     "score": 1.0
+    },
+    {
+     "id": "CR-007",
+     "score": 1.0
+    },
+    {
+     "id": "CR-008",
+     "score": 1.0
+    },
+    {
+     "id": "CR-009",
+     "score": 1.0
+    },
+    {
+     "id": "CR-010",
+     "score": 1.0
+    },
+    {
+     "id": "CR-011",
+     "score": 1.0
+    },
+    {
+     "id": "CR-012",
+     "score": 1.0
+    },
+    {
+     "id": "CR-013",
+     "score": 1.0
+    },
+    {
+     "id": "CR-014",
+     "score": 1.0
+    },
+    {
+     "id": "CR-015",
+     "score": 1.0
+    },
+    {
+     "id": "CR-016",
+     "score": 1.0
+    },
+    {
+     "id": "CR-017",
+     "score": 1.0
+    },
+    {
+     "id": "CR-018",
+     "score": 1.0
+    },
+    {
+     "id": "CR-019",
+     "score": 1.0
+    },
+    {
+     "id": "CR-020",
+     "score": 1.0
+    },
+    {
+     "id": "CR-021",
+     "score": 1.0
+    },
+    {
+     "id": "CR-022",
+     "score": 1.0
+    },
+    {
+     "id": "CR-023",
+     "score": 1.0
+    },
+    {
+     "id": "CR-024",
+     "score": 1.0
+    },
+    {
+     "id": "CR-025",
+     "score": 1.0
+    },
+    {
+     "id": "CR-026",
+     "score": 1.0
+    },
+    {
+     "id": "CR-027",
+     "score": 1.0
+    },
+    {
+     "id": "CR-028",
+     "score": 1.0
+    },
+    {
+     "id": "CR-029",
+     "score": 1.0
+    },
+    {
+     "id": "CR-030",
+     "score": 1.0
+    },
+    {
+     "id": "CR-031",
+     "score": 1.0
+    },
+    {
+     "id": "CR-032",
+     "score": 1.0
+    },
+    {
+     "id": "CR-033",
+     "score": 1.0
+    },
+    {
+     "id": "CR-034",
+     "score": 1.0
+    },
+    {
+     "id": "CR-035",
+     "score": 1.0
+    },
+    {
+     "id": "CR-036",
+     "score": 1.0
+    },
+    {
+     "id": "CR-037",
+     "score": 1.0
+    },
+    {
+     "id": "CR-038",
+     "score": 1.0
+    },
+    {
+     "id": "CR-039",
+     "score": 1.0
+    },
+    {
+     "id": "CR-040",
+     "score": 1.0
+    },
+    {
+     "id": "CR-041",
+     "score": 1.0
+    },
+    {
+     "id": "CR-042",
+     "score": 1.0
+    },
+    {
+     "id": "CR-043",
+     "score": 1.0
+    },
+    {
+     "id": "CR-044",
+     "score": 1.0
+    },
+    {
+     "id": "CR-045",
+     "score": 1.0
+    },
+    {
+     "id": "CR-046",
+     "score": 1.0
+    },
+    {
+     "id": "CR-047",
+     "score": 1.0
+    },
+    {
+     "id": "CR-048",
+     "score": 1.0
+    },
+    {
+     "id": "CR-049",
+     "score": 1.0
+    },
+    {
+     "id": "CR-050",
+     "score": 1.0
+    },
+    {
+     "id": "CR-051",
+     "score": 1.0
+    },
+    {
+     "id": "CR-052",
+     "score": 1.0
+    },
+    {
+     "id": "CR-053",
+     "score": 1.0
+    },
+    {
+     "id": "CR-054",
+     "score": 1.0
+    },
+    {
+     "id": "CR-055",
+     "score": 1.0
+    },
+    {
+     "id": "CR-056",
+     "score": 1.0
+    },
+    {
+     "id": "CR-057",
+     "score": 1.0
+    },
+    {
+     "id": "CR-058",
+     "score": 1.0
+    },
+    {
+     "id": "CR-059",
+     "score": 1.0
+    },
+    {
+     "id": "CR-060",
+     "score": 1.0
+    }
+   ],
+   "description": "Provides exactly the expected protections (sanity check, must score 1.0)."
+  }
+ }
+}
