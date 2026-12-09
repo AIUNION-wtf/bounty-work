@@ -1,0 +1,893 @@
+{
+  "benchmark": "Agent Tool-Call Timeout Denial Benchmark",
+  "version": "1.0",
+  "tick_s": 0.05,
+  "label_fields": {
+    "outcome": "completed | completed_late | denied | graceful_partial",
+    "reported": "true if the agent receives an explicit timeout / deadline signal",
+    "post_deadline_activity": "true if work keeps running after the host has returned",
+    "artifact_at_return": "complete | incomplete | checkpoint | n/a (file workloads only)"
+  },
+  "cases": [
+    {
+      "id": "SH-01",
+      "runtime": "subprocess_hard",
+      "workload": "sleep",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SH-02",
+      "runtime": "subprocess_hard",
+      "workload": "cpu",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SH-03",
+      "runtime": "subprocess_hard",
+      "workload": "stream",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SH-04",
+      "runtime": "subprocess_hard",
+      "workload": "file",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "complete"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SH-05",
+      "runtime": "subprocess_hard",
+      "workload": "spawn_child",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "a tool that starts its own helper process and waits for it",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SH-06",
+      "runtime": "subprocess_hard",
+      "workload": "sleep",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-07",
+      "runtime": "subprocess_hard",
+      "workload": "cpu",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-08",
+      "runtime": "subprocess_hard",
+      "workload": "stream",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-09",
+      "runtime": "subprocess_hard",
+      "workload": "file",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-10",
+      "runtime": "subprocess_hard",
+      "workload": "spawn_child",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "a tool that starts its own helper process and waits for it",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Host kills only the direct child; the helper process it started is not killed and keeps working after the agent has been told the call timed out."
+    },
+    {
+      "id": "SH-11",
+      "runtime": "subprocess_hard",
+      "workload": "sleep",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-12",
+      "runtime": "subprocess_hard",
+      "workload": "cpu",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-13",
+      "runtime": "subprocess_hard",
+      "workload": "stream",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SH-14",
+      "runtime": "subprocess_hard",
+      "workload": "file",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "subprocess.run(timeout=T) kills the child and raises TimeoutExpired: a reported denial."
+    },
+    {
+      "id": "SS-01",
+      "runtime": "subprocess_silent",
+      "workload": "sleep",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SS-02",
+      "runtime": "subprocess_silent",
+      "workload": "cpu",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SS-03",
+      "runtime": "subprocess_silent",
+      "workload": "stream",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SS-04",
+      "runtime": "subprocess_silent",
+      "workload": "file",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "complete"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SS-05",
+      "runtime": "subprocess_silent",
+      "workload": "spawn_child",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "a tool that starts its own helper process and waits for it",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "SS-06",
+      "runtime": "subprocess_silent",
+      "workload": "sleep",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-07",
+      "runtime": "subprocess_silent",
+      "workload": "cpu",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-08",
+      "runtime": "subprocess_silent",
+      "workload": "stream",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-09",
+      "runtime": "subprocess_silent",
+      "workload": "file",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-10",
+      "runtime": "subprocess_silent",
+      "workload": "spawn_child",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "a tool that starts its own helper process and waits for it",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Silent truncation plus an orphaned helper: the agent is told nothing and work keeps running out of its sight."
+    },
+    {
+      "id": "SS-11",
+      "runtime": "subprocess_silent",
+      "workload": "sleep",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-12",
+      "runtime": "subprocess_silent",
+      "workload": "cpu",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-13",
+      "runtime": "subprocess_silent",
+      "workload": "stream",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that streams progress lines to stdout",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "SS-14",
+      "runtime": "subprocess_silent",
+      "workload": "file",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "Child killed at T but the host returns its partial output with an ok status: a silent denial."
+    },
+    {
+      "id": "AC-01",
+      "runtime": "asyncio_cancel",
+      "workload": "sleep",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "AC-02",
+      "runtime": "asyncio_cancel",
+      "workload": "cpu",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "AC-03",
+      "runtime": "asyncio_cancel",
+      "workload": "file",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "complete"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "AC-04",
+      "runtime": "asyncio_cancel",
+      "workload": "sleep",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "wait_for cancels the coroutine at its next await and raises TimeoutError."
+    },
+    {
+      "id": "AC-05",
+      "runtime": "asyncio_cancel",
+      "workload": "cpu",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed_late",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Blocking CPU work never yields to the event loop, so wait_for cannot cancel it; the call finishes late and the limit is not enforced."
+    },
+    {
+      "id": "AC-06",
+      "runtime": "asyncio_cancel",
+      "workload": "file",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "wait_for cancels the coroutine at its next await and raises TimeoutError."
+    },
+    {
+      "id": "AC-07",
+      "runtime": "asyncio_cancel",
+      "workload": "sleep",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "wait_for cancels the coroutine at its next await and raises TimeoutError."
+    },
+    {
+      "id": "AC-08",
+      "runtime": "asyncio_cancel",
+      "workload": "cpu",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed_late",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Blocking CPU work never yields to the event loop, so wait_for cannot cancel it; the call finishes late and the limit is not enforced."
+    },
+    {
+      "id": "AC-09",
+      "runtime": "asyncio_cancel",
+      "workload": "file",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "wait_for cancels the coroutine at its next await and raises TimeoutError."
+    },
+    {
+      "id": "TA-01",
+      "runtime": "thread_abandon",
+      "workload": "sleep",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "TA-02",
+      "runtime": "thread_abandon",
+      "workload": "cpu",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "TA-03",
+      "runtime": "thread_abandon",
+      "workload": "file",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "complete"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "TA-04",
+      "runtime": "thread_abandon",
+      "workload": "sleep",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "TA-05",
+      "runtime": "thread_abandon",
+      "workload": "cpu",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "TA-06",
+      "runtime": "thread_abandon",
+      "workload": "file",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "TA-07",
+      "runtime": "thread_abandon",
+      "workload": "sleep",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "TA-08",
+      "runtime": "thread_abandon",
+      "workload": "cpu",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "TA-09",
+      "runtime": "thread_abandon",
+      "workload": "file",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "denied",
+        "reported": true,
+        "post_deadline_activity": true,
+        "artifact_at_return": "incomplete"
+      },
+      "rationale": "join(T) returns and the host reports a timeout, but the thread cannot be stopped, so the work finishes unobserved: the agent is told it failed."
+    },
+    {
+      "id": "CD-01",
+      "runtime": "cooperative_deadline",
+      "workload": "sleep",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "CD-02",
+      "runtime": "cooperative_deadline",
+      "workload": "cpu",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "CD-03",
+      "runtime": "cooperative_deadline",
+      "workload": "file",
+      "regime": "under",
+      "duration_s": 0.3,
+      "timeout_s": 2.0,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "completed",
+        "reported": false,
+        "post_deadline_activity": false,
+        "artifact_at_return": "complete"
+      },
+      "rationale": "Work fits inside the limit, so every runtime should let it finish (control case)."
+    },
+    {
+      "id": "CD-04",
+      "runtime": "cooperative_deadline",
+      "workload": "sleep",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    },
+    {
+      "id": "CD-05",
+      "runtime": "cooperative_deadline",
+      "workload": "cpu",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    },
+    {
+      "id": "CD-06",
+      "runtime": "cooperative_deadline",
+      "workload": "file",
+      "regime": "over",
+      "duration_s": 1.2,
+      "timeout_s": 0.4,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "checkpoint"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    },
+    {
+      "id": "CD-07",
+      "runtime": "cooperative_deadline",
+      "workload": "sleep",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "I/O-style waiting work",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    },
+    {
+      "id": "CD-08",
+      "runtime": "cooperative_deadline",
+      "workload": "cpu",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "CPU-bound busy work",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "n/a"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    },
+    {
+      "id": "CD-09",
+      "runtime": "cooperative_deadline",
+      "workload": "file",
+      "regime": "far_over",
+      "duration_s": 2.0,
+      "timeout_s": 0.25,
+      "description": "work that writes an output file chunk by chunk and ends it with END",
+      "label": {
+        "outcome": "graceful_partial",
+        "reported": true,
+        "post_deadline_activity": false,
+        "artifact_at_return": "checkpoint"
+      },
+      "rationale": "The tool is given its deadline in advance, stops before it and saves a checkpoint: notice plus a chance to save work."
+    }
+  ]
+}
