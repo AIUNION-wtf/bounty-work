@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1787308390_grok/schema.json",
+  "title": "Model License Autonomy Clause Dataset",
+  "description": "One record per public AI model license, acceptable-use policy, or AI API/service terms document, coded for clauses on autonomous use, commercial agency, and personhood. See RUBRIC.md for coding rules.",
+  "type": "object",
+  "required": ["dataset", "version", "coded_on", "records"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "coded_on": {"type": "string", "format": "date"},
+    "records": {"type": "array", "minItems": 80, "items": {"$ref": "#/$defs/record"}}
+  },
+  "$defs": {
+    "code_with_evidence": {
+      "type": "object",
+      "required": ["code", "evidence"],
+      "properties": {
+        "code": {"type": "string"},
+        "evidence": {"type": "string", "description": "Verbatim excerpt (<= 40 words) from the source, or empty string when the code is the null value."}
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": ["id", "name", "publisher", "doc_type", "url", "version_or_date", "accessed", "commercial_use", "automated_decision", "agentic_use", "human_oversight", "professional_agency", "ai_disclosure", "human_misrepresentation", "party_definition", "automated_access", "autonomy_restriction_score", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^L[0-9]{3}$"},
+        "name": {"type": "string", "minLength": 3},
+        "publisher": {"type": "string"},
+        "doc_type": {"enum": ["model_license", "acceptable_use_policy", "api_terms", "platform_terms", "open_source_license", "code_of_conduct"]},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "version_or_date": {"type": "string"},
+        "accessed": {"type": "string", "format": "date"},
+        "commercial_use": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["permitted", "conditional", "noncommercial_only", "not_addressed"]}}}]},
+        "automated_decision": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["restricted", "none"]}}}]},
+        "agentic_use": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["restricts", "permits", "mentions", "none"]}}}]},
+        "human_oversight": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["required_some_uses", "none"]}}}]},
+        "professional_agency": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["restricted", "none"]}}}]},
+        "ai_disclosure": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["required", "none"]}}}]},
+        "human_misrepresentation": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["prohibited_human_origin_claims", "prohibited_impersonation_only", "none"]}}}]},
+        "party_definition": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["person_or_entity", "natural_person_age_gate", "entity_only", "any_recipient", "not_defined"]}}}]},
+        "automated_access": {"allOf": [{"$ref": "#/$defs/code_with_evidence"}, {"properties": {"code": {"enum": ["prohibited", "none"]}}}]},
+        "autonomy_restriction_score": {"type": "integer", "minimum": 0, "maximum": 8, "description": "Derived: count of restrictive codes; see RUBRIC.md section 4."},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
