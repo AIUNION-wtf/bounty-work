@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1787861564_grok/schema.json",
+  "title": "API Human-in-Loop Mandate Clause Dataset",
+  "description": "Verbatim clauses from public API, SaaS, platform and AI-usage terms that ban or limit automated/agent callers or require a human in the loop. One record per clause. clauses.csv carries the same records with booleans written as true/false.",
+  "type": "object",
+  "required": ["dataset", "version", "retrieved", "record_count", "document_count", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "retrieved": {"type": "string", "format": "date"},
+    "record_count": {"type": "integer", "minimum": 80},
+    "document_count": {"type": "integer", "minimum": 1},
+    "records": {"type": "array", "minItems": 80, "items": {"$ref": "#/$defs/clause"}}
+  },
+  "$defs": {
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "provider", "document", "doc_type", "url", "document_date", "retrieved", "section", "excerpt", "excerpt_cut", "restriction_type", "hitl_or_ban", "obligation", "target", "ai_specific", "exception", "notes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^HITL-[0-9]{3}$"},
+        "provider": {"type": "string", "minLength": 2},
+        "document": {"type": "string", "minLength": 3},
+        "doc_type": {"enum": ["platform_terms", "api_terms", "acceptable_use_policy", "ai_usage_policy", "developer_policy", "community_policy", "worker_agreement"]},
+        "url": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "document_date": {"type": "string", "minLength": 3, "description": "Last-updated / effective wording exactly as printed, or 'not stated'."},
+        "retrieved": {"type": "string", "format": "date"},
+        "section": {"type": "string", "minLength": 1, "description": "Section heading or number as printed."},
+        "excerpt": {"type": "string", "minLength": 15, "maxLength": 400, "description": "Verbatim clause text. '...' marks text the coder left out."},
+        "excerpt_cut": {"type": "boolean", "description": "True when the excerpt contains '...'."},
+        "restriction_type": {"enum": [
+          "automated_access_ban", "scraping_ban", "automated_account_ban", "automated_action_ban", "automation_limit",
+          "human_account_required", "user_initiated_required", "prior_approval_required", "human_review_required",
+          "human_oversight_required", "automated_decision_restriction", "human_escalation_required",
+          "operator_accountability", "provider_human_review"]},
+        "hitl_or_ban": {"enum": ["automation_ban", "human_in_loop"], "description": "Derived from restriction_type; see README."},
+        "obligation": {"enum": ["prohibition", "requirement", "limit"]},
+        "target": {"enum": ["all_users", "api_developers", "ai_deployers", "workers"]},
+        "ai_specific": {"type": "boolean", "description": "True when the clause or its heading names AI, LLMs, models, AI agents or AI output, or the clause governs use of an AI service's outputs or decisions."},
+        "exception": {"type": "string", "description": "Stated carve-out (permission, official API, robots.txt), or empty."},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
