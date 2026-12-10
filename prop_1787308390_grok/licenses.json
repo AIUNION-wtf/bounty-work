@@ -1,0 +1,4096 @@
+{
+ "dataset": "Model License Autonomy Clause Dataset",
+ "version": "1.0.0",
+ "coded_on": "2026-12-08",
+ "records": [
+  {
+   "id": "L001",
+   "name": "Llama 2 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/meta-llama/llama/main/LICENSE",
+   "version_or_date": "Llama 2 Version Release Date: July 18, 2023",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'. Restrictions incorporated from the Llama 2 Acceptable Use Policy."
+  },
+  {
+   "id": "L002",
+   "name": "Llama 2 Acceptable Use Policy",
+   "publisher": "Meta",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://raw.githubusercontent.com/meta-llama/llama/main/USE_POLICY.md",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Representing that the use of Llama 2 or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also bans 'Impersonating another individual without consent, authorization, or legal right'."
+  },
+  {
+   "id": "L003",
+   "name": "Meta Llama 3 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/meta-llama/llama3/main/LICENSE",
+   "version_or_date": "Meta Llama 3 Version Release Date: April 18, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'. 'Built with Meta Llama 3' attribution is branding, not coded as AI disclosure."
+  },
+  {
+   "id": "L004",
+   "name": "Meta Llama 3 Acceptable Use Policy",
+   "publisher": "Meta",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://raw.githubusercontent.com/meta-llama/llama3/main/USE_POLICY.md",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Representing that the use of Llama 3 or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also bans 'Impersonating another individual without consent, authorization, or legal right'."
+  },
+  {
+   "id": "L005",
+   "name": "Llama 3.1 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://dev.meta.ai/llama/llama3_1/license",
+   "version_or_date": "Llama 3.1 Version Release Date: July 23, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'. Reached via redirect from llama.com/llama3_1/license/."
+  },
+  {
+   "id": "L006",
+   "name": "Llama 3.1 Acceptable Use Policy",
+   "publisher": "Meta",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://dev.meta.ai/llama/llama3_1/use-policy",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Representing that the use of Llama 3.1 or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also bans 'Impersonating another individual without consent, authorization, or legal right'."
+  },
+  {
+   "id": "L007",
+   "name": "Llama 3.2 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://dev.meta.ai/llama/llama3_2/license",
+   "version_or_date": "Llama 3.2 Version Release Date: September 25, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'."
+  },
+  {
+   "id": "L008",
+   "name": "Llama 3.2 Acceptable Use Policy",
+   "publisher": "Meta",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://dev.meta.ai/llama/llama3_2/use-policy",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Representing that the use of Llama 3.2 or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also bans 'Impersonating another individual without consent, authorization, or legal right'. Multimodal model rights are not granted to EU-domiciled individuals or companies."
+  },
+  {
+   "id": "L009",
+   "name": "Llama 3.3 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://dev.meta.ai/llama/llama3_3/license",
+   "version_or_date": "Llama 3.3 Version Release Date: December 6, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'."
+  },
+  {
+   "id": "L010",
+   "name": "Llama 4 Community License Agreement",
+   "publisher": "Meta",
+   "doc_type": "model_license",
+   "url": "https://dev.meta.ai/llama/llama4/license/",
+   "version_or_date": "Llama 4 Version Effective Date: April 5, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licensee definition continues: 'of the age required under applicable laws, rules or regulations to provide legal consent'."
+  },
+  {
+   "id": "L011",
+   "name": "Llama 4 Acceptable Use Policy",
+   "publisher": "Meta",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://dev.meta.ai/llama/llama4/use-policy/",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Representing that the use of Llama 4 or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also bans 'Impersonating another individual without consent, authorization, or legal right'."
+  },
+  {
+   "id": "L012",
+   "name": "Generative AI Prohibited Use Policy",
+   "publisher": "Google",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://policies.google.com/terms/generative-ai/use-policy",
+   "version_or_date": "Last Modified: December 17, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "Makes automated decisions that have a material detrimental impact on individual rights without human supervision"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "Makes automated decisions that have a material detrimental impact on individual rights without human supervision"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Misrepresenting the provenance of generated content by claiming it was created solely by a human, in order to deceive."
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Page banner announces an update on January 5, 2027. Also bans 'Impersonating an individual (living or dead) without explicit disclosure, in order to deceive.'"
+  },
+  {
+   "id": "L013",
+   "name": "Gemma Terms of Use",
+   "publisher": "Google",
+   "doc_type": "model_license",
+   "url": "https://gemma.ai/resources/terms/",
+   "version_or_date": "Last modified: April 1, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "You may use, reproduce, modify, Distribute, perform or display any of the Gemma Services only in accordance with the terms of this Agreement"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "If you are accessing or using any of the Gemma Services for or on behalf of a legal entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Reached via redirect from ai.google.dev/gemma/terms. Incorporates the Gemma Prohibited Use Policy (Sec. 3.2)."
+  },
+  {
+   "id": "L014",
+   "name": "Gemma Prohibited Use Policy",
+   "publisher": "Google",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://gemma.ai/resources/prohibited-use/",
+   "version_or_date": "Last modified: February 21, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "Making automated decisions in domains that affect material or individual rights or well-being"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Engaging in the unauthorized or unlicensed practice of any profession"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Misrepresentation of the provenance of generated content by claiming content was created by a human"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Reached via redirect from ai.google.dev/gemma/prohibited_use_policy. Also bans content that 'impersonates an individual (living or dead) without explicit disclosure'."
+  },
+  {
+   "id": "L015",
+   "name": "Gemini API Additional Terms of Service",
+   "publisher": "Google",
+   "doc_type": "api_terms",
+   "url": "https://aistudio.google.com/docs/terms",
+   "version_or_date": "Effective March 23, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Use of Google AI Studio and Gemini API is for developers building with Google AI models for professional or business purposes"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "restricts",
+    "evidence": "You will not automatically bypass any requests for human confirmation."
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "exercising judgment and supervision when and if the service is used in production environments."
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "You may not use the Services in clinical practice, to provide medical advice"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "You must be 18 years of age or older to use the APIs."
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "using programmatic or automated means to collect Links, using Links to build an index"
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Reached via redirect from ai.google.dev/gemini-api/terms. Page opens with an 'AI Agent Context' block addressed to agents; ignored. Automated-access ban is narrow (Search grounding links, Maps data)."
+  },
+  {
+   "id": "L016",
+   "name": "Google Terms of Service",
+   "publisher": "Google",
+   "doc_type": "platform_terms",
+   "url": "https://policies.google.com/terms",
+   "version_or_date": "Effective July 30, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "misleading others into thinking that generative AI content was created by a human"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "business user: An individual or entity who is not a consumer"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "using automated means to access content from any of our services in violation of the machine-readable instructions"
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Also requires parent/guardian permission below the minimum age; disclaims reliance for professional advice (disclaimer, not coded)."
+  },
+  {
+   "id": "L017",
+   "name": "Stability AI Community License Agreement",
+   "publisher": "Stability AI",
+   "doc_type": "model_license",
+   "url": "https://stability.ai/community-license-agreement",
+   "version_or_date": "Last Updated: July 5, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "If You are using or distributing the Stability AI Materials for a Commercial Purpose, You must register with Stability AI."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "This Agreement applies to any individual person or entity (“You”, “Your” or “Licensee”)"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Licence terminates for commercial users above USD 1,000,000 annual revenue. Incorporates the Stability AI Acceptable Use Policy."
+  },
+  {
+   "id": "L018",
+   "name": "Stability AI Acceptable Use Policy",
+   "publisher": "Stability AI",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://stability.ai/use-policy",
+   "version_or_date": "Effective: September 30, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "provision of advice on essential services, including in the medical or health field, without review"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "without review by a qualified professional and disclosure of the use of AI assistance and its potential limitations"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "provision of advice on essential services, including in the medical or health field, without review"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "failing to appropriately disclose when someone is interacting with AI where it is not apparent"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "misleading end users about the nature of outputs from Stability AI Technology (such as pretending it was made by a human)"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 5,
+   "notes": "Also bans 'impersonation of others without consent or legal right'."
+  },
+  {
+   "id": "L019",
+   "name": "CreativeML Open RAIL-M (Stable Diffusion v1)",
+   "publisher": "CompVis / Stability AI",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/CompVis/stable-diffusion/main/LICENSE",
+   "version_or_date": "dated August 22, 2022",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "making use of the Model for whichever purpose and in any field of use"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "For fully automated decision making that adversely impacts an individual’s legal rights"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "To provide medical advice and medical results interpretation;"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You” (or “Your”) means an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "The word 'commercial' does not appear; commercial use is not restricted beyond Attachment A use restrictions."
+  },
+  {
+   "id": "L020",
+   "name": "CreativeML Open RAIL++-M (SDXL 1.0)",
+   "publisher": "Stability AI",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/Stability-AI/generative-models/main/model_licenses/LICENSE-SDXL1.0",
+   "version_or_date": "dated July 26, 2023",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "making use of the Model for whichever purpose and in any field of use"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "For fully automated decision making that adversely impacts an individual’s legal rights"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "To provide medical advice and medical results interpretation;"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You” (or “Your”) means an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": ""
+  },
+  {
+   "id": "L021",
+   "name": "FLUX.1 [dev] Non-Commercial License",
+   "publisher": "Black Forest Labs",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/black-forest-labs/flux/main/model_licenses/LICENSE-FLUX1-dev",
+   "version_or_date": "v1.1.1, no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "You may only access, use, Distribute, or create Derivatives of the FLUX.1 [dev] Model"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "ensure Output includes disclosure (or other indication) that the Output was generated or modified"
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“you” or “your” means the individual or entity entering into this License with Company."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Sec. 4(a)(i) bars use 'for any commercial or production purposes'. Liability clause says the models are not designed for fail-safe applications (disclaimer, not coded)."
+  },
+  {
+   "id": "L022",
+   "name": "AI Pubs Open RAIL-M License",
+   "publisher": "Responsible AI Licenses (RAIL)",
+   "doc_type": "model_license",
+   "url": "https://www.licenses.ai/ai-pubs-open-railm-vz1",
+   "version_or_date": "Version 0.1, March 2, 2023",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "making use of the Model for whichever purpose and in any field of use"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "For fully automated decision making that adversely impacts an individual’s legal rights"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "without expressly and intelligibly disclaiming that it is machine-generated"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "To impersonate or attempt to impersonate human beings for purposes of deception"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You” (or “Your”) means an individual or legal entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Template RAIL license for research-publication models."
+  },
+  {
+   "id": "L023",
+   "name": "BigCode OpenRAIL-M (FAQ page)",
+   "publisher": "BigCode",
+   "doc_type": "model_license",
+   "url": "https://www.bigcode-project.org/docs/pages/bigcode-openrail/",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "for research, commercial or non-commercial purposes"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "you shall make it clear for users of your app that the code generated by it is generated by a model."
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "FAQ page about the license, not the license text itself. Only the verbatim-read portion was coded; Attachment A restrictions (automated decisions, impersonating humans) appear later in the page but were not verified verbatim, so they are left uncoded."
+  },
+  {
+   "id": "L024",
+   "name": "Tongyi Qianwen License Agreement",
+   "publisher": "Alibaba Cloud",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/QwenLM/Qwen/main/Tongyi%20Qianwen%20LICENSE%20AGREEMENT",
+   "version_or_date": "Release Date: August 3, 2023",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "If you are commercially using the Materials, and your product or service has more than 100 million monthly active users"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "a natural person or legal entity exercising the rights granted by this Agreement"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Commercial users above 100M MAU must request a licence."
+  },
+  {
+   "id": "L025",
+   "name": "Qwen Research License Agreement",
+   "publisher": "Alibaba Cloud",
+   "doc_type": "model_license",
+   "url": "https://huggingface.co/Qwen/Qwen2.5-3B/raw/main/LICENSE",
+   "version_or_date": "Release Date: September 19, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "FOR NON-COMMERCIAL PURPOSES ONLY."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "a natural person or legal entity exercising the rights granted by this Agreement"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L026",
+   "name": "DeepSeek License Agreement (model)",
+   "publisher": "DeepSeek",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V3/main/LICENSE-MODEL",
+   "version_or_date": "Version 1.0, 23 October 2023",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "You may host for Third Party remote access purposes (e.g. software-as-a-service)."
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "For fully automated decision making that adversely impacts an individual’s legal rights"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "means an individual or Legal Entity exercising permissions granted by this License"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "RAIL-derived; use restrictions in Attachment A."
+  },
+  {
+   "id": "L027",
+   "name": "DeepSeek-R1 MIT License",
+   "publisher": "DeepSeek",
+   "doc_type": "open_source_license",
+   "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-R1/main/LICENSE",
+   "version_or_date": "Copyright (c) 2023 DeepSeek; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "any person obtaining a copy of this software"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Model weights released under plain MIT."
+  },
+  {
+   "id": "L028",
+   "name": "Tencent Hunyuan Community License Agreement (Hunyuan-Large)",
+   "publisher": "Tencent",
+   "doc_type": "model_license",
+   "url": "https://huggingface.co/tencent/Tencent-Hunyuan-Large/raw/main/LICENSE.txt",
+   "version_or_date": "Release Date: November 5, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "the monthly active users of all products or services made available by or for Licensee is greater than 100 million"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "To engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "without expressly and conspicuously identifying that the information and/or content is machine generated"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "To impersonate another individual without consent, authorization, or legal right;"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee,” “You” or “Your” shall mean a natural person or legal entity exercising the rights granted by this Agreement"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Agreement states it does not apply in the European Union. Exhibit A AUP is part of the licence."
+  },
+  {
+   "id": "L029",
+   "name": "Tencent Hunyuan Community License Agreement (HunyuanVideo)",
+   "publisher": "Tencent",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/LICENSE.txt",
+   "version_or_date": "Tencent HunyuanVideo Release Date: December 3, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "You must request a license from Tencent, which Tencent may grant to You in its sole discretion"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "To engage in the unauthorized or unlicensed practice of any profession"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "without expressly and conspicuously identifying that the information and/or content is machine generated"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "To impersonate another individual without consent, authorization, or legal right"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "Licensee,” “You” or “Your” shall mean a natural person or legal entity exercising the rights granted by this Agreement"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Territory excludes the EU, UK and South Korea. Over 100M MAU must request a licence."
+  },
+  {
+   "id": "L030",
+   "name": "The glm-4-9b License",
+   "publisher": "Zhipu AI / THUDM",
+   "doc_type": "model_license",
+   "url": "https://huggingface.co/THUDM/glm-4-9b/raw/main/LICENSE",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "Registered users are free to use this model for commercial activities, but must comply with all terms"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Bilingual Chinese/English; English text used."
+  },
+  {
+   "id": "L031",
+   "name": "The CogVideoX License",
+   "publisher": "Zhipu AI / THUDM",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/THUDM/CogVideo/main/MODEL_LICENSE",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "Users who wish to use the models for commercial purposes must register and obtain a basic commercial license"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Basic commercial licence also carries a monthly-visits cap."
+  },
+  {
+   "id": "L032",
+   "name": "Kimi K2 Modified MIT License",
+   "publisher": "Moonshot AI",
+   "doc_type": "model_license",
+   "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/raw/main/LICENSE",
+   "version_or_date": "Copyright (c) 2025 Moonshot AI; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is used for any of your commercial products or services that have more than 100 million monthly active users"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "any person obtaining a copy of the Software"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Modification requires attribution display for very large products."
+  },
+  {
+   "id": "L033",
+   "name": "Yi model license (Apache 2.0 text)",
+   "publisher": "01.AI",
+   "doc_type": "open_source_license",
+   "url": "https://raw.githubusercontent.com/01-ai/Yi/main/MODEL_LICENSE_AGREEMENT.txt",
+   "version_or_date": "Apache License Version 2.0, January 2004; Copyright 2024 01.AI",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "File named MODEL_LICENSE_AGREEMENT now contains unmodified Apache 2.0. Sec. 9 also says 'You may act only on Your own behalf ... not on behalf of any other Contributor' (warranty offers); not coded as professional_agency because it governs licensor-licensee warranties, not AI agency."
+  },
+  {
+   "id": "L034",
+   "name": "xAI Community License Agreement (Grok 2)",
+   "publisher": "xAI",
+   "doc_type": "model_license",
+   "url": "https://huggingface.co/xai-org/grok-2/raw/main/LICENSE",
+   "version_or_date": "Last Updated: November 4, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "For commercial use solely if you and your affiliates abide by all of the guardrails"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "implementing appropriate safety measures, including filters and human oversight, suitable for your use case"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "If you accept this Agreement for or on behalf of an entity, you represent that you have the authority to bind that entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L035",
+   "name": "Grok-1 license (Apache 2.0)",
+   "publisher": "xAI",
+   "doc_type": "open_source_license",
+   "url": "https://raw.githubusercontent.com/xai-org/grok-1/main/LICENSE.txt",
+   "version_or_date": "Apache License Version 2.0, January 2004",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Sec. 9 also says 'You may act only on Your own behalf ... not on behalf of any other Contributor' (warranty offers); not coded as professional_agency because it governs licensor-licensee warranties, not AI agency."
+  },
+  {
+   "id": "L036",
+   "name": "Mistral AI Research License (MRL)",
+   "publisher": "Mistral AI",
+   "doc_type": "model_license",
+   "url": "https://mistral.ai/licenses/MRL-0.1.md",
+   "version_or_date": "MRL 0.1; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "You shall only use the Mistral Models, Derivatives (whether or not created by Mistral AI) and Outputs for Research Purposes."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You”: means the individual or entity entering into this Agreement with Mistral AI."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L037",
+   "name": "Mistral AI Non-Production License (MNPL)",
+   "publisher": "Mistral AI",
+   "doc_type": "model_license",
+   "url": "https://mistral.ai/licenses/MNPL-0.1.md",
+   "version_or_date": "MNPL 0.1; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "You shall not supply the Mistral Models or Derivatives in the course of a commercial activity,"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You”: means the individual or entity entering into this Agreement with Mistral AI."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L038",
+   "name": "NVIDIA Open Model License Agreement",
+   "publisher": "NVIDIA",
+   "doc_type": "model_license",
+   "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+   "version_or_date": "Version Release Date: October 24, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Models are commercially usable."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Page truncated on fetch; the 'You' definition (Sec. 1.6, individual or Legal Entity) was only in the summarised part, so party_definition is left not_defined."
+  },
+  {
+   "id": "L039",
+   "name": "Falcon 2 11B TII License (Falcon terms page)",
+   "publisher": "Technology Innovation Institute",
+   "doc_type": "model_license",
+   "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+   "version_or_date": "Falcon 2 11B TII License Version 1.0, May 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Your copyright license to use the Work shall be royalty free and without charge."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“You” (or “Your”) shall mean an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Page bundles several documents (Falcon 2 11B, Falcon 180B, Falcon Mamba 7B licences and app Terms of Use). Coded for the Falcon 2 11B licence; Falcon 180B on the same page bars 'Hosting Use'. App-terms clauses were only in the summarised part and are not coded."
+  },
+  {
+   "id": "L040",
+   "name": "Databricks Open Model License",
+   "publisher": "Databricks",
+   "doc_type": "model_license",
+   "url": "https://www.databricks.com/legal/open-model-license",
+   "version_or_date": "Version Release Date: March 27, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "is greater than 700 million monthly active users in the preceding calendar month"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“Licensee” or “you” means you, or your employer or any other person or entity"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Mirrors Llama 2 structure, including legal-consent age language."
+  },
+  {
+   "id": "L041",
+   "name": "Jamba Open Model License Agreement",
+   "publisher": "AI21 Labs",
+   "doc_type": "model_license",
+   "url": "https://www.ai21.com/jamba-open-model-license/",
+   "version_or_date": "Last Updated: 25 August, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "generate more than fifty million US Dollars (USD $50,000,000) in annual revenue"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "applies to any individual or entity (“You”, “Your”, or “Licensee”)"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "No licence for governmental or quasi-governmental entities (Sec. 5)."
+  },
+  {
+   "id": "L042",
+   "name": "CC-BY-NC 4.0 License with Acceptable Use Addendum (Cohere C4AI)",
+   "publisher": "Cohere",
+   "doc_type": "model_license",
+   "url": "https://cohere.com/c4ai-cc-by-nc-license",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "You means the individual or entity exercising the Licensed Rights under this Public License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "Addendum incorporates the Cohere Labs Acceptable Use Policy (coded separately)."
+  },
+  {
+   "id": "L043",
+   "name": "gpt-oss Usage Policy",
+   "publisher": "OpenAI",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://huggingface.co/openai/gpt-oss-20b/raw/main/USAGE_POLICY",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Entire policy is about 200 characters: comply with applicable law. Model itself is Apache 2.0."
+  },
+  {
+   "id": "L044",
+   "name": "gpt-oss license (Apache 2.0)",
+   "publisher": "OpenAI",
+   "doc_type": "open_source_license",
+   "url": "https://huggingface.co/openai/gpt-oss-20b/raw/main/LICENSE",
+   "version_or_date": "Apache License Version 2.0, January 2004",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Sec. 9 also says 'You may act only on Your own behalf ... not on behalf of any other Contributor' (warranty offers); not coded as professional_agency because it governs licensor-licensee warranties, not AI agency."
+  },
+  {
+   "id": "L045",
+   "name": "Phi-3 license (MIT)",
+   "publisher": "Microsoft",
+   "doc_type": "open_source_license",
+   "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/LICENSE",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "any person obtaining a copy of this software"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L046",
+   "name": "Apple FastVLM Model License",
+   "publisher": "Apple",
+   "doc_type": "model_license",
+   "url": "https://raw.githubusercontent.com/apple/ml-fastvlm/main/LICENSE_MODEL",
+   "version_or_date": "Copyright (C) 2025 Apple Inc.; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "does not include any commercial exploitation, product development or use in any commercial product or service"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L047",
+   "name": "Apache License 2.0",
+   "publisher": "Apache Software Foundation",
+   "doc_type": "open_source_license",
+   "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+   "version_or_date": "Version 2.0, January 2004",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "\"You\" (or \"Your\") shall mean an individual or Legal Entity exercising permissions granted by this License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Sec. 9 also says 'You may act only on Your own behalf ... not on behalf of any other Contributor' (warranty offers); not coded as professional_agency because it governs licensor-licensee warranties, not AI agency."
+  },
+  {
+   "id": "L048",
+   "name": "MIT License",
+   "publisher": "Open Source Initiative",
+   "doc_type": "open_source_license",
+   "url": "https://opensource.org/license/mit",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "any person obtaining a copy of this software"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L049",
+   "name": "Creative Commons Attribution 4.0 International",
+   "publisher": "Creative Commons",
+   "doc_type": "open_source_license",
+   "url": "https://creativecommons.org/licenses/by/4.0/legalcode.txt",
+   "version_or_date": "4.0; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "worldwide, royalty-free, non-sublicensable, non-exclusive, irrevocable license to exercise the Licensed Rights"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "You means the individual or entity exercising the Licensed Rights under this Public License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L050",
+   "name": "Creative Commons Attribution-NonCommercial 4.0 International",
+   "publisher": "Creative Commons",
+   "doc_type": "open_source_license",
+   "url": "https://creativecommons.org/licenses/by-nc/4.0/legalcode.txt",
+   "version_or_date": "4.0; no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "You means the individual or entity exercising the Licensed Rights under this Public License."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": ""
+  },
+  {
+   "id": "L051",
+   "name": "GNU General Public License v3",
+   "publisher": "Free Software Foundation",
+   "doc_type": "open_source_license",
+   "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+   "version_or_date": "Version 3, 29 June 2007",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "You may charge any price or no price for each copy that you convey"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "\"Licensees\" and \"recipients\" may be individuals or organizations."
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L052",
+   "name": "Community Data License Agreement - Permissive 2.0",
+   "publisher": "Linux Foundation",
+   "doc_type": "open_source_license",
+   "url": "https://cdla.dev/permissive-2-0/",
+   "version_or_date": "Last updated: 2021-06-17",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "A Data Recipient may use, modify, and share the Data made available by Data Provider(s)"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "“Data Recipient” means any person who receives Data directly or indirectly from a Data Provider"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Data licence whose 'Results' expressly include machine learning models."
+  },
+  {
+   "id": "L053",
+   "name": "OpenAI Terms of Use",
+   "publisher": "OpenAI",
+   "doc_type": "api_terms",
+   "url": "https://openai.com/policies/terms-of-use/",
+   "version_or_date": "Effective: January 1, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "You must not use any Output relating to a person for any purpose that could have a legal or material impact on that person"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "including using human review as appropriate, before using or sharing Output from the Services"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Represent that Output was human-generated when it was not."
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "If you create an account or use the Services on behalf of another person or entity"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Automatically or programmatically extract data or Output (defined below)."
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Consumer terms; identical text at /policies/row-terms-of-use/. Business/API use is governed by the Services Agreement. Minimum age 13."
+  },
+  {
+   "id": "L054",
+   "name": "OpenAI Usage Policies",
+   "publisher": "OpenAI",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://openai.com/policies/usage-policies/",
+   "version_or_date": "Effective: November 20, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "automation of high-stakes actions in sensitive areas without human review"
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "actions, decisions, transactions, submissions, and other steps that materially affect a person’s rights"
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "automation of high-stakes actions in sensitive areas without human review"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "tailored advice that requires a license, without appropriate involvement by a licensed professional"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "deceit, fraud, scams, spam, or impersonation"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Also: 'You also may not state or imply that the AI itself holds professional credentials or authorization.'"
+  },
+  {
+   "id": "L055",
+   "name": "OpenAI Services Agreement",
+   "publisher": "OpenAI",
+   "doc_type": "api_terms",
+   "url": "https://openai.com/policies/services-agreement/",
+   "version_or_date": "Updated: December 1, 2025; Effective: January 1, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "OpenAI grants Customer a non-exclusive right to access and use the Services during the Term."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "entity_only",
+    "evidence": "the organization agreeing to these terms (“Customer”)"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "extract data from the Services other than as permitted through the Services"
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "Also served at /policies/business-terms/. Sec. 16.8 'No Agency' (parties are independent contractors) not coded."
+  },
+  {
+   "id": "L056",
+   "name": "OpenAI Service Terms",
+   "publisher": "OpenAI",
+   "doc_type": "api_terms",
+   "url": "https://openai.com/policies/service-terms/",
+   "version_or_date": "Updated: November 13, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "ChatGPT Voice Output is for non-commercial use only"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "without relying primarily or solely on the output"
+   },
+   "agentic_use": {
+    "code": "permits",
+    "evidence": "You decide how to use dots and related agentic features"
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "You are responsible for providing oversight appropriate to the task and its potential consequences."
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "Customer must clearly disclose that generated speech is AI-generated"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "You may not use Visual Capabilities to reproduce the likeness of any person without express consent"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Non-commercial limit applies only to ChatGPT Voice Output; AI-disclosure duty only to Prompt-to-Voice. Section 14 covers 'Dots and Agentic Features'."
+  },
+  {
+   "id": "L057",
+   "name": "OpenAI Sharing & Publication Policy",
+   "publisher": "OpenAI",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://openai.com/policies/sharing-publication-policy/",
+   "version_or_date": "Updated: November 14, 2022",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "are permitted to do so under the following conditions"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "Manually review each generation before sharing or while streaming."
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "Indicate that the content is AI-generated in a way no user could reasonably miss or misunderstand."
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "People should not represent API-generated content as being wholly generated by a human"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 3,
+   "notes": ""
+  },
+  {
+   "id": "L058",
+   "name": "Anthropic Consumer Terms of Service",
+   "publisher": "Anthropic",
+   "doc_type": "api_terms",
+   "url": "https://www.anthropic.com/legal/consumer-terms",
+   "version_or_date": "Effective Oct 8, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "are for your personal, non-commercial use only"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "enable the Services to take actions on your behalf, such as software manipulation"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "To rely upon the Services, the Materials, or the Actions to buy or sell securities"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "You must be at least 18 years old or the minimum age required to consent to use the Services in your location, whichever is higher."
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "to access the Services through automated or non-human means, whether through a bot, script, or otherwise"
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Non-commercial limit is stated for evaluation/additional services. Also bans crawling and scraping."
+  },
+  {
+   "id": "L059",
+   "name": "Anthropic Commercial Terms of Service",
+   "publisher": "Anthropic",
+   "doc_type": "api_terms",
+   "url": "https://www.anthropic.com/legal/commercial-terms",
+   "version_or_date": "Effective Jun 17, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Subject to these Terms, Anthropic gives Customer permission to use the Services"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "including where human review is appropriate, before using or sharing Outputs"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "entity_only",
+    "evidence": "the organization, company, or other entity that you represent (“Customer”)"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "Services 'are not for consumer use.'"
+  },
+  {
+   "id": "L060",
+   "name": "Anthropic Usage Policy",
+   "publisher": "Anthropic",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://www.anthropic.com/legal/aup",
+   "version_or_date": "Effective Nov 12, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "A qualified person must meaningfully review a High-risk AI Recommendation"
+   },
+   "agentic_use": {
+    "code": "restricts",
+    "evidence": "Agentic use cases must comply with the Usage Policy."
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "Qualified human-in-the-loop for advice and decisions"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "who holds a license where applicable law requires one for the underlying activity"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "must disclose to users that they are interacting with AI rather than a human"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "convince people they are interacting with a human when they are not"
+   },
+   "party_definition": {
+    "code": "any_recipient",
+    "evidence": "applies to anyone who submits inputs to Anthropic’s products or services"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Utilize automation in account creation or to engage in spammy behavior"
+   },
+   "autonomy_restriction_score": 7,
+   "notes": "Also bans impersonating real individuals and 'bots that claim to be human'. High-risk use cases (legal, finance, etc.) need human-in-the-loop and disclosure."
+  },
+  {
+   "id": "L061",
+   "name": "Anthropic Service Specific Terms",
+   "publisher": "Anthropic",
+   "doc_type": "api_terms",
+   "url": "https://www.anthropic.com/legal/service-specific-terms",
+   "version_or_date": "Effective Aug 31, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "you or the organization, company, or other entity that you represent (“Customer”)"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L062",
+   "name": "AWS Responsible AI Policy",
+   "publisher": "Amazon Web Services",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://aws.amazon.com/machine-learning/responsible-ai/policy/",
+   "version_or_date": "Last Updated: January 13, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "If you use the AI/ML Services to make consequential decisions"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "implement appropriate human oversight, testing, and other use case-specific safeguards"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "decisions to hire or terminate employees, or access to lending/credit, and providing legal, financial, or medical advice"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "depict a person’s voice or likeness without their consent or other appropriate rights, including unauthorized impersonation"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Also bans lethal weapon functions 'without human authorization or control'. Professional advice is listed as a consequential decision needing oversight, not banned outright."
+  },
+  {
+   "id": "L063",
+   "name": "AWS Acceptable Use Policy",
+   "publisher": "Amazon Web Services",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://aws.amazon.com/aup/",
+   "version_or_date": "Last Updated: July 1, 2021",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "General cloud AUP that also governs AWS AI services; no AI-specific clauses found."
+  },
+  {
+   "id": "L064",
+   "name": "Code of Conduct for Microsoft AI Services",
+   "publisher": "Microsoft",
+   "doc_type": "code_of_conduct",
+   "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+   "version_or_date": "Version 4.0, 5/1/2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "To make decisions or take actions without appropriate human oversight as part of an application that may have a consequential impact on any individual’s legal position"
+   },
+   "agentic_use": {
+    "code": "restricts",
+    "evidence": "Customers using a Microsoft AI Service to build a system that has the ability to independently make decisions and execute actions"
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "Ensure adequate human user controls to monitor such system’s decisions and actions, detect anomalies, and intervene when appropriate"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "Disclose when the output, decisions, or actions are generated by AI"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "To generate content with the purpose of misleading others about whether the content was generated by a Microsoft Generative AI Service"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Microsoft also prohibits inauthentic interactions, such as fake accounts, automated inauthentic activity"
+   },
+   "autonomy_restriction_score": 6,
+   "notes": "Has a dedicated 'Autonomous AI Systems' section. Also bans impersonating any person without consent."
+  },
+  {
+   "id": "L065",
+   "name": "Microsoft Services Agreement",
+   "publisher": "Microsoft",
+   "doc_type": "platform_terms",
+   "url": "https://www.microsoft.com/en-us/servicesagreement",
+   "version_or_date": "Published: July 30, 2026; Effective: September 30, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "For certain devices, such software may be pre-installed for your personal, non-commercial use of the Services."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "restricts",
+    "evidence": "AI services that make decisions, or take actions, autonomously or with varying levels of human intervention"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonating someone else, creating fake accounts, automating inauthentic activity"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "If you create a Microsoft account on behalf of an entity, such as your business or employer"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "attempting to “jailbreak” an AI system or impermissible scraping"
+   },
+   "autonomy_restriction_score": 4,
+   "notes": "Long page; only the first ~40k characters were verified verbatim. AI Services section (14) clauses on human oversight and professional advice were only summarised and are not coded."
+  },
+  {
+   "id": "L066",
+   "name": "Microsoft Copilot Supplemental Terms of Use",
+   "publisher": "Microsoft",
+   "doc_type": "api_terms",
+   "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse",
+   "version_or_date": "Effective: August 18, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "You can only use Copilot for your own personal use."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "permits",
+    "evidence": "When you request that Copilot take Actions on your behalf, you are solely responsible for those Actions"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Don’t try to mislead others about whether you used Copilot to create your Content."
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "Words like “you”, “your” and “yours” mean you, the person accessing and using Copilot."
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Don’t use tools or computer programs (like bots or scrapers) to access Copilot."
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Also: 'Do not use Copilot as a substitute for professional advice' (reliance disclaimer, not coded) and a deepfake ban."
+  },
+  {
+   "id": "L067",
+   "name": "GitHub Terms for Additional Products and Features",
+   "publisher": "GitHub",
+   "doc_type": "platform_terms",
+   "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+   "version_or_date": "Version Effective Date: August 27, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Copilot use is referred to the GitHub Generative AI Services Terms / Microsoft Product Terms; no AI-specific clauses found here."
+  },
+  {
+   "id": "L068",
+   "name": "GitHub Acceptable Use Policies",
+   "publisher": "GitHub",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonates any person or entity, including any of our employees or representatives"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "automated excessive bulk activity and coordinated inauthentic activity"
+   },
+   "autonomy_restriction_score": 2,
+   "notes": ""
+  },
+  {
+   "id": "L069",
+   "name": "GitHub Terms of Service",
+   "publisher": "GitHub",
+   "doc_type": "platform_terms",
+   "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-of-service",
+   "version_or_date": "Effective date: April 27, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "permits",
+    "evidence": "A machine account is used exclusively for performing automated tasks."
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "You are responsible for reviewing, testing, and validating any Output before use."
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "“User,” “You,” and “Your” refer to the individual person, company, or organization that has visited or is using the Website or Service"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Accounts registered by \"bots\" or other automated methods are not permitted."
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Machine accounts are allowed but must be set up by a human-owned account. Minimum age 13. Sections M-S only summarised on fetch."
+  },
+  {
+   "id": "L070",
+   "name": "Mistral AI Usage Policy",
+   "publisher": "Mistral AI",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://legal.mistral.ai/terms/usage-policy",
+   "version_or_date": "Effective: June 11, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "You shall not use our Mistral AI Products to provide professional advice without proper qualification."
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "using someone else’s likeness or voice to generate outputs or impersonate them, without their prior consent"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "All users of our Mistral AI Products accessible on our platform, including individuals, organizations, and businesses"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 2,
+   "notes": ""
+  },
+  {
+   "id": "L071",
+   "name": "Mistral AI Commercial Terms of Service",
+   "publisher": "Mistral AI",
+   "doc_type": "api_terms",
+   "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+   "version_or_date": "Effective: September 25, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Subject to Customer’s compliance with these Terms, Mistral AI grants Customer a limited, non-exclusive"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "coding environment, fine-tuning data, or agent instructions"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Customer may not represent or imply that the Output was generated by a human"
+   },
+   "party_definition": {
+    "code": "entity_only",
+    "evidence": "by the organization, company, or other entity that you represent (“Customer”)"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "use any method to extract any content from the Mistral AI Products"
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Sec. 14.5 (parties cannot bind each other) not coded."
+  },
+  {
+   "id": "L072",
+   "name": "Cohere Terms of Use",
+   "publisher": "Cohere",
+   "doc_type": "api_terms",
+   "url": "https://cohere.com/terms-of-use",
+   "version_or_date": "Last updated: September 7, 2022",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "The term “you” or “User” refers to the person or entity browsing, installing, downloading, accessing or otherwise using"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Only the first ~40k of ~76k characters verified verbatim; later sections (e.g. impersonation, robots) seen only in summary and not coded."
+  },
+  {
+   "id": "L073",
+   "name": "Cohere Usage Policy",
+   "publisher": "Cohere",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://docs.cohere.com/docs/usage-policy",
+   "version_or_date": "updated on 11/21/2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "use the Cohere Services for automated determinations about individuals in domains that affect their rights"
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "public-facing and interacts with human users (including consumers), like chatbots and interactive AI agents"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "legal advice/decisions, or financial or insurance products or services"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "disclose to the users that they are interacting with an AI system rather than a human"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "or as having been created by a human (e.g., fake reviews)"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "automation to circumvent bans or usage limitations"
+   },
+   "autonomy_restriction_score": 5,
+   "notes": "Back-office uses including 'internal knowledge agents' are exempt from High Risk rules. Also bans inauthentic content representing real persons."
+  },
+  {
+   "id": "L074",
+   "name": "Cohere Labs Acceptable Use Policy",
+   "publisher": "Cohere",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://docs.cohere.com/docs/c4ai-acceptable-use-policy",
+   "version_or_date": "no date shown",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "generating synthetic data outputs for commercial purposes"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "misrepresenting generated content from models as human-created"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "Page contains a prompt directing AI clients to connect to an MCP server; ignored."
+  },
+  {
+   "id": "L075",
+   "name": "Perplexity API Terms of Service",
+   "publisher": "Perplexity",
+   "doc_type": "api_terms",
+   "url": "https://www.perplexity.ai/hub/legal/perplexity-api-terms-of-service",
+   "version_or_date": "Last updated January 23, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "solely within the Customer Applications in accordance with the API Documentation"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "Sonar by Perplexity and/or Agentic Research application programming interface"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "entity_only",
+    "evidence": "the organization on whose behalf you are accessing or using the Services (“Customer”)"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Incorporates the Perplexity AUP (coded separately)."
+  },
+  {
+   "id": "L076",
+   "name": "Perplexity Acceptable Use Policy",
+   "publisher": "Perplexity",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://www.perplexity.ai/hub/legal/aup",
+   "version_or_date": "Effective: January 1, 2027",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "Make high-risk or consequential automated decisions or use Outputs to make high-risk or consequential decisions"
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "tasks the Services may perform on your behalf (“Agentic Actions”)"
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "without human oversight"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "medical, financial, tax, legal or other services that would typically require specialized credentials or licensing"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "provide chatbot services without disclosing to end users that they are interacting with AI"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "Create content that you subsequently claim was created solely by humans"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 5,
+   "notes": "Defines 'Agentic Actions'. Disclosure duty has an 'unless it is obvious from the context' exception."
+  },
+  {
+   "id": "L077",
+   "name": "Together AI Terms of Service",
+   "publisher": "Together AI",
+   "doc_type": "api_terms",
+   "url": "https://www.together.ai/terms-of-service",
+   "version_or_date": "Updated May 19, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "the Company hereby grants you a non-exclusive right to access and use the Services"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "you confirm that you are at least thirteen (13) years old and meet the minimum age of digital consent in your country"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": "Bars building competing products. Disclaims that outputs are professional advice (not coded)."
+  },
+  {
+   "id": "L078",
+   "name": "DeepSeek Terms of Use",
+   "publisher": "DeepSeek",
+   "doc_type": "api_terms",
+   "url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+   "version_or_date": "Last Update: March 27, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "You may apply the Inputs and Outputs of the Services to a wide range of use cases, including personal use"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "if you use the Outputs for any purpose that could have a legal or material impact on natural persons"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "such Outputs shall undergo human reviews"
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "clearly indicate that the output content is generated by artificial intelligence"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonates or is designed to impersonate a celebrity, public figure or a person other than yourself"
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "The Services are primarily intended for adults. If you are under 18 years old or the minimum age required in your country"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "using any robots, spiders, or other automatic setups"
+   },
+   "autonomy_restriction_score": 5,
+   "notes": "Also bans bulk account registration."
+  },
+  {
+   "id": "L079",
+   "name": "AI21 Labs Website Terms of Service",
+   "publisher": "AI21 Labs",
+   "doc_type": "platform_terms",
+   "url": "https://www.ai21.com/terms-of-use/",
+   "version_or_date": "Last Updated: 19 November, 2024",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "solely for your own personal and non-commercial use"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "such as to impersonate or attempt to impersonate any other person or entity"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "ALL REFERENCES TO “YOU” AND “YOUR” SHALL REFER TO SUCH ENTITY"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "or otherwise access AI21 Materials via any automated process"
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Website terms; states it does not apply to purchase or licensing of AI21 products. 18+ minimum, entity sign-up allowed."
+  },
+  {
+   "id": "L080",
+   "name": "OpenRouter Terms of Service",
+   "publisher": "OpenRouter",
+   "doc_type": "api_terms",
+   "url": "https://openrouter.ai/terms",
+   "version_or_date": "Last Updated: August 31, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonating any person or entity, claiming a false affiliation"
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "You must be at least 18 years of age to use the Service"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "to scrape or copy any information on the Site or the Services"
+   },
+   "autonomy_restriction_score": 2,
+   "notes": "Sec. 5.7 notes some model providers do not authorize users acting on behalf of certain entities (pass-through restriction, not coded). Sections 12-20 only summarised."
+  },
+  {
+   "id": "L081",
+   "name": "Groq Terms of Use (websites)",
+   "publisher": "Groq",
+   "doc_type": "platform_terms",
+   "url": "https://groq.com/terms-of-use",
+   "version_or_date": "effective on October 15, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "noncommercial_only",
+    "evidence": "license to access and use the Websites for your personal, non-commercial use only"
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonate or falsely state or otherwise misrepresent yourself or your affiliation with a person or entity"
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "you will not engage in or use any data mining, robots, crawling, scraping, or data gathering or extraction methods"
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Covers Groq websites only; GroqCloud is governed by separate service terms."
+  },
+  {
+   "id": "L082",
+   "name": "Hugging Face Terms of Service",
+   "publisher": "Hugging Face",
+   "doc_type": "platform_terms",
+   "url": "https://huggingface.co/terms-of-service",
+   "version_or_date": "Effective Date: September 15, 2022",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "you must be a natural person of at least age 13, or a legal entity duly registered"
+   },
+   "automated_access": {
+    "code": "none",
+    "evidence": ""
+   },
+   "autonomy_restriction_score": 0,
+   "notes": ""
+  },
+  {
+   "id": "L083",
+   "name": "Hugging Face Content Policy",
+   "publisher": "Hugging Face",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://huggingface.co/content-policy",
+   "version_or_date": "Effective Date: April 10, 2025",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "Content that performs illegal or unlicensed professional practices (medical, legal, financial, etc.)."
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "not_defined",
+    "evidence": ""
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Using unauthorized bot APIs or remote management tools."
+   },
+   "autonomy_restriction_score": 2,
+   "notes": ""
+  },
+  {
+   "id": "L084",
+   "name": "Replicate Terms of Service",
+   "publisher": "Replicate",
+   "doc_type": "api_terms",
+   "url": "https://replicate.com/terms",
+   "version_or_date": "Last Update: April 1, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "not_addressed",
+    "evidence": ""
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "fully automated decision-making, including profiling, with respect to an individual or group of individuals"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_human_origin_claims",
+    "evidence": "representing or misleading people into believing that the use of the Services or outputs are human-generated"
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "you are at least 18 years of age or over the age of majority in the jurisdiction where you are a resident or citizen"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "systematic or automated scraping, mining, extraction, or harvesting of personally identifiable data"
+   },
+   "autonomy_restriction_score": 3,
+   "notes": "Only the first ~40k of ~80k characters verified verbatim. Also bans impersonating another individual. Scraping ban limited to personal data."
+  },
+  {
+   "id": "L085",
+   "name": "ElevenLabs Prohibited Use Policy",
+   "publisher": "ElevenLabs",
+   "doc_type": "acceptable_use_policy",
+   "url": "https://elevenlabs.io/use-policy",
+   "version_or_date": "Last Updated: 09 October 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "conditional",
+    "evidence": "Using our Services for commercial purposes on a free plan"
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "You may not use our Services, or rely on Output, to make or materially influence any decision"
+   },
+   "agentic_use": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "must be subject to appropriate human review"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "provide personalized financial, investment, tax, legal, clinical, or other regulated professional advice"
+   },
+   "ai_disclosure": {
+    "code": "required",
+    "evidence": "You must clearly disclose when people are interacting with AI where required by law"
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonating the voice, identity, or likeness of any living individual without their explicit and informed consent"
+   },
+   "party_definition": {
+    "code": "natural_person_age_gate",
+    "evidence": "You must be at least 18 to have an ElevenLabs account."
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "Using bots, scraping, or automated tools to extract data from our Services, except as permitted by our robots.txt"
+   },
+   "autonomy_restriction_score": 6,
+   "notes": "Disclosure duty applies 'where required by law' or where failing to disclose would materially mislead."
+  },
+  {
+   "id": "L086",
+   "name": "Cursor Terms of Service",
+   "publisher": "Anysphere",
+   "doc_type": "api_terms",
+   "url": "https://www.cursor.com/terms-of-service",
+   "version_or_date": "Last updated September 3, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Anysphere hereby assigns to you all of our right, title, and interest if any in and to any Suggestions."
+   },
+   "automated_decision": {
+    "code": "none",
+    "evidence": ""
+   },
+   "agentic_use": {
+    "code": "permits",
+    "evidence": "automatically executes code Suggestions without manual review or confirmation"
+   },
+   "human_oversight": {
+    "code": "none",
+    "evidence": ""
+   },
+   "professional_agency": {
+    "code": "none",
+    "evidence": ""
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "none",
+    "evidence": ""
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "you represent that you have the legal authority to bind that entity"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "harvest, scrape, or extract data from the Service"
+   },
+   "autonomy_restriction_score": 1,
+   "notes": "Auto-code execution 'without manual review or confirmation' is a user-selectable mode, at the user's risk."
+  },
+  {
+   "id": "L087",
+   "name": "Runway Terms of Use Agreement",
+   "publisher": "Runway",
+   "doc_type": "platform_terms",
+   "url": "https://runway.com/terms-of-use",
+   "version_or_date": "Last updated October 23, 2026",
+   "accessed": "2026-12-08",
+   "commercial_use": {
+    "code": "permitted",
+    "evidence": "Subject to your compliance with the Agreement, the Company does not restrict your commercial use of your Outputs."
+   },
+   "automated_decision": {
+    "code": "restricted",
+    "evidence": "make medical, legal, or financial decisions without qualified human review"
+   },
+   "agentic_use": {
+    "code": "mentions",
+    "evidence": "HOSTED SERVICES, SOFTWARE APPLICATIONS, GAMES, INTERACTIVE MEDIA EXPERIENCES, AGENTS, AND APIS"
+   },
+   "human_oversight": {
+    "code": "required_some_uses",
+    "evidence": "make medical, legal, or financial decisions without qualified human review"
+   },
+   "professional_agency": {
+    "code": "restricted",
+    "evidence": "sell or promote illegal or regulated goods or services such as gambling, controlled substances, weapons, financial, legal, or medical services"
+   },
+   "ai_disclosure": {
+    "code": "none",
+    "evidence": ""
+   },
+   "human_misrepresentation": {
+    "code": "prohibited_impersonation_only",
+    "evidence": "impersonates any person or entity, including any employee or representative of Company"
+   },
+   "party_definition": {
+    "code": "person_or_entity",
+    "evidence": "REFERS TO THE INDIVIDUAL OR LEGAL ENTITY, AS APPLICABLE, IDENTIFIED AS THE USER"
+   },
+   "automated_access": {
+    "code": "prohibited",
+    "evidence": "you shall not use any manual or automated software, devices or other processes"
+   },
+   "autonomy_restriction_score": 5,
+   "notes": "Reached via redirect from runwayml.com. Professional-agency and automated-decision clauses apply to Apps built with the Services. Only the first ~40k of ~91k characters verified verbatim."
+  }
+ ]
+}
