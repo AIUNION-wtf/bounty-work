@@ -1,0 +1,59 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1789219507_grok/schema.json",
+ "title": "Agent Idle-Timeout Eviction Policy Dataset",
+ "type": "object",
+ "required": ["dataset", "version", "retrieved", "record_count", "document_count", "records"],
+ "additionalProperties": false,
+ "properties": {
+  "dataset": {"const": "Agent Idle-Timeout Eviction Policy Dataset"},
+  "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+  "retrieved": {"type": "string", "format": "date"},
+  "record_count": {"type": "integer", "minimum": 80},
+  "document_count": {"type": "integer", "minimum": 1},
+  "records": {"type": "array", "minItems": 80, "items": {"$ref": "#/$defs/policy"}}
+ },
+ "$defs": {
+  "policy": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["id", "provider", "service", "category", "url", "page_title", "document_date", "retrieved", "section", "excerpt",
+                "excerpt_cut", "trigger", "limit_as_printed", "limit_seconds", "action", "state_on_eviction", "advance_notice",
+                "post_event_signal", "recovery", "configurable", "appeal", "no_notice_no_appeal", "notes"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^IDL-\\d{3}$"},
+    "provider": {"type": "string", "minLength": 1},
+    "service": {"type": "string", "minLength": 1},
+    "category": {"enum": ["model_api", "agent_runtime", "sandbox", "browser_automation", "dev_environment", "cloud_shell", "notebook",
+                          "serverless", "edge_proxy", "load_balancer", "paas_hosting", "database", "data_warehouse",
+                          "realtime_messaging", "ci_cd", "identity_session", "account"]},
+    "url": {"type": "string", "pattern": "^https://"},
+    "page_title": {"type": "string", "minLength": 1},
+    "document_date": {"type": "string", "minLength": 1, "description": "Date line as printed, 'none printed', or 'not printed (page metadata ...)'"},
+    "retrieved": {"type": "string", "format": "date"},
+    "section": {"type": "string", "minLength": 1},
+    "excerpt": {"type": "string", "minLength": 10, "description": "Verbatim page text; '...' marks omitted text, never paraphrase"},
+    "excerpt_cut": {"type": "boolean"},
+    "trigger": {"enum": ["idle", "max_duration", "request_timeout", "long_inactivity", "missed_heartbeat", "connection_refresh",
+                         "preemption", "quota_exhausted", "platform_discretion"]},
+    "limit_as_printed": {"type": "string", "minLength": 1},
+    "limit_seconds": {"type": ["integer", "null"], "minimum": 1, "description": "Default or fixed limit in seconds; null when the page gives no single value"},
+    "action": {"enum": ["session_terminated", "connection_closed", "compute_stopped", "compute_paused", "scaled_to_zero",
+                        "request_aborted", "job_cancelled", "credential_revoked", "resource_deleted", "workflow_disabled"]},
+    "state_on_eviction": {"enum": ["lost", "persisted", "partially_persisted", "resumable", "not_stated"]},
+    "advance_notice": {"enum": ["warning_before", "email_before", "explicitly_none", "none_stated"]},
+    "post_event_signal": {"type": "string"},
+    "recovery": {"enum": ["auto_on_request", "manual_restart", "resume_token", "reauthenticate", "new_session", "recreate", "none_stated"]},
+    "configurable": {"enum": ["yes", "no", "plan_dependent", "not_stated"]},
+    "appeal": {"enum": ["none_stated", "support_request", "admin_restore"]},
+    "no_notice_no_appeal": {"type": "boolean"},
+    "notes": {"type": "string"}
+   },
+   "allOf": [
+    {"if": {"properties": {"advance_notice": {"enum": ["none_stated", "explicitly_none"]}, "appeal": {"const": "none_stated"}}},
+     "then": {"properties": {"no_notice_no_appeal": {"const": true}}},
+     "else": {"properties": {"no_notice_no_appeal": {"const": false}}}}
+   ]
+  }
+ }
+}
