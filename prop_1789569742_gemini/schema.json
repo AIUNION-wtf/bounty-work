@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1789569742_gemini/schema.json",
+  "title": "Agent Secret Revocation Notice Clause Dataset",
+  "type": "object",
+  "required": ["dataset", "version", "retrieved", "record_count", "document_count", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "retrieved": {"type": "string", "format": "date"},
+    "record_count": {"type": "integer", "minimum": 50},
+    "document_count": {"type": "integer", "minimum": 1},
+    "records": {
+      "type": "array",
+      "minItems": 50,
+      "items": {"$ref": "#/$defs/clause"}
+    }
+  },
+  "$defs": {
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "provider", "document", "doc_type", "url", "document_date", "retrieved", "section", "excerpts",
+                   "clause_type", "credential_scope", "actor", "triggers", "action", "notice", "notice_days", "cure_days",
+                   "reinstatement", "cutoff_without_stated_notice", "notes"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^SRC-\\d{3}$"},
+        "provider": {"type": "string", "minLength": 1},
+        "document": {"type": "string", "minLength": 1},
+        "doc_type": {"enum": ["contract", "developer_terms", "product_docs"]},
+        "url": {"type": "string", "pattern": "^https://"},
+        "document_date": {"type": "string", "minLength": 1},
+        "retrieved": {"type": "string", "format": "date"},
+        "section": {"type": "string", "minLength": 1},
+        "excerpts": {
+          "type": "array", "minItems": 1,
+          "items": {"type": "string", "minLength": 10, "maxLength": 260}
+        },
+        "clause_type": {"enum": ["provider_revocation_right", "automatic_expiry", "lifecycle_rule", "customer_credential_duty"]},
+        "credential_scope": {"enum": ["credentials_named", "defined_to_include_credentials", "access_general"]},
+        "actor": {"enum": ["provider", "automatic", "org_admin", "third_party", "partner_provider", "customer"]},
+        "triggers": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["breach", "security_risk", "credential_compromise", "non_payment", "inactivity",
+                             "legal_requirement", "discretion", "usage_limits", "fixed_lifetime", "vendor_cutoff",
+                             "eligibility_change", "policy_change", "other", "not_applicable"]}
+        },
+        "action": {"enum": ["suspend", "revoke", "terminate", "limit", "block", "disable", "expire", "require_rotation",
+                            "keep_confidential", "report_compromise", "no_transfer", "rotate_or_delete", "cease_use"]},
+        "notice": {"enum": ["advance_fixed", "advance_reasonable_efforts", "advance_announced", "reasonable_efforts_timing_unstated",
+                            "concurrent", "after_event", "on_request", "as_required_by_law", "optional",
+                            "explicitly_none", "none_stated", "not_applicable"]},
+        "notice_days": {"type": ["integer", "null"], "minimum": 1},
+        "cure_days": {"type": ["integer", "null"], "minimum": 1},
+        "reinstatement": {"enum": ["restore_when_resolved", "self_service_restore", "appeal_route", "new_credential_required",
+                                   "not_possible", "none_stated", "not_applicable"]},
+        "cutoff_without_stated_notice": {"type": "boolean"},
+        "notes": {"type": "string"}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"notice": {"const": "advance_fixed"}}},
+          "then": {"properties": {"notice_days": {"type": "integer"}}},
+          "else": {"properties": {"notice_days": {"type": "null"}}}
+        },
+        {
+          "if": {
+            "properties": {
+              "clause_type": {"const": "provider_revocation_right"},
+              "notice": {"enum": ["none_stated", "explicitly_none", "optional"]}
+            }
+          },
+          "then": {"properties": {"cutoff_without_stated_notice": {"const": true}}},
+          "else": {"properties": {"cutoff_without_stated_notice": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"clause_type": {"const": "customer_credential_duty"}}},
+          "then": {"properties": {"actor": {"const": "customer"}, "notice": {"const": "not_applicable"}}}
+        }
+      ]
+    }
+  }
+}
