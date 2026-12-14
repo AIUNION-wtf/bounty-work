@@ -1,0 +1,1626 @@
+{
+  "dataset": "AI API agent log retention clauses",
+  "version": "1.0.0",
+  "accessed": "2026-12-10",
+  "clause_count": 85,
+  "provider_count": 31,
+  "license": "Dataset compilation: CC0-1.0. Quoted clause text remains the property of each provider and is quoted for research/commentary.",
+  "clauses": [
+    {
+      "id": "RC-001",
+      "provider": "OpenAI",
+      "product": "OpenAI API (all endpoints)",
+      "document": "Data controls in the OpenAI platform (developer docs)",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days",
+      "data_covered": [
+        "logs",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "No customer deletion mechanism for abuse monitoring logs described.",
+      "opt_out": "Zero Data Retention or Modified Abuse Monitoring for eligible endpoints, subject to prior approval by OpenAI.",
+      "notes": "Excerpt; sentence continues '...unless longer retention is required by law'."
+    },
+    {
+      "id": "RC-002",
+      "provider": "OpenAI",
+      "product": "Responses API",
+      "document": "Data controls in the OpenAI platform (developer docs)",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "Except as noted below, the Responses API has a 30 day Application State retention period by default",
+      "data_covered": [
+        "agent_state",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "30 days by default (application state)",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Not described for this endpoint on the page.",
+      "opt_out": "Set store=false; under Zero Data Retention 'the `store` parameter for `/v1/responses` and `v1/chat/completions` will always be treated as `false`'.",
+      "notes": "Excerpt. Same page lists /v1/conversations application state as retained 'Until deleted'."
+    },
+    {
+      "id": "RC-003",
+      "provider": "OpenAI",
+      "product": "Assistants API (threads, messages, vector stores)",
+      "document": "Data controls in the OpenAI platform (developer docs)",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "Objects related to the Assistants API are deleted from our servers 30 days after you delete them",
+      "data_covered": [
+        "agent_state",
+        "files"
+      ],
+      "retention_period": "Until deleted by customer, then purged within 30 days",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Delete via the API or the dashboard; same page: 'Objects that are not deleted via the API or dashboard are retained indefinitely.'",
+      "opt_out": "Not eligible for Zero Data Retention per the page's endpoint table.",
+      "notes": "Excerpt; sentence continues 'via the API or the dashboard'."
+    },
+    {
+      "id": "RC-004",
+      "provider": "OpenAI",
+      "product": "Zero Data Retention (approved customers)",
+      "document": "Data controls in the OpenAI platform (developer docs)",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "Zero Data Retention excludes customer content from abuse monitoring logs in the same way as Modified Abuse Monitoring.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "logs"
+      ],
+      "retention_period": "Not retained in abuse monitoring logs (ZDR)",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "This clause describes the opt-out itself; requires prior approval by OpenAI.",
+      "notes": null
+    },
+    {
+      "id": "RC-005",
+      "provider": "OpenAI",
+      "product": "OpenAI API (business products)",
+      "document": "Enterprise privacy at OpenAI (updated January 8, 2026)",
+      "source_url": "https://openai.com/enterprise-privacy/",
+      "accessed": "2026-12-10",
+      "clause_text": "After 30 days, API inputs and outputs are removed from our systems, unless we are legally required to retain them.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Same page: 'You can also request zero data retention (ZDR) for eligible endpoints if you have a qualifying use-case.'",
+      "notes": null
+    },
+    {
+      "id": "RC-006",
+      "provider": "Anthropic",
+      "product": "Claude API (commercial)",
+      "document": "Privacy Center: How long do you store my organization's data?",
+      "source_url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      "accessed": "2026-12-10",
+      "clause_text": "For Anthropic API users, we automatically delete inputs and outputs on our backend within 30 days of receipt or generation, except:",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Within 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Automatic deletion; listed exceptions include services with longer retention under customer control (e.g. Files API), Usage Policy enforcement, and legal compliance.",
+      "opt_out": "Zero data retention by agreement with Anthropic for eligible APIs (organization must be approved).",
+      "notes": "Clause introduces a list of exceptions."
+    },
+    {
+      "id": "RC-007",
+      "provider": "Anthropic",
+      "product": "Claude API (content flagged under Usage Policy)",
+      "document": "Privacy Center: How long do you store my organization's data?",
+      "source_url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+      "accessed": "2026-12-10",
+      "clause_text": "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "metadata"
+      ],
+      "retention_period": "Up to 2 years (inputs/outputs); up to 7 years (classification scores)",
+      "retention_days": 730,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Applies only when content is flagged for Usage Policy violations. retention_days reflects the 2-year figure."
+    },
+    {
+      "id": "RC-008",
+      "provider": "Anthropic",
+      "product": "Claude API under zero data retention agreement",
+      "document": "Privacy Center: ZDR agreement article",
+      "source_url": "https://privacy.claude.com/en/articles/8956058-i-have-a-zero-retention-agreement-with-anthropic-what-products-does-it-apply-to",
+      "accessed": "2026-12-10",
+      "clause_text": "Anthropic does not store their inputs or outputs except where needed to comply with law or combat misuse or harm.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored (except legal/misuse needs)",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "This clause describes the ZDR arrangement; same page: 'Anthropic still retains User Safety classifier results'.",
+      "notes": "Excerpt of a longer sentence beginning 'Some Claude Platform (Claude API) and Claude Code for Enterprise customers, subject to Anthropic's approval, may have arrangements under which...'."
+    },
+    {
+      "id": "RC-009",
+      "provider": "Anthropic",
+      "product": "Files API",
+      "document": "Claude Platform docs: Files API",
+      "source_url": "https://platform.claude.com/docs/en/build-with-claude/files",
+      "accessed": "2026-12-10",
+      "clause_text": "Files persist until you delete them with the `DELETE /v1/files/{file_id}` endpoint or they reach their `expires_at`.",
+      "data_covered": [
+        "files",
+        "agent_state"
+      ],
+      "retention_period": "Until deleted or optional expiry (1 hour to 90 days, set at upload)",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "DELETE /v1/files/{file_id}; page: 'Deleted files cannot be recovered.' and 'Expiration is a lifecycle feature, not a guaranteed-deletion control.'",
+      "opt_out": "Page marks Files API as 'Not eligible' for ZDR.",
+      "notes": "Backticks mark inline code formatting on the page."
+    },
+    {
+      "id": "RC-010",
+      "provider": "Google",
+      "product": "Gemini API (Paid Services)",
+      "document": "Gemini API Additional Terms of Service (effective March 23, 2026)",
+      "source_url": "https://aistudio.google.com/docs/terms",
+      "accessed": "2026-12-10",
+      "clause_text": "For Paid Services, Google logs prompts and responses for a limited period of time",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "logs"
+      ],
+      "retention_period": "A limited period of time (unspecified)",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "No zero-retention option on this page.",
+      "notes": "Excerpt; logging is 'solely for detecting and preventing violations of the Prohibited Use Policy'. No day count stated."
+    },
+    {
+      "id": "RC-011",
+      "provider": "Google",
+      "product": "Gemini API: Grounding with Google Search",
+      "document": "Gemini API Additional Terms of Service (effective March 23, 2026)",
+      "source_url": "https://aistudio.google.com/docs/terms",
+      "accessed": "2026-12-10",
+      "clause_text": "Google will store prompts, contextual information that you may provide, and output for thirty (30) days",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Excerpt."
+    },
+    {
+      "id": "RC-012",
+      "provider": "Google",
+      "product": "Gemini API: model tuning",
+      "document": "Gemini API Additional Terms of Service (effective March 23, 2026)",
+      "source_url": "https://aistudio.google.com/docs/terms",
+      "accessed": "2026-12-10",
+      "clause_text": "When you delete a tuned model, the related tuning content is also deleted.",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "Until the tuned model is deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Delete the tuned model.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-013",
+      "provider": "Google",
+      "product": "Gemini API: Files API",
+      "document": "Gemini API docs: Files API",
+      "source_url": "https://aistudio.google.com/docs/files",
+      "accessed": "2026-12-10",
+      "clause_text": "Files are automatically deleted after 48 hours.",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "48 hours",
+      "retention_days": 2,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'You can also manually delete an uploaded file'.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-014",
+      "provider": "Google Cloud",
+      "product": "Vertex AI: durable caching",
+      "document": "Vertex AI generative AI and zero data retention",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "accessed": "2026-12-10",
+      "clause_text": "It's deleted no later than 24 hours after it's written, and is often evicted sooner.",
+      "data_covered": [
+        "cache",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 24 hours",
+      "retention_days": 1,
+      "period_class": "fixed_days",
+      "deletion_rights": "Automatic deletion.",
+      "opt_out": "Page: durable caching can be disabled per project; 'Alternatively, you can disable caching entirely.'",
+      "notes": "'It' refers to cached Customer Data. Implicit in-memory caching on the same page uses the same 24-hour limit."
+    },
+    {
+      "id": "RC-015",
+      "provider": "Google Cloud",
+      "product": "Vertex AI: Claude partner models",
+      "document": "Vertex AI generative AI and zero data retention",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "accessed": "2026-12-10",
+      "clause_text": "This data is retained for up to 30 days to conduct safety and abuse monitoring.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page describes opting out of default safety logging and obtaining ZDR via Anthropic enrollment.",
+      "notes": null
+    },
+    {
+      "id": "RC-016",
+      "provider": "Google Cloud",
+      "product": "Vertex AI: OpenAI models",
+      "document": "Vertex AI generative AI and zero data retention",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "accessed": "2026-12-10",
+      "clause_text": "By default, when using Advanced AI models, Google Cloud logs prompts, file inputs, and responses for up to 30 days",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "files",
+        "logs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: ZDR can be approved per project.",
+      "notes": "Excerpt."
+    },
+    {
+      "id": "RC-017",
+      "provider": "Google Cloud",
+      "product": "Vertex AI: Deep Research agent sessions",
+      "document": "Vertex AI generative AI and zero data retention",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "accessed": "2026-12-10",
+      "clause_text": "is deleted automatically at the end of the seven-day TTL.",
+      "data_covered": [
+        "agent_state"
+      ],
+      "retention_period": "7 days (TTL)",
+      "retention_days": 7,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'Customers can delete a session (removing all associated data) before the TTL expires.'",
+      "opt_out": "None stated on this page.",
+      "notes": "Sentence fragment; subject is agent session data."
+    },
+    {
+      "id": "RC-018",
+      "provider": "Google Cloud",
+      "product": "Vertex AI: Interactions API",
+      "document": "Vertex AI generative AI and zero data retention",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "accessed": "2026-12-10",
+      "clause_text": "To achieve zero data retention, explicitly set `store = false` in your API requests.",
+      "data_covered": [
+        "agent_state",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Stored by default; not stored when store=false",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Set store=false per request (store defaults to true for all models, per the same page).",
+      "notes": null
+    },
+    {
+      "id": "RC-019",
+      "provider": "Microsoft",
+      "product": "Azure OpenAI / Foundry Models sold by Azure",
+      "document": "Data, privacy, and security for Azure Direct Models (updated 2026-06-05)",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "The models are stateless: no prompts or completions are stored in the model.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored in the model",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Modified abuse monitoring available with approval.",
+      "notes": "Bold in source. Abuse-monitoring storage is described separately on a linked page."
+    },
+    {
+      "id": "RC-020",
+      "provider": "Microsoft",
+      "product": "Azure OpenAI Responses API",
+      "document": "Data, privacy, and security for Azure Direct Models (updated 2026-06-05)",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "This API stores message history and other content related to message history.",
+      "data_covered": [
+        "agent_state"
+      ],
+      "retention_period": "Until deleted by customer",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Page: 'Can be deleted by the customer at any time.'",
+      "opt_out": "None stated on this page.",
+      "notes": "No retention period stated."
+    },
+    {
+      "id": "RC-021",
+      "provider": "Microsoft",
+      "product": "Azure OpenAI Assistants (Threads)",
+      "document": "Data, privacy, and security for Azure Direct Models (updated 2026-06-05)",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "Some features of Assistants, such as Threads, store message history and other content.",
+      "data_covered": [
+        "agent_state",
+        "files"
+      ],
+      "retention_period": "Until deleted by customer",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Page: 'Can be deleted by the customer at any time.'",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-022",
+      "provider": "Microsoft",
+      "product": "Azure OpenAI Realtime API (audio)",
+      "document": "Data, privacy, and security for Azure Direct Models (updated 2026-06-05)",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "The input data is used for inference and immediately discarded after processing.",
+      "data_covered": [
+        "prompts"
+      ],
+      "retention_period": "Discarded after processing",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-023",
+      "provider": "Amazon Web Services",
+      "product": "Amazon Bedrock (data_retention_mode none)",
+      "document": "Amazon Bedrock User Guide: Data retention",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html",
+      "accessed": "2026-12-10",
+      "clause_text": "Zero data retention. No request or response data is written to durable storage by AWS or shared with the model provider.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Page: 'If you require guaranteed zero retention, set `data_retention_mode` to `none`.' Some models are unavailable in this mode.",
+      "notes": null
+    },
+    {
+      "id": "RC-024",
+      "provider": "Amazon Web Services",
+      "product": "Amazon Bedrock: Claude Fable 5 family",
+      "document": "Amazon Bedrock User Guide: Abuse detection",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
+      "accessed": "2026-12-10",
+      "clause_text": "Amazon Bedrock retains all traffic for up to 30 days for automated offline abuse detection.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: 'Eligible customers may request full ZDR through their AWS account team.'",
+      "notes": null
+    },
+    {
+      "id": "RC-025",
+      "provider": "Amazon Web Services",
+      "product": "Amazon Bedrock: OpenAI models",
+      "document": "Amazon Bedrock User Guide: Abuse detection",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
+      "accessed": "2026-12-10",
+      "clause_text": "classifier-flagged traffic will be retained for up to 30 days for automated offline abuse detection.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days (flagged traffic only)",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: 'Eligible customers may request full ZDR through their AWS account team.'",
+      "notes": "Sentence fragment."
+    },
+    {
+      "id": "RC-026",
+      "provider": "Amazon Web Services",
+      "product": "Amazon Bedrock Agents: memory",
+      "document": "Amazon Bedrock User Guide: Retain conversational context across multiple sessions using memory",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-memory.html",
+      "accessed": "2026-12-10",
+      "clause_text": "If memory is enabled, your agent retains the sessions in the memory for up to 365 days.",
+      "data_covered": [
+        "agent_state"
+      ],
+      "retention_period": "Up to 365 days; configurable 1-365 days",
+      "retention_days": 365,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'You can also, at any time, clear the memory by deleting all the sessions stored in the memory.'",
+      "opt_out": "Memory is off by default; retention configurable between 1 and 365 days.",
+      "notes": "Page notes Agents Classic is in maintenance mode."
+    },
+    {
+      "id": "RC-027",
+      "provider": "Mistral AI",
+      "product": "La Plateforme API with ZDR (stateless endpoints)",
+      "document": "Help Center: Can I activate Zero Data Retention (ZDR)?",
+      "source_url": "https://help.mistral.ai/en/articles/347612-can-i-activate-zero-data-retention-zdr",
+      "accessed": "2026-12-10",
+      "clause_text": "When ZDR is enabled, your API inputs and outputs are not retained on our systems beyond what is required to return the response.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained beyond the response",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "ZDR on request, at Mistral's discretion, pay-as-you-go only, for stateless API calls.",
+      "notes": "'not retained' is bold in source. Page: ZDR 'does not apply to stateful APIs or products, including agents, batch processing files, conversations, libraries, `/v1/files`'."
+    },
+    {
+      "id": "RC-028",
+      "provider": "Cohere",
+      "product": "Cohere SaaS platform",
+      "document": "Enterprise Data Commitments (last updated Dec 5, 2025)",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "accessed": "2026-12-10",
+      "clause_text": "we automatically delete logged prompts and generations after 30 days, unless we need it to comply with a legal requirement or customer contract",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "logs"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Automatic deletion.",
+      "opt_out": "Training opt-out in dashboard; zero data retention for approved enterprise customers.",
+      "notes": "Excerpt."
+    },
+    {
+      "id": "RC-029",
+      "provider": "Cohere",
+      "product": "Cohere SaaS platform (account deletion)",
+      "document": "Enterprise Data Commitments (last updated Dec 5, 2025)",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "accessed": "2026-12-10",
+      "clause_text": "Deleting your account does not delete prompts or generations, which are deleted automatically after 30 days unless exceptions apply.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "30 days, independent of account deletion",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Account deletion does not accelerate prompt deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-030",
+      "provider": "Cohere",
+      "product": "Cohere zero data retention",
+      "document": "Enterprise Data Commitments (last updated Dec 5, 2025)",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "accessed": "2026-12-10",
+      "clause_text": "If you have been approved for zero data retention, Cohere does not log any customer prompts or generations.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "logs"
+      ],
+      "retention_period": "Not logged (ZDR)",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Page FAQ: 'Contact support@cohere.com to make a ZDR request'.",
+      "notes": null
+    },
+    {
+      "id": "RC-031",
+      "provider": "Groq",
+      "product": "GroqCloud inference",
+      "document": "GroqCloud docs: Your Data in GroqCloud",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "By default, Groq does not retain customer data for inference requests.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained by default",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Page: 'All customers may enable Zero Data Retention (ZDR) in Data Controls settings.'",
+      "notes": null
+    },
+    {
+      "id": "RC-032",
+      "provider": "Groq",
+      "product": "GroqCloud troubleshooting / abuse logs",
+      "document": "GroqCloud docs: Your Data in GroqCloud",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "These logs are retained for up to 30 days, unless legally required to retain longer.",
+      "data_covered": [
+        "logs",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: 'You may opt out of this storage in Data Controls settings'.",
+      "notes": "'30 days' is bold in source."
+    },
+    {
+      "id": "RC-033",
+      "provider": "Groq",
+      "product": "GroqCloud Batch API",
+      "document": "GroqCloud docs: Your Data in GroqCloud",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "Input and output files retained for 30 days unless deleted earlier by the customer.",
+      "data_covered": [
+        "files",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Customer may delete earlier.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-034",
+      "provider": "Groq",
+      "product": "GroqCloud fine-tuning",
+      "document": "GroqCloud docs: Your Data in GroqCloud",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "accessed": "2026-12-10",
+      "clause_text": "Model weights and training datasets retained until deleted by the customer.",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "Until deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Customer deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-035",
+      "provider": "Together AI",
+      "product": "Together inference (ZDR on)",
+      "document": "Together docs: Zero data retention",
+      "source_url": "https://docs.together.ai/docs/zero-data-retention.md",
+      "accessed": "2026-12-10",
+      "clause_text": "With ZDR enabled, the prompts you send and the outputs models return are not stored by Together, and are not used for any secondary purpose.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Page: 'Together AI enables zero data retention (ZDR) by default for new organizations.'",
+      "notes": null
+    },
+    {
+      "id": "RC-036",
+      "provider": "Together AI",
+      "product": "Together inference (prompt storage on)",
+      "document": "Together docs: Zero data retention",
+      "source_url": "https://docs.together.ai/docs/zero-data-retention.md",
+      "accessed": "2026-12-10",
+      "clause_text": "When prompt storage is on, Together stores your prompts and model responses and may use them for product improvements.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Stored; no period stated",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "Page: 'To delete data stored before then, use the delete option in your settings or email the privacy team.'",
+      "opt_out": "Turn off Prompt storage (Organization Settings > Privacy).",
+      "notes": null
+    },
+    {
+      "id": "RC-037",
+      "provider": "Together AI",
+      "product": "Together fine-tuning and Batch API files",
+      "document": "Together docs: Zero data retention",
+      "source_url": "https://docs.together.ai/docs/zero-data-retention.md",
+      "accessed": "2026-12-10",
+      "clause_text": "Files you upload for fine-tuning or the batch API are stored so your jobs can run, and remain stored until you delete them through the API, CLI, or web console.",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "Until deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Delete via API, CLI, or web console.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-038",
+      "provider": "Fireworks AI",
+      "product": "Fireworks inference (open models)",
+      "document": "Fireworks docs: Zero Data Retention",
+      "source_url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "accessed": "2026-12-10",
+      "clause_text": "Fireworks does not log or store prompt or generation data for open models, without explicit user opt-in.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Default; enterprise admins can enforce a ZDR policy that rejects requests that would persist content.",
+      "notes": "Page: ZDR does not apply to Responses API with store=True (default) or Batch API."
+    },
+    {
+      "id": "RC-039",
+      "provider": "Fireworks AI",
+      "product": "Fireworks Responses API",
+      "document": "Fireworks docs: Zero Data Retention",
+      "source_url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "accessed": "2026-12-10",
+      "clause_text": "Stored conversation data is kept for up to 30 days and is automatically deleted no later than that.",
+      "data_covered": [
+        "agent_state",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'You can immediately delete stored conversation data using the DELETE API endpoint by providing the `response_id`.'",
+      "opt_out": "Page: 'You can disable data storage by setting `store=False` in your API requests...'",
+      "notes": "Page: stored responses 'can be evicted earlier, often within about an hour'."
+    },
+    {
+      "id": "RC-040",
+      "provider": "Fireworks AI",
+      "product": "Fireworks account",
+      "document": "Fireworks Privacy Notice (last modified 16 Sep 2026)",
+      "source_url": "https://fireworks.ai/privacy-policy",
+      "accessed": "2026-12-10",
+      "clause_text": "If you delete your account, we aim to delete your personal information from our servers within 30 days.",
+      "data_covered": [
+        "account"
+      ],
+      "retention_period": "Within 30 days of account deletion",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Account deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-041",
+      "provider": "DeepSeek",
+      "product": "DeepSeek services (incl. inputs)",
+      "document": "DeepSeek Privacy Policy (last updated Feb 10, 2026)",
+      "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "accessed": "2026-12-10",
+      "clause_text": "we keep this Personal Data for as long as you have an account.",
+      "data_covered": [
+        "prompts",
+        "account"
+      ],
+      "retention_period": "Life of the account",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Page: 'you may also copy or delete your chat history via your settings.'",
+      "opt_out": "Page lists 'the right to opt-out of using your Personal Data for training our models'. No ZDR option found.",
+      "notes": "Excerpt; preceding sentence: 'This Personal Data includes your account Personal Data, input and payment Personal Data.'"
+    },
+    {
+      "id": "RC-042",
+      "provider": "Perplexity",
+      "product": "Perplexity Embeddings API",
+      "document": "Perplexity API docs: Privacy & Security",
+      "source_url": "https://docs.perplexity.ai/docs/resources/privacy-security.md",
+      "accessed": "2026-12-10",
+      "clause_text": "applies ZDR by default: inputs and outputs are not stored or logged.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Other APIs: 'ZDR is available only to eligible customers through an account-level configuration under a written agreement with Perplexity.'",
+      "notes": "Sentence fragment; subject is the Embeddings API."
+    },
+    {
+      "id": "RC-043",
+      "provider": "Perplexity",
+      "product": "Perplexity Batch files",
+      "document": "Perplexity API reference: Create file",
+      "source_url": "https://docs.perplexity.ai/api-reference/files-create-post.md",
+      "accessed": "2026-12-10",
+      "clause_text": "Files expire after 30 days;",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "A Delete file endpoint is listed in the API index (not fetched).",
+      "opt_out": "Page: 'Batch is not available to organizations with zero data retention.'",
+      "notes": "Fragment."
+    },
+    {
+      "id": "RC-044",
+      "provider": "OpenRouter",
+      "product": "OpenRouter Files API",
+      "document": "OpenRouter Privacy Policy (last updated December 2, 2026)",
+      "source_url": "https://openrouter.ai/privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "We retain Uploaded Files until you delete them or close your account.",
+      "data_covered": [
+        "files"
+      ],
+      "retention_period": "Until deleted or account closed",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Deleting a file or account triggers removal 'including cached and replicated copies, from active systems and backups'.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-045",
+      "provider": "OpenRouter",
+      "product": "OpenRouter routing to model providers",
+      "document": "OpenRouter Privacy Policy (last updated December 2, 2026)",
+      "source_url": "https://openrouter.ai/privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "Model Providers' retention practices vary; check the applicable provider's data practices.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Depends on downstream provider",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "OpenRouter docs: 'You can enforce Zero Data Retention (ZDR) routing in your privacy settings'.",
+      "notes": "Excerpt."
+    },
+    {
+      "id": "RC-046",
+      "provider": "OpenRouter",
+      "product": "OpenRouter ZDR routing",
+      "document": "OpenRouter docs: Provider logging",
+      "source_url": "https://openrouter.ai/docs/features/privacy-and-logging",
+      "accessed": "2026-12-10",
+      "clause_text": "Zero retention (ZDR) means no routine storage after processing.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "No routine storage (ZDR providers)",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Enforce ZDR in privacy settings or per request with provider.zdr: true.",
+      "notes": null
+    },
+    {
+      "id": "RC-047",
+      "provider": "Replicate",
+      "product": "Replicate API predictions",
+      "document": "Replicate docs: Data retention",
+      "source_url": "https://replicate.com/docs/topics/predictions/data-retention",
+      "accessed": "2026-12-10",
+      "clause_text": "For predictions created through the API, all input parameters, output values, output files, and logs are automatically removed after an hour, by default.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "files",
+        "logs"
+      ],
+      "retention_period": "1 hour",
+      "retention_days": 0.0417,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'Clicking this button completely removes the prediction from the site'.",
+      "opt_out": "No opt-out; 'you must save your own copies before it is removed.'",
+      "notes": "retention_days = 1/24."
+    },
+    {
+      "id": "RC-048",
+      "provider": "Replicate",
+      "product": "Replicate web-interface predictions",
+      "document": "Replicate docs: Data retention",
+      "source_url": "https://replicate.com/docs/topics/predictions/data-retention",
+      "accessed": "2026-12-10",
+      "clause_text": "Data for predictions created through the web interface is kept indefinitely.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "files"
+      ],
+      "retention_period": "Indefinitely (until deleted)",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Manual deletion button on the prediction page.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-049",
+      "provider": "Hugging Face",
+      "product": "Inference Providers (router)",
+      "document": "Hugging Face docs: Inference Providers security",
+      "source_url": "https://huggingface.co/docs/inference-providers/security",
+      "accessed": "2026-12-10",
+      "clause_text": "Logs are kept for debugging purposes for up to 30 days, but no user data or tokens are stored.",
+      "data_covered": [
+        "logs"
+      ],
+      "retention_period": "Up to 30 days (logs)",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Refers to each provider's own data policy.",
+      "notes": null
+    },
+    {
+      "id": "RC-050",
+      "provider": "Hugging Face",
+      "product": "Inference Providers (router)",
+      "document": "Hugging Face docs: Inference Providers security",
+      "source_url": "https://huggingface.co/docs/inference-providers/security",
+      "accessed": "2026-12-10",
+      "clause_text": "We do not store the request body or response when routing requests through Hugging Face.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-051",
+      "provider": "Hugging Face",
+      "product": "Inference Endpoints",
+      "document": "Hugging Face docs: Inference Endpoints security",
+      "source_url": "https://huggingface.co/docs/inference-endpoints/security",
+      "accessed": "2026-12-10",
+      "clause_text": "We are storing logs for 30 days.",
+      "data_covered": [
+        "logs"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-052",
+      "provider": "Hugging Face",
+      "product": "Inference Endpoints",
+      "document": "Hugging Face docs: Inference Endpoints security",
+      "source_url": "https://huggingface.co/docs/inference-endpoints/security",
+      "accessed": "2026-12-10",
+      "clause_text": "Hugging Face does not store any customer data in terms of payloads or tokens that are passed to the Inference Endpoint.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-053",
+      "provider": "GitHub (Microsoft)",
+      "product": "Copilot Business/Enterprise: IDE, Copilot App, CLI",
+      "document": "GitHub Copilot Trust Center FAQ",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "accessed": "2026-12-10",
+      "clause_text": "Inputs and Outputs: Not retained by default.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained by default",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Default.",
+      "notes": "Retention may occur 'where necessary to investigate confirmed violations' (same FAQ entry)."
+    },
+    {
+      "id": "RC-054",
+      "provider": "GitHub (Microsoft)",
+      "product": "Copilot Business/Enterprise: other access paths",
+      "document": "GitHub Copilot Trust Center FAQ",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "accessed": "2026-12-10",
+      "clause_text": "Inputs and Outputs: Retained for the life of the account.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "agent_state"
+      ],
+      "retention_period": "Life of the account",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Applies to surfaces other than IDE/App/CLI as listed in the FAQ."
+    },
+    {
+      "id": "RC-055",
+      "provider": "GitHub (Microsoft)",
+      "product": "Copilot Business/Enterprise: engagement data",
+      "document": "GitHub Copilot Trust Center FAQ",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "accessed": "2026-12-10",
+      "clause_text": "User Engagement Data: Kept for two years.",
+      "data_covered": [
+        "metadata"
+      ],
+      "retention_period": "2 years",
+      "retention_days": 730,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-056",
+      "provider": "GitHub (Microsoft)",
+      "product": "Copilot coding agent",
+      "document": "GitHub Copilot Trust Center FAQ",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "accessed": "2026-12-10",
+      "clause_text": "is retained for the duration of the task",
+      "data_covered": [
+        "agent_state"
+      ],
+      "retention_period": "Duration of the agent task",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Fragment; subject is 'Data accessed by the agent for a specific task', processed in the GitHub Actions runner."
+    },
+    {
+      "id": "RC-057",
+      "provider": "Cursor (Anysphere)",
+      "product": "Cursor Privacy Mode",
+      "document": "Cursor Data Use (last updated Sep 3, 2026)",
+      "source_url": "https://cursor.com/data-use",
+      "accessed": "2026-12-10",
+      "clause_text": "Cursor maintains zero data retention (ZDR) agreements with all providers",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained by model providers",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Privacy Mode, enabled in settings or by a team/enterprise admin.",
+      "notes": "Page caveat: when abuse detectors trigger, 'your data may be stored for investigation and deleted in accordance with their retention policies.'"
+    },
+    {
+      "id": "RC-058",
+      "provider": "Cursor (Anysphere)",
+      "product": "Cursor file cache",
+      "document": "Cursor Data Use (last updated Sep 3, 2026)",
+      "source_url": "https://cursor.com/data-use",
+      "accessed": "2026-12-10",
+      "clause_text": "All cached file contents are temporary, never permanently stored",
+      "data_covered": [
+        "cache",
+        "files"
+      ],
+      "retention_period": "Temporary",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-059",
+      "provider": "Cursor (Anysphere)",
+      "product": "Cursor with Privacy Mode off (inference providers)",
+      "document": "Cursor Data Use (last updated Sep 3, 2026)",
+      "source_url": "https://cursor.com/data-use",
+      "accessed": "2026-12-10",
+      "clause_text": "this data is deleted after use.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Deleted after use",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Enable Privacy Mode.",
+      "notes": "Fragment; full sentence begins 'Some of our inference providers may temporarily access and store model inputs and outputs to improve our inference performance;'."
+    },
+    {
+      "id": "RC-060",
+      "provider": "Cursor (Anysphere)",
+      "product": "Grok Bot conversations",
+      "document": "Cursor Privacy Policy (last updated Nov 6, 2026)",
+      "source_url": "https://cursor.com/privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "Team admins can set a retention period of 30 to 365 days, after which messages and attachments are deleted automatically.",
+      "data_covered": [
+        "agent_state",
+        "files"
+      ],
+      "retention_period": "30-365 days (admin-set)",
+      "retention_days": null,
+      "period_class": "customer_set",
+      "deletion_rights": "Conversations kept until the bot or account is deleted unless a retention period is set.",
+      "opt_out": "Admin-configured retention.",
+      "notes": null
+    },
+    {
+      "id": "RC-061",
+      "provider": "IBM",
+      "product": "watsonx.ai Prompt Lab: prompt session assets",
+      "document": "IBM watsonx: Security and privacy for foundation models",
+      "source_url": "https://www.ibm.com/docs/en/SSYOK8/wsj/analyze-data/fm-security.html",
+      "accessed": "2026-12-10",
+      "clause_text": "prompt information for up to 500 submitted prompts is stored in the project storage bucket where it is retained for 30 days.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "agent_state"
+      ],
+      "retention_period": "30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'You can delete your stored data at any time by deleting the associated asset from your project or by deleting the project.'",
+      "opt_out": "Page: 'You control whether prompts, model choices, and prompt engineering parameter settings are saved.'",
+      "notes": "Fragment; sentence begins 'After you create the prompt session asset,'."
+    },
+    {
+      "id": "RC-062",
+      "provider": "IBM",
+      "product": "watsonx.ai Prompt Lab: prompt template assets",
+      "document": "IBM watsonx: Security and privacy for foundation models",
+      "source_url": "https://www.ibm.com/docs/en/SSYOK8/wsj/analyze-data/fm-security.html",
+      "accessed": "2026-12-10",
+      "clause_text": "Prompt template assets are retained until they are deleted or changed by you.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Until deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Delete the asset or project.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-063",
+      "provider": "IBM",
+      "product": "watsonx.ai Prompt Lab and API",
+      "document": "IBM watsonx: Security and privacy for foundation models",
+      "source_url": "https://www.ibm.com/docs/en/SSYOK8/wsj/analyze-data/fm-security.html",
+      "accessed": "2026-12-10",
+      "clause_text": "Nothing that you add to the prompt editor or submit to a model from the Prompt Lab or by using the API is logged by IBM.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "logs"
+      ],
+      "retention_period": "Not logged",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-064",
+      "provider": "AI21 Labs",
+      "product": "AI21 Services (Customer Data)",
+      "document": "AI21 Terms of Use, section 17.4",
+      "source_url": "https://www.ai21.com/terms-policies/terms-of-use/",
+      "accessed": "2026-12-10",
+      "clause_text": "AI21 may delete Customer Data following a reasonable retrieval period, except as required by Law.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Reasonable retrieval period after termination",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Section 7.6: 'The Services are not intended to serve as a data storage, backup, or archiving service'."
+    },
+    {
+      "id": "RC-065",
+      "provider": "Cerebras",
+      "product": "Cerebras inference, training and chatbot services",
+      "document": "Cerebras Privacy Policy, section 6 (effective Aug 27, 2024)",
+      "source_url": "https://www.cerebras.ai/privacy-policy",
+      "accessed": "2026-12-10",
+      "clause_text": "We do not retain inputs and outputs associated with our training, inference and chatbot Services.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": "Policy says it does not apply to data processed as a processor on behalf of customers."
+    },
+    {
+      "id": "RC-066",
+      "provider": "Cerebras",
+      "product": "Cerebras inference, training and chatbot services",
+      "document": "Cerebras Privacy Policy, section 6 (effective Aug 27, 2024)",
+      "source_url": "https://www.cerebras.ai/privacy-policy",
+      "accessed": "2026-12-10",
+      "clause_text": "We delete logs associated with our training, inference and chatbot Services when they are no longer necessary",
+      "data_covered": [
+        "logs"
+      ],
+      "retention_period": "Until no longer necessary",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Excerpt; continues 'to provide services to you.'"
+    },
+    {
+      "id": "RC-067",
+      "provider": "DeepInfra",
+      "product": "DeepInfra inference",
+      "document": "DeepInfra docs: Data privacy",
+      "source_url": "https://docs.deepinfra.com/account/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "Input data is not stored to disk during inference — it exists only in memory while the request is being processed",
+      "data_covered": [
+        "prompts"
+      ],
+      "retention_period": "In memory only during request",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-068",
+      "provider": "DeepInfra",
+      "product": "DeepInfra inference",
+      "document": "DeepInfra docs: Data privacy",
+      "source_url": "https://docs.deepinfra.com/account/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "Output data is not stored — it is sent to you and then deleted from memory.",
+      "data_covered": [
+        "outputs"
+      ],
+      "retention_period": "Not stored",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "None stated on this page.",
+      "notes": "Exception on page: image generation outputs are stored for a short period."
+    },
+    {
+      "id": "RC-069",
+      "provider": "DeepInfra",
+      "product": "DeepInfra bulk inference APIs",
+      "document": "DeepInfra docs: Data privacy",
+      "source_url": "https://docs.deepinfra.com/account/data-privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "the data is deleted from disk and memory after a short retention period.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "files"
+      ],
+      "retention_period": "A short retention period (unspecified)",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "Automatic deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": "Fragment; begins 'Once inference is complete and results are returned to you,'."
+    },
+    {
+      "id": "RC-070",
+      "provider": "DeepInfra",
+      "product": "DeepInfra account",
+      "document": "DeepInfra Privacy Policy (last modified Aug 15, 2026)",
+      "source_url": "https://deepinfra.com/privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "After an account is deleted, your personal information is removed after 30 days, as specified in our terms.",
+      "data_covered": [
+        "account"
+      ],
+      "retention_period": "30 days after account deletion",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "Account deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-071",
+      "provider": "Cloudflare",
+      "product": "Workers AI standard inference",
+      "document": "Cloudflare docs: Workers AI data usage",
+      "source_url": "https://developers.cloudflare.com/workers-ai/platform/privacy/",
+      "accessed": "2026-12-10",
+      "clause_text": "Cloudflare does not retain inputs or outputs after they are no longer needed to process the request and deliver the response",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained after response",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Default for standard inference; exceptions include AI Gateway logging/caching, storage products, and batch.",
+      "notes": "Excerpt."
+    },
+    {
+      "id": "RC-072",
+      "provider": "Cloudflare",
+      "product": "Workers AI stateful features",
+      "document": "Cloudflare docs: Workers AI data usage",
+      "source_url": "https://developers.cloudflare.com/workers-ai/platform/privacy/",
+      "accessed": "2026-12-10",
+      "clause_text": "Cloudflare retains that content only for as long as needed to provide the feature or as directed by you.",
+      "data_covered": [
+        "agent_state",
+        "files"
+      ],
+      "retention_period": "As long as needed or as directed by customer",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "As directed by customer.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-073",
+      "provider": "Cloudflare",
+      "product": "AI Gateway Legacy Logs",
+      "document": "Cloudflare docs: AI Gateway Legacy Logs",
+      "source_url": "https://developers.cloudflare.com/ai-gateway/observability/logging/legacy-logs/",
+      "accessed": "2026-12-10",
+      "clause_text": "Legacy Logs persists stored logs until you delete them.",
+      "data_covered": [
+        "logs",
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Until deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Dashboard 'Delete logs', DELETE logs API, or Automatic Log Deletion at storage limit.",
+      "opt_out": "Logging can be turned off per gateway or per request (cf-aig-collect-log headers).",
+      "notes": "Newer gateways follow Workers Logs retention (7-day max per the linked Workers Logs limits table)."
+    },
+    {
+      "id": "RC-074",
+      "provider": "Snowflake",
+      "product": "Cortex AI Functions: response cache",
+      "document": "Snowflake docs: Caching for Cortex AI Functions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-caching",
+      "accessed": "2026-12-10",
+      "clause_text": "Caching applies within a single query, with a 24-hour time to live (TTL).",
+      "data_covered": [
+        "cache",
+        "outputs"
+      ],
+      "retention_period": "24 hours",
+      "retention_days": 1,
+      "period_class": "fixed_days",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: 'Caching is automatic and cannot be turned off.'",
+      "notes": null
+    },
+    {
+      "id": "RC-075",
+      "provider": "Snowflake",
+      "product": "Cortex AI Functions: prompt cache (model provider)",
+      "document": "Snowflake docs: Caching for Cortex AI Functions",
+      "source_url": "https://docs.snowflake.com/en/user-guide/snowflake-cortex/aisql-caching",
+      "accessed": "2026-12-10",
+      "clause_text": "Cached prefixes are held by the model provider for a short time, typically about five minutes,",
+      "data_covered": [
+        "cache",
+        "prompts"
+      ],
+      "retention_period": "Typically about five minutes",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "Page: 'Caching is automatic and cannot be turned off.'",
+      "notes": "Fragment."
+    },
+    {
+      "id": "RC-076",
+      "provider": "Oracle",
+      "product": "OCI Generative AI projects: conversations",
+      "document": "OCI docs: Projects in OCI Generative AI",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/projects.htm",
+      "accessed": "2026-12-10",
+      "clause_text": "Conversation retention: Controls how long conversations are retained after the most recent update.",
+      "data_covered": [
+        "agent_state"
+      ],
+      "retention_period": "Customer-configured per project",
+      "retention_days": null,
+      "period_class": "customer_set",
+      "deletion_rights": "Page: 'Deleting a project deletes all associated artifacts (responses, conversations, files, and containers)'.",
+      "opt_out": "None stated on this page.",
+      "notes": "Same page: 'Long-term memory provides persistent context across conversations.'"
+    },
+    {
+      "id": "RC-077",
+      "provider": "Oracle",
+      "product": "OCI Generative AI projects: responses",
+      "document": "OCI docs: Projects in OCI Generative AI",
+      "source_url": "https://docs.oracle.com/en-us/iaas/Content/generative-ai/projects.htm",
+      "accessed": "2026-12-10",
+      "clause_text": "Response retention: Controls how long generated responses are retained.",
+      "data_covered": [
+        "outputs",
+        "agent_state"
+      ],
+      "retention_period": "Customer-configured per project",
+      "retention_days": null,
+      "period_class": "customer_set",
+      "deletion_rights": "Delete the project.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-078",
+      "provider": "NVIDIA",
+      "product": "NVIDIA customer/enterprise accounts",
+      "document": "NVIDIA Privacy Policy (effective September 22, 2025)",
+      "source_url": "https://www.nvidia.com/en-us/about-nvidia/privacy-policy/",
+      "accessed": "2026-12-10",
+      "clause_text": "We erase customer and enterprise personal data if there has been no engagement with you for more than five years.",
+      "data_covered": [
+        "account"
+      ],
+      "retention_period": "Five years after last engagement",
+      "retention_days": 1825,
+      "period_class": "fixed_days",
+      "deletion_rights": "Page: 'You may also exercise your right to erasure at any time.'",
+      "opt_out": "None stated on this page.",
+      "notes": "Account/personal data only; no API prompt retention clause found on fetched NVIDIA pages."
+    },
+    {
+      "id": "RC-079",
+      "provider": "Voyage AI",
+      "product": "Voyage API (opted out)",
+      "document": "Voyage AI Privacy Policy, section 4 (last updated Feb 20, 2025)",
+      "source_url": "https://www.voyageai.com/privacy",
+      "accessed": "2026-12-10",
+      "clause_text": "If you opt out, your Customer Content will be immediately deleted by Voyage AI after it is processed for you.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Deleted immediately after processing (if opted out)",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Written request to delete User Information (section 6).",
+      "opt_out": "Opt-out in dashboard; FAQ (https://docs.voyageai.com/docs/faq): opting out gives 'zero-day retention of the data'.",
+      "notes": null
+    },
+    {
+      "id": "RC-080",
+      "provider": "Jina AI (Elastic)",
+      "product": "Jina AI APIs",
+      "document": "Jina AI Legal Information, Terms section 4.6 (last modified May 4, 2026)",
+      "source_url": "https://jina.ai/legal",
+      "accessed": "2026-12-10",
+      "clause_text": "Jina AI will only store Input or Output on its servers to the extent required to provide the Services.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Only as required to provide the Services",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "None stated on this page.",
+      "opt_out": "None stated on this page.",
+      "notes": "Page notes Jina AI was acquired by Elastic and these terms may no longer reflect current practice."
+    },
+    {
+      "id": "RC-081",
+      "provider": "Writer",
+      "product": "Writer Platform",
+      "document": "Writer Platform Services Agreement, section 9.4 (Aug 5, 2026 version)",
+      "source_url": "https://writer.com/legal/platform-services/",
+      "accessed": "2026-12-10",
+      "clause_text": "Writer will be entitled to delete all Customer Materials in its systems or under its control.",
+      "data_covered": [
+        "prompts",
+        "outputs",
+        "files"
+      ],
+      "retention_period": "Contract term plus export window of up to 30 days",
+      "retention_days": null,
+      "period_class": "as_needed",
+      "deletion_rights": "Page: 'Writer will securely destroy all Customer Materials from the Platform upon Customer’s written request'.",
+      "opt_out": "None stated on this page.",
+      "notes": "Applies after the post-termination export window (up to thirty days, per the same clause)."
+    },
+    {
+      "id": "RC-082",
+      "provider": "Baseten",
+      "product": "Baseten Model APIs",
+      "document": "Baseten Security Practices (last updated November 12, 2026)",
+      "source_url": "https://www.baseten.co/security-practices/",
+      "accessed": "2026-12-10",
+      "clause_text": "Baseten's Model APIs product adheres to a Zero Data Retention posture for all model inputs or outputs.",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Not retained",
+      "retention_days": 0,
+      "period_class": "not_stored",
+      "deletion_rights": "Not applicable.",
+      "opt_out": "Customers may elect to enable logging/retention by written notice.",
+      "notes": null
+    },
+    {
+      "id": "RC-083",
+      "provider": "Baseten",
+      "product": "Baseten asynchronous inference",
+      "document": "Baseten Security Practices (last updated November 12, 2026)",
+      "source_url": "https://www.baseten.co/security-practices/",
+      "accessed": "2026-12-10",
+      "clause_text": "These model input requests can stay in queue for up to 72 hours before being processed and then deleted.",
+      "data_covered": [
+        "prompts"
+      ],
+      "retention_period": "Up to 72 hours",
+      "retention_days": 3,
+      "period_class": "fixed_days",
+      "deletion_rights": "Automatic deletion after processing.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-084",
+      "provider": "Baseten",
+      "product": "Baseten Sandboxes",
+      "document": "Baseten Security Practices (last updated November 12, 2026)",
+      "source_url": "https://www.baseten.co/security-practices/",
+      "accessed": "2026-12-10",
+      "clause_text": "Baseten Sandboxes retain Customer Content, including files, code, and other information, until Customer deletes it.",
+      "data_covered": [
+        "agent_state",
+        "files"
+      ],
+      "retention_period": "Until deleted",
+      "retention_days": null,
+      "period_class": "until_deleted",
+      "deletion_rights": "Customer deletion; after termination a 30-day retrieval period, then deletion.",
+      "opt_out": "None stated on this page.",
+      "notes": null
+    },
+    {
+      "id": "RC-085",
+      "provider": "SambaNova",
+      "product": "SambaNova Cloud",
+      "document": "SambaNova Data Processing Agreement, Annex I.B",
+      "source_url": "https://sambanova.ai/data-processing-agreement-sambanova",
+      "accessed": "2026-12-10",
+      "clause_text": "are retained for no more than 30 days solely for security, fraud and abuse monitoring and then deleted",
+      "data_covered": [
+        "prompts",
+        "outputs"
+      ],
+      "retention_period": "Up to 30 days",
+      "retention_days": 30,
+      "period_class": "fixed_days",
+      "deletion_rights": "DPA section 9: return or deletion 'within thirty (30) days' of active systems; backups within 90 days.",
+      "opt_out": "Exception: 'except to the extent Customer elects to store such content within the Services'.",
+      "notes": "Fragment; subject is 'Prompts, inputs and completions submitted to or generated through the Services'."
+    }
+  ]
+}
