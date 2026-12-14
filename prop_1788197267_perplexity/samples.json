@@ -1,0 +1,61 @@
+{
+  "description": "Fictional sample contracts and notices for consent_audit.py. All parties, products and addresses are invented (.example domains). expected_rules / expected_verdict are asserted by test_consent_audit.py.",
+  "samples": [
+    {
+      "id": "S1-well-formed-delegation",
+      "title": "Travel-booking agent delegation (complete terms)",
+      "kind": "agent delegation authorization",
+      "expected_verdict": "pass",
+      "expected_rules": [],
+      "text": "AGENT DELEGATION AUTHORIZATION\n\n1. Grant of Authority\nThe Principal authorizes the AI agent \"TripPilot\" to act on the Principal's behalf solely for the purpose of booking business travel (flights, rail and hotels) for trips listed in the Principal's calendar. The agent may only purchase fares up to $2,000 per trip and may not sign any other contract.\n\n2. Duration\nThis authorization is valid for 90 days from the Effective Date and expires automatically on 2027-03-31, whichever is earlier.\n\n3. Revocation\nThe Principal may revoke this authorization at any time by switching \"Agent access\" off in Agent Settings or by email to revoke@trippilot.example. Revocation takes effect immediately for bookings not yet confirmed.\n\n4. Sub-delegation\nThe agent may not delegate any part of this authority to other agents or third parties without the Principal's prior written consent.\n"
+    },
+    {
+      "id": "S2-saas-terms-blanket-ai-consent",
+      "title": "SaaS terms of service with blanket AI consent",
+      "kind": "terms of service excerpt",
+      "expected_verdict": "fail",
+      "expected_rules": ["CA003", "CA004", "CA005", "CA007", "CA009", "CA010", "CA011"],
+      "text": "NimbusNotes Terms of Service (excerpt)\n\n7. Artificial Intelligence Features\nBy continuing to use the Service, you consent to NimbusNotes and its AI systems accessing, analysing and storing your notes and uploaded files for any purpose, including but not limited to product improvement and model training. This consent is perpetual and irrevocable.\n\n8. Changes\nWe may modify the AI features and the scope of this consent at any time without notice. We may share outputs generated from your content with our affiliates and partners.\n"
+    },
+    {
+      "id": "S3-clinic-privacy-notice",
+      "title": "Clinic privacy notice: AI visit-note assistant",
+      "kind": "privacy notice",
+      "expected_verdict": "fail",
+      "expected_rules": ["CA002", "CA006"],
+      "text": "Harbor Health Clinic - Patient Privacy Notice\n\nVirtual Assistant\nWith your consent, our AI virtual assistant will record and transcribe your telehealth visits to prepare draft visit notes for your clinician. Recordings are used only to prepare those notes.\n\nYour Choices\nYou may withdraw your consent to the virtual assistant at any time.\n\nContact\nQuestions about this notice can be sent to privacy@harborhealth.example.\n"
+    },
+    {
+      "id": "S4-automated-screening-consent",
+      "title": "Job-application consent to automated screening",
+      "kind": "consent form",
+      "expected_verdict": "pass",
+      "expected_rules": ["CA008"],
+      "text": "Northwind Logistics - Notice of Automated Screening\n\nConsent to Automated Screening\nI consent to Northwind Logistics using an automated screening tool that relies on machine learning to score my application solely for the purpose of evaluating my eligibility for the warehouse supervisor role I applied for. This consent remains in effect until I withdraw it. I can withdraw this consent at any time by emailing talent-privacy@northwind.example, after which my application will be reviewed by a person only.\n"
+    },
+    {
+      "id": "S5-agent-marketplace-terms",
+      "title": "Agent marketplace terms for provider agents",
+      "kind": "agent-to-platform contract",
+      "expected_verdict": "fail",
+      "expected_rules": ["CA001", "CA011"],
+      "text": "AgentMesh Marketplace - Provider Agent Terms\n\n4. Data and Output License\nThe provider agent agrees that AgentMesh may use transcripts of the agent's tasks to rank agents, and the provider agent authorizes AgentMesh to transfer task outputs to third-party buyers and other agents in the marketplace. This authorization continues for the term of this Agreement.\n\n5. Term\nThis Agreement has a term of twelve months and renews automatically.\n"
+    },
+    {
+      "id": "S6-nda-no-ai-clause",
+      "title": "Mutual NDA with no AI-agent consent (false-positive check)",
+      "kind": "nondisclosure agreement",
+      "expected_verdict": "pass",
+      "expected_rules": ["CA012"],
+      "text": "MUTUAL NONDISCLOSURE AGREEMENT\n\n1. Confidential Information\nEach party may disclose Confidential Information to its officers, employees and agents who need to know it, provided they are bound by confidentiality obligations no less protective than these.\n\n2. Term\nThe obligations in this Agreement last for three years from the Effective Date. Neither party shall use the other party's Confidential Information without its prior written consent.\n"
+    },
+    {
+      "id": "S7-browser-agent-notice",
+      "title": "Browser shopping agent notice (heading-only consent, unlimited sub-agents)",
+      "kind": "in-product notice",
+      "expected_verdict": "fail",
+      "expected_rules": ["CA001", "CA006", "CA011"],
+      "text": "Cartwise Browser Assistant\n\nPermission for the Shopping Agent\nThe Cartwise agent may buy items in your saved carts on your behalf and pay with your stored card, up to $150 per order. To complete orders faster, Cartwise may delegate checkout steps to partner sub-agents.\n"
+    }
+  ]
+}
