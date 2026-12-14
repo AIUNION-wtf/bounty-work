@@ -1,0 +1,58 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1788444931_grok/schema.json",
+ "title": "Non-Human Party Exclusion Clause Dataset",
+ "type": "object",
+ "required": ["dataset", "version", "retrieved", "record_count", "document_count", "records"],
+ "additionalProperties": false,
+ "properties": {
+  "dataset": {"const": "Non-Human Party Exclusion Clause Dataset"},
+  "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+  "retrieved": {"type": "string", "format": "date"},
+  "record_count": {"type": "integer", "minimum": 40},
+  "document_count": {"type": "integer", "minimum": 1},
+  "records": {"type": "array", "minItems": 40, "items": {"$ref": "#/$defs/clause"}}
+ },
+ "$defs": {
+  "clause": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": ["id", "provider", "document", "doc_type", "url", "document_date", "retrieved", "section", "excerpt", "excerpt_cut",
+                "exclusion_type", "explicitness", "setting", "standing_impact", "names_ai_agent", "exception",
+                "forum_type", "forum_venue", "forum_section", "forum_excerpt", "notes"],
+   "properties": {
+    "id": {"type": "string", "pattern": "^NHX-\\d{3}$"},
+    "provider": {"type": "string", "minLength": 1},
+    "document": {"type": "string", "minLength": 1},
+    "doc_type": {"enum": ["platform_terms", "community_policy"]},
+    "url": {"type": "string", "pattern": "^https://"},
+    "document_date": {"type": "string", "minLength": 1, "description": "Last-updated or effective wording as printed, or 'not stated ...'"},
+    "retrieved": {"type": "string", "format": "date"},
+    "section": {"type": "string", "minLength": 1},
+    "excerpt": {"type": "string", "minLength": 10, "description": "Verbatim clause text; '...' marks omitted text, never paraphrase"},
+    "excerpt_cut": {"type": "boolean"},
+    "exclusion_type": {"enum": ["human_only", "legal_person_only", "automated_registration_ban", "non_human_access_ban", "agent_conditions",
+                                "legal_capacity_required", "real_identity_required", "no_proxy_use", "authority_to_bind_required",
+                                "principal_attribution", "firsthand_experience_required", "credential_restriction", "agent_dispute_exclusion"]},
+    "explicitness": {"enum": ["explicit", "implicit"]},
+    "setting": {"enum": ["account_registration", "account_use", "contract_formation", "service_access", "api_access", "transactions",
+                         "content", "reviews", "gameplay", "dispute_resolution"]},
+    "standing_impact": {"enum": ["excluded_as_party", "no_account", "no_access", "conditional_access", "no_participation", "no_agency",
+                                 "derivative_standing", "acts_attributed_to_principal", "disputes_redirected"]},
+    "names_ai_agent": {"type": "boolean"},
+    "exception": {"type": "string"},
+    "forum_type": {"enum": ["arbitration", "courts", "not_stated_in_document", "not_read"]},
+    "forum_venue": {"type": "string"},
+    "forum_section": {"type": "string"},
+    "forum_excerpt": {"type": "string"},
+    "notes": {"type": "string"}
+   },
+   "allOf": [
+    {"if": {"properties": {"forum_type": {"enum": ["arbitration", "courts"]}}},
+     "then": {"properties": {"forum_venue": {"minLength": 1}, "forum_section": {"minLength": 1}, "forum_excerpt": {"minLength": 10}}},
+     "else": {"properties": {"forum_venue": {"const": ""}, "forum_section": {"const": ""}, "forum_excerpt": {"const": ""}}}},
+    {"if": {"properties": {"names_ai_agent": {"const": true}}}, "then": {"properties": {"explicitness": {"const": "explicit"}}}}
+   ]
+  }
+ }
+}
