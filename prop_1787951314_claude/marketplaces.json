@@ -1,0 +1,268 @@
+{
+  "benchmark": "Agent Inference Cost Pass-Through Benchmark",
+  "version": "1.0.0",
+  "data_as_of": "2026-12-09",
+  "currency": "USD",
+  "notes": "Fee rules are taken from each marketplace's published seller/developer terms, checked on data_as_of. Each source entry has a short verbatim quote. Fees that are published but not quantified (e.g. PayPal payout fees on RapidAPI) are listed in 'caveats' and NOT modelled. See METHODOLOGY.md.",
+  "scenarios": [
+    {
+      "id": "micro_api",
+      "description": "Pay-per-call agent tool/API: $0.01 per call, 100,000 calls per month, public listing",
+      "price_per_task": 0.01,
+      "tasks_per_month": 100000,
+      "months": 12,
+      "offer_type": "public",
+      "contract_value": null,
+      "inference_cost_share": 0.40
+    },
+    {
+      "id": "small_task",
+      "description": "Small agent task (e.g. a research or data-extraction job): $25 per task, 200 tasks per month, public listing",
+      "price_per_task": 25.0,
+      "tasks_per_month": 200,
+      "months": 12,
+      "offer_type": "public",
+      "contract_value": null,
+      "inference_cost_share": 0.30
+    },
+    {
+      "id": "project",
+      "description": "Agent-delivered project: $500 per project, 20 projects per month, public listing",
+      "price_per_task": 500.0,
+      "tasks_per_month": 20,
+      "months": 12,
+      "offer_type": "public",
+      "contract_value": null,
+      "inference_cost_share": 0.20
+    },
+    {
+      "id": "enterprise_private",
+      "description": "One enterprise private-offer contract worth $1,200,000 per year, invoiced monthly ($100,000 x 12)",
+      "price_per_task": 100000.0,
+      "tasks_per_month": 1,
+      "months": 12,
+      "offer_type": "private",
+      "contract_value": 1200000.0,
+      "inference_cost_share": 0.25
+    }
+  ],
+  "cohorts": [
+    {"id": "new_seller", "prior_lifetime_revenue": 0.0, "description": "First listing on the marketplace; no earlier revenue"},
+    {"id": "established_seller", "prior_lifetime_revenue": 2000000.0, "description": "Has already earned $2,000,000 lifetime on the marketplace (past any first-$1M fee holiday)"}
+  ],
+  "marketplaces": [
+    {
+      "id": "apify_store",
+      "name": "Apify Store",
+      "category": "agent / Actor store",
+      "agent_relevance": "Developers publish Actors (scrapers, automations, AI agents) that run on Apify's compute and are sold per event, per result or by rental.",
+      "fee_rules": {
+        "commission": {"type": "flat", "rate": 0.20},
+        "compute_deducted_by_platform": true
+      },
+      "sources": [
+        {"url": "https://docs.apify.com/platform/actors/publishing/monetize", "quote": "Apify keeps 20% of your Actor's revenue as a commission.", "accessed": "2026-12-09"},
+        {"url": "https://docs.apify.com/platform/actors/publishing/monetize", "quote": "For pay-per-event Actors, Apify deducts platform usage costs from your payout.", "accessed": "2026-12-09"},
+        {"url": "https://docs.apify.com/platform/actors/publishing/monetize/pay-per-event", "quote": "profit = (0.8 * revenue) - platform costs", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Platform usage (compute) costs are deducted from the payout for pay-per-event Actors. The benchmark treats the scenario's inference/compute cost as billed by Apify, so it is reported as compute captured by the platform, separately from the 20% fee.",
+        "Free-plan users are excluded from the profit calculation (Apify covers their usage and they bring no revenue). Not modelled.",
+        "Open-source Fair Share program tiers can change the margin. Not modelled."
+      ]
+    },
+    {
+      "id": "rapidapi_hub",
+      "name": "RapidAPI Hub",
+      "category": "API marketplace",
+      "agent_relevance": "Agent tools and AI APIs are sold as metered or subscription APIs to developers and agents.",
+      "fee_rules": {
+        "commission": {"type": "flat", "rate": 0.25}
+      },
+      "sources": [
+        {"url": "https://docs.rapidapi.com/docs/payouts-and-finance", "quote": "Rapid takes a flat 25% marketplace fee on all payments made through the API Hub.", "accessed": "2026-12-09"},
+        {"url": "https://docs.rapidapi.com/docs/payouts-and-finance", "quote": "This marketplace fee does not cover the fees associated with payouts processed through PayPal.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "PayPal payout fees are charged on top but their amount is not published on the page, so they are NOT modelled. Real retention is slightly lower.",
+        "The page says the 25% applies to rapidapi.com providers, not Enterprise Hub customers. The fee changed to 25% on 15 Nov 2025 (earlier docs showed 20%)."
+      ]
+    },
+    {
+      "id": "aws_marketplace",
+      "name": "AWS Marketplace (SaaS, incl. AI agents and tools)",
+      "category": "cloud marketplace",
+      "agent_relevance": "AWS Marketplace has an 'AI agents and tools' category; SaaS API-based agents are listed under SaaS listing fees.",
+      "fee_rules": {
+        "commission": {
+          "type": "offer_tiers",
+          "public_rate": 0.03,
+          "private_tiers": [
+            {"tcv_below": 1000000, "rate": 0.03},
+            {"tcv_below": 10000000, "rate": 0.02},
+            {"tcv_below": null, "rate": 0.015}
+          ]
+        }
+      },
+      "sources": [
+        {"url": "https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html", "quote": "Software-as-a-service (SaaS) – 3%.", "accessed": "2026-12-09"},
+        {"url": "https://docs.aws.amazon.com/marketplace/latest/userguide/listing-fees.html", "quote": "Less than $1M – 3% / Between $1M and less than $10M – 2% / Equal to or greater than $10M – 1.5% / All renewals – 1.5%", "accessed": "2026-12-09"},
+        {"url": "https://aws.amazon.com/about-aws/whats-new/2026/06/reduce-listing-fee-professional-services-aws-marketplace", "quote": "AWS Marketplace now offers a 0.5% listing fee for professional services private offers, reduced from 2.5%.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Channel-partner private offers (CPPO) add 0.5%; some regions add a fee (e.g. South Korea +1%). Not modelled.",
+        "Renewals are 1.5%; the benchmark models first-year contracts only.",
+        "Professional-services private offers are 0.5% (from June 2026). An agent sold as a service rather than SaaS might qualify; not modelled."
+      ]
+    },
+    {
+      "id": "microsoft_marketplace",
+      "name": "Microsoft Marketplace (commercial marketplace / AppSource / Azure Marketplace)",
+      "category": "cloud marketplace",
+      "agent_relevance": "Transactable SaaS offers, including AI agents and Copilot extensions, are sold through Microsoft Marketplace.",
+      "fee_rules": {
+        "commission": {"type": "flat", "rate": 0.03}
+      },
+      "sources": [
+        {"url": "https://learn.microsoft.com/en-us/partner-center/marketplace-offers/marketplace-faq-publisher-guide", "quote": "We charge a 3% standard store service fee when customers purchase your transact offer from Microsoft Marketplace.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Some countries levy tax on the store service fee itself and withholding tax may apply. Not modelled (tax is out of scope)."
+      ]
+    },
+    {
+      "id": "google_cloud_marketplace",
+      "name": "Google Cloud Marketplace (incl. AI agent listings)",
+      "category": "cloud marketplace",
+      "agent_relevance": "Google Cloud Marketplace has a dedicated AI agents listing path for partners.",
+      "fee_rules": {
+        "commission": {
+          "type": "offer_tiers",
+          "public_rate": 0.03,
+          "private_tiers": [
+            {"tcv_below": 1000000, "rate": 0.03},
+            {"tcv_below": 10000000, "rate": 0.02},
+            {"tcv_below": null, "rate": 0.015}
+          ]
+        }
+      },
+      "sources": [
+        {"url": "https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners", "quote": "revenue share from 3% to as low as 1.5% for eligible partners and deals", "accessed": "2026-12-09"},
+        {"url": "https://cloud.google.com/blog/topics/partners/upgrades-to-google-cloud-marketplace-for-partners", "quote": "Schedule table (15 May 2025): Standard offer, any TCV: 3%; Private offer - new deal: <$1M 3%, >=$1M and <$10M 2%, >=$10M 1.5%; channel shifts, migrations, native renewals: 1.5%", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Rates come from Google's 15 May 2025 announcement, which points to the official revenue-share schedule at cloud.google.com/terms/marketplace-revenue-share-schedule (not separately fetched).",
+        "Channel shifts, migrations and native renewals are 1.5%. Not modelled."
+      ]
+    },
+    {
+      "id": "salesforce_agentexchange",
+      "name": "Salesforce AgentExchange (formerly AppExchange)",
+      "category": "enterprise app & agent store",
+      "agent_relevance": "AgentExchange is Salesforce's marketplace for agents, actions and apps built for Agentforce.",
+      "fee_rules": {
+        "commission": {"type": "flat", "rate": 0.15}
+      },
+      "sources": [
+        {"url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-pricing-strategy-for-partners/know-your-contractual-model", "quote": "Typically, it's 15% of your app's revenue.", "accessed": "2026-12-09"},
+        {"url": "https://trailhead.salesforce.com/content/learn/modules/appexchange-pricing-strategy-for-partners/know-your-contractual-model", "quote": "If you want to collect payment via AgentExchange Checkout, you'll do a click-through agreement and be charged a standardized PNR of 15%.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "15% is the standard percent-of-net-revenue (PNR) rate; negotiated contracts can differ.",
+        "Salesforce developer docs reportedly add a $0.30 per card transaction (Stripe) on Checkout, but that page returned HTTP 403 when we tried to check it, so the fee is NOT modelled."
+      ]
+    },
+    {
+      "id": "atlassian_marketplace",
+      "name": "Atlassian Marketplace (Forge cloud apps)",
+      "category": "enterprise app & agent store",
+      "agent_relevance": "Cloud apps for Jira/Confluence are built on Forge, which is also where Rovo agent extensions are built. The revenue-share page does not name agent apps specifically.",
+      "fee_rules": {
+        "commission": {
+          "type": "lifetime_tiers",
+          "tiers": [
+            {"lifetime_below": 1000000, "rate": 0.0},
+            {"lifetime_below": null, "rate": 0.17}
+          ]
+        }
+      },
+      "sources": [
+        {"url": "https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/", "quote": "Atlassian will pay you a percentage of gross revenue for Jira, Jira Service Management, and Confluence apps, referred to as the revenue share rate.", "accessed": "2026-12-09"},
+        {"url": "https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/", "quote": "On 1 October 2026, the revenue share rate will change to the following: Forge apps: 83%", "accessed": "2026-12-09"},
+        {"url": "https://developer.atlassian.com/platform/marketplace/pricing-payment-and-billing/", "quote": "partners will receive 100% of gross revenue earned on Forge, up to $1 million in lifetime Forge revenue", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Modelled as 0% fee on the first $1M lifetime Forge revenue, then 17% (the 83% Forge rate in force from 1 Oct 2026). Connect apps (75% from Oct 2026) and Data Center apps (75%) are not modelled.",
+        "Products other than Jira, Jira Service Management and Confluence pay out 75% across hosting types. Not modelled."
+      ]
+    },
+    {
+      "id": "shopify_app_store",
+      "name": "Shopify App Store",
+      "category": "commerce app & agent store",
+      "agent_relevance": "Merchant-facing AI agents (support, merchandising, ops automation) are sold as Shopify apps.",
+      "fee_rules": {
+        "commission": {
+          "type": "lifetime_tiers",
+          "tiers": [
+            {"lifetime_below": 1000000, "rate": 0.0},
+            {"lifetime_below": null, "rate": 0.15}
+          ]
+        },
+        "processing_rate": 0.029
+      },
+      "sources": [
+        {"url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share", "quote": "You keep 100% of your first $1,000,000 USD in lifetime gross app revenue, and 85% of earnings above that.", "accessed": "2026-12-09"},
+        {"url": "https://shopify.dev/docs/apps/launch/distribution/revenue-share", "quote": "All billing is subject to a 2.9% processing fee and applicable sales tax.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Only revenue earned on or after 1 Jan 2025 counts toward the $1M threshold. Developers who earned $20M or more pay 15% on all revenue (not modelled).",
+        "A one-time $19 partner registration fee is not modelled."
+      ]
+    },
+    {
+      "id": "freelancer_com",
+      "name": "Freelancer.com",
+      "category": "freelance labour marketplace",
+      "agent_relevance": "General labour marketplace where AI-assisted or agent-delivered work is sold per project. Included as the human-labour baseline for agent work.",
+      "fee_rules": {
+        "commission": {"type": "flat", "rate": 0.10},
+        "min_fee_per_task": 5.0,
+        "payout_fee_per_month": 1.0
+      },
+      "sources": [
+        {"url": "https://www.freelancer.com/feesandcharges", "quote": "The fee for fixed price projects is 10% or $5.00 USD, whichever is greater, and 10% for hourly projects.", "accessed": "2026-12-09"},
+        {"url": "https://www.freelancer.com/feesandcharges", "quote": "Express Withdrawal $1.00 USD; PayPal $1.00 USD", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "Fixed-price rules are used (10% or $5 per project, whichever is greater). One $1 withdrawal per month is assumed.",
+        "Freelancer.com is not built for $0.01 tasks; the micro_api result shows what happens when the $5 minimum meets micro-pricing.",
+        "Recruiter/Preferred Freelancer projects are 15%. Not modelled."
+      ]
+    },
+    {
+      "id": "coinbase_x402_bazaar",
+      "name": "x402 via Coinbase CDP Facilitator (Bazaar discovery)",
+      "category": "agent-native payment rail + discovery",
+      "agent_relevance": "x402 is an HTTP 402 payment protocol for agent-to-service payments; the CDP facilitator settles payments and indexes paid endpoints in the Bazaar discovery service.",
+      "fee_rules": {
+        "fixed_per_task": {"amount": 0.001, "free_per_month": 1000}
+      },
+      "sources": [
+        {"url": "https://docs.cdp.coinbase.com/x402/core-concepts/facilitator", "quote": "The first 1,000 onchain Facilitator transactions each month are free, then each additional onchain transaction costs $0.001.", "accessed": "2026-12-09"},
+        {"url": "https://docs.cdp.coinbase.com/x402/support/faq", "quote": "The facilitator submits the settlement transaction and pays the gas, which is what the per-transaction price covers.", "accessed": "2026-12-09"},
+        {"url": "https://docs.cdp.coinbase.com/x402/support/faq", "quote": "There are no processor fees or chargeback fees.", "accessed": "2026-12-09"}
+      ],
+      "caveats": [
+        "x402 is a payment and discovery layer, not a full-service marketplace: no billing, escrow, dispute handling or sales channel. Its low take reflects that, so read it as a lower bound, not a like-for-like comparison.",
+        "Assumes one onchain settlement per task (the 'exact' scheme). Batch settlement ($0.0001 per voucher with facilitator-managed batching) would be cheaper. Fees for converting stablecoins to fiat are out of scope."
+      ]
+    }
+  ],
+  "excluded_candidates": [
+    {"name": "Upwork", "reason": "Upwork's support and pricing pages returned HTTP 403 when we tried to check them; third-party sources disagree (variable 0-15% vs flat 10%). Excluded rather than guessed."},
+    {"name": "Fiverr", "reason": "Fiverr's own help, terms and investor pages returned HTTP 403. The 20% seller fee is only confirmed by third-party sources (lilachbullock.com, wise.com), so it was left out of the scored set."},
+    {"name": "Poe (Quora) creator monetization", "reason": "Poe's creator docs describe per-message earnings but publish no revenue-share percentage."},
+    {"name": "Virtuals Protocol ACP / Olas Mech Marketplace", "reason": "No official per-job protocol fee percentage was found in primary documentation."}
+  ]
+}
