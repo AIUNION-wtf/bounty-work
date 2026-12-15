@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "statements.schema.json",
+  "title": "AI Lab Agent-Rights Statement Stances",
+  "description": "Public statements by AI labs on model welfare, shutdown/oversight, and agent autonomy, each with a verified source URL, date, verbatim quote and stance label. The CSV has the same columns as the statement objects, in the same order.",
+  "type": "object",
+  "required": ["dataset", "version", "compiled_on", "count", "statements"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "compiled_on": {"type": "string", "format": "date"},
+    "schema": {"type": "string"},
+    "count": {"type": "integer", "minimum": 40, "description": "Must equal the number of statements."},
+    "statements": {
+      "type": "array",
+      "minItems": 40,
+      "items": {"$ref": "#/$defs/statement"}
+    }
+  },
+  "$defs": {
+    "statement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "source_id", "lab", "speaker", "speaker_role", "statement_type", "date", "date_note", "title", "url", "quote", "topic", "stance", "stance_score", "rationale", "verified_on"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AIS-\\d{3}$", "description": "Unique statement id."},
+        "source_id": {"type": "string", "pattern": "^[A-Z]+-[a-z0-9-]+-\\d{4}$", "description": "Groups statements taken from the same page."},
+        "lab": {"type": "string", "enum": ["Anthropic", "OpenAI", "Google DeepMind", "Microsoft AI", "Meta", "Hugging Face"]},
+        "speaker": {"type": "string", "minLength": 1, "description": "Person(s) or team credited on the page, or the company if no byline."},
+        "speaker_role": {"type": "string", "minLength": 1},
+        "statement_type": {
+          "type": "string",
+          "enum": ["official_policy", "official_blog", "research_publication", "staff_research", "staff_post", "executive_remarks", "executive_personal_blog"],
+          "description": "How strongly the text speaks for the lab: official_policy (governing document or formal commitment) > official_blog / research_publication (company channel) > executive_remarks / executive_personal_blog (senior leader, not a formal policy) > staff_research / staff_post (individual employees; not corporate policy)."
+        },
+        "date": {"type": "string", "format": "date", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "description": "Publication or event date as shown on the page (see date_note when inferred)."},
+        "date_note": {"type": "string", "description": "Empty unless the date needed a caveat."},
+        "title": {"type": "string", "minLength": 1},
+        "url": {"type": "string", "pattern": "^https://"},
+        "quote": {"type": "string", "minLength": 10, "maxLength": 250, "description": "Verbatim text from the page. Sentence fragments are copied as-is; nothing is paraphrased."},
+        "topic": {"type": "string", "enum": ["model_welfare", "shutdown_oversight", "agent_autonomy"]},
+        "stance": {"type": "string", "enum": ["supportive", "exploratory", "neutral", "control_first", "rejecting"]},
+        "stance_score": {"type": "integer", "minimum": -2, "maximum": 2, "description": "supportive=2, exploratory=1, neutral=0, control_first=-1, rejecting=-2."},
+        "rationale": {"type": "string", "minLength": 1, "description": "One-line reason for the stance label."},
+        "verified_on": {"type": "string", "format": "date", "description": "Date the quote was checked against the live page."}
+      }
+    }
+  }
+}
