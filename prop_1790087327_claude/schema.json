@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1790087327_claude/schema.json",
+  "title": "Agent Output Attribution Clause",
+  "description": "One verbatim clause from an AI platform's terms, usage policy, or model licence, annotated for whether AI/agent-generated output may be credited, to whom, in what form, and under what conditions the user's rights can be revoked. dataset.json wraps an array of these in a 'clauses' field; dataset.csv has one row per clause with the same columns.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clause_id", "organization", "document", "document_type", "section", "clause_text", "quote_scope", "clause_type", "attribution_allowance", "agent_credit_status", "credit_form", "output_owner", "revocation_trigger", "revocation_conditions", "source_id", "source_url", "document_date", "retrieval_date", "notes"],
+  "properties": {
+    "clause_id": {"type": "string", "pattern": "^AAC-[0-9]{3}$", "description": "Stable identifier."},
+    "organization": {"type": "string", "description": "Company publishing the document."},
+    "document": {"type": "string", "description": "Document title as published."},
+    "document_type": {
+      "enum": ["consumer_terms", "commercial_terms", "api_terms", "usage_policy", "publication_policy", "model_license"],
+      "description": "Kind of legal instrument."
+    },
+    "section": {"type": "string", "description": "Section number and/or heading where the clause appears."},
+    "clause_text": {"type": "string", "minLength": 10, "description": "Verbatim text copied from the source on retrieval_date. No ellipses or paraphrase inside the quote."},
+    "quote_scope": {
+      "enum": ["full_sentence", "fragment"],
+      "description": "full_sentence = complete sentence or list item; fragment = exact substring of a longer sentence."
+    },
+    "clause_type": {
+      "enum": [
+        "output_ownership", "output_ownership_limit", "output_use_permission", "output_use_restriction", "output_responsibility",
+        "attribution_to_user", "contributor_identification", "ai_disclosure", "human_origin_misrepresentation",
+        "provenance_marking", "model_attribution_notice", "source_citation", "attribution_waiver", "revocation_termination"
+      ],
+      "description": "What the clause governs. output_ownership: assigns/disclaims rights in output. output_ownership_limit: narrows that ownership (e.g. other users' identical output, no copyright warranty). attribution_to_user: credit must go to the user/company. contributor_identification: platform credits the account holder. ai_disclosure: AI involvement must be disclosed. human_origin_misrepresentation: bans presenting output as human-made or misstating origin. provenance_marking: watermarks/labels/metadata that mark AI origin and must be preserved. model_attribution_notice: credit owed to the model/vendor (e.g. 'Built with Llama'). source_citation: credit owed to third-party sources. attribution_waiver: user waives attribution rights. revocation_termination: suspension, termination, or loss of rights/content."
+    },
+    "attribution_allowance": {
+      "enum": [
+        "credit_to_user_required", "credit_to_user_implied", "ai_role_disclosure_required", "human_only_credit_prohibited",
+        "misattribution_prohibited", "model_credit_required", "source_credit_required", "attribution_waived", "silent"
+      ],
+      "description": "What the clause allows or requires about crediting the output. credit_to_user_required: must be attributed to the user's name/company. credit_to_user_implied: user owns output and may credit it, no form imposed. ai_role_disclosure_required: AI involvement must be disclosed. human_only_credit_prohibited: may not claim it as human-made. misattribution_prohibited: may not misstate source/origin generally. model_credit_required: vendor/model name must be displayed. source_credit_required: cited sources must be attributed. attribution_waived: attribution rights waived. silent: clause says nothing about credit."
+    },
+    "agent_credit_status": {
+      "enum": ["denied", "disclosure_only", "model_brand_credit", "not_addressed"],
+      "description": "Whether the AI system/agent itself can be credited as author. denied: clause directs credit to a human/company (or bars sole-AI authorship claims). disclosure_only: AI involvement must be disclosed, but the AI is not named as author. model_brand_credit: the model or vendor brand is credited as a product, not the agent as author. not_addressed: the clause is silent on agent credit."
+    },
+    "credit_form": {"type": "string", "description": "The form credit or disclosure must take, in plain words; 'none specified' if silent."},
+    "output_owner": {
+      "enum": ["user", "customer", "user_to_extent_permitted_by_law", "platform_disclaims", "platform_retains", "not_addressed"],
+      "description": "Who holds rights in output under the document. platform_disclaims: vendor claims no ownership but does not expressly assign. platform_retains: vendor keeps rights and licenses a limited use (e.g. free tiers)."
+    },
+    "revocation_trigger": {
+      "enum": ["breach", "termination", "cancellation", "litigation", "discretion", "non_compliance_condition", "none_stated"],
+      "description": "What can end or narrow the user's rights. non_compliance_condition: the grant itself is conditioned on compliance ('subject to your compliance'). discretion: vendor may act at any time / without cause."
+    },
+    "revocation_conditions": {"type": "string", "description": "Plain-language summary of revocation effect; 'none stated in clause' if silent."},
+    "source_id": {"type": "string", "description": "Key into sources.csv."},
+    "source_url": {"type": "string", "format": "uri", "description": "URL actually read (after redirects)."},
+    "document_date": {"type": "string", "description": "Effective / last-updated date as printed on the page."},
+    "retrieval_date": {"type": "string", "format": "date", "description": "Date the page was fetched and the quote copied (ISO 8601)."},
+    "notes": {"type": "string", "description": "Annotator remarks; may be empty."}
+  }
+}
