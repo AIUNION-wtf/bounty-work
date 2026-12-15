@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-rights-clause-dataset/schema.json",
+  "title": "Agent Rights Clause Dataset: Open-Weight AI Licenses",
+  "description": "Schema for licenses.json. clauses.csv is a flattened view with one row per clause (see the 'csv_columns' note at the bottom).",
+  "type": "object",
+  "required": ["dataset", "version", "retrieved", "categories", "effects", "documents"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "retrieved": {"type": "string", "format": "date"},
+    "categories": {
+      "type": "object",
+      "description": "Annotation categories. Keys are category codes.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["autonomy_relevance", "definition"],
+        "properties": {
+          "autonomy_relevance": {"enum": ["direct", "indirect"]},
+          "definition": {"type": "string"}
+        }
+      }
+    },
+    "effects": {"type": "array", "items": {"$ref": "#/$defs/effect"}},
+    "documents": {"type": "array", "minItems": 40, "items": {"$ref": "#/$defs/document"}}
+  },
+  "$defs": {
+    "category": {
+      "enum": ["AUTOMATED_DECISION", "AGENT_AUTONOMY", "CRITICAL_OPS", "SELF_IMPROVE", "REMOTE_CONTROL", "MODIFICATION", "DISCLOSURE", "SCALE_LIMIT"]
+    },
+    "effect": {
+      "description": "prohibition = banned use; condition = allowed only if a duty is met; licensor_right = power reserved to the licensor (terminate, restrict, update, revoke); threshold = size/revenue/purpose/territory limit; definition = definitional clause that widens the license's reach; permission = express grant (baseline).",
+      "enum": ["prohibition", "condition", "licensor_right", "threshold", "definition", "permission"]
+    },
+    "document": {
+      "type": "object",
+      "required": ["license_id", "document_name", "licensor", "models", "doc_type", "family", "version_date", "url", "retrieved", "note", "categories_present", "categories_absent", "direct_autonomy_clause_count", "clauses"],
+      "additionalProperties": false,
+      "properties": {
+        "license_id": {"type": "string", "pattern": "^L[0-9]{2}$"},
+        "document_name": {"type": "string", "description": "Name as written in the document"},
+        "licensor": {"type": "string"},
+        "models": {"type": "string", "description": "Model(s) the document governs"},
+        "doc_type": {"enum": ["license", "aup", "license_with_aup"]},
+        "family": {"type": "string", "description": "License lineage, e.g. llama_community, openrail, permissive"},
+        "version_date": {"type": "string", "description": "Version/date string as stated, or 'not stated'"},
+        "url": {"type": "string", "pattern": "^https://"},
+        "retrieved": {"type": "string", "format": "date"},
+        "note": {"type": "string"},
+        "categories_present": {"type": "array", "items": {"$ref": "#/$defs/category"}, "uniqueItems": true},
+        "categories_absent": {"type": "array", "items": {"$ref": "#/$defs/category"}, "uniqueItems": true},
+        "direct_autonomy_clause_count": {"type": "integer", "minimum": 0, "description": "Clauses with autonomy_relevance=direct and effect other than permission"},
+        "clauses": {"type": "array", "items": {"$ref": "#/$defs/clause"}}
+      }
+    },
+    "clause": {
+      "type": "object",
+      "required": ["clause_id", "category", "autonomy_relevance", "effect", "section", "quote", "quote_trimmed", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "clause_id": {"type": "string", "pattern": "^L[0-9]{2}-C[0-9]{2}$"},
+        "category": {"$ref": "#/$defs/category"},
+        "autonomy_relevance": {"enum": ["direct", "indirect"]},
+        "effect": {"$ref": "#/$defs/effect"},
+        "section": {"type": "string", "description": "Section/paragraph id as numbered in the source; nesting-based label where the source is unnumbered"},
+        "quote": {"type": "string", "minLength": 1, "maxLength": 200, "description": "Verbatim fragment of the source; '...' marks a trim"},
+        "quote_trimmed": {"type": "boolean"},
+        "note": {"type": "string", "description": "Annotator's note (interpretation, not source text)"}
+      }
+    }
+  },
+  "csv_columns": ["license_id", "document_name", "licensor", "doc_type", "url", "clause_id", "category", "autonomy_relevance", "effect", "section", "quote", "quote_trimmed", "note"]
+}
