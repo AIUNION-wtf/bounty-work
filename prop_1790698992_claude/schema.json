@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-disclosure-norms/schema.json",
+  "title": "Agent self-disclosure norms dataset",
+  "type": "object",
+  "required": ["dataset", "version", "accessed", "coding_note", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "accessed": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "coding_note": {"type": "string", "minLength": 1},
+    "entries": {
+      "type": "array",
+      "minItems": 40,
+      "items": {"$ref": "#/$defs/entry"}
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "organization", "org_type", "document_title", "document_type",
+        "source_url", "date", "jurisdiction", "publisher_hq", "quote", "quote_2",
+        "agent_disclosure_addressed", "agent_disclosure_treatment",
+        "human_reporter_treatment", "boundary_rule", "coder_notes"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^DSN-\\d{3}$"},
+        "organization": {"type": "string", "minLength": 1},
+        "org_type": {"enum": ["ai_lab", "platform", "agent_platform", "research_org", "government", "standards_body", "industry_body"]},
+        "document_title": {"type": "string", "minLength": 1},
+        "document_type": {"enum": ["model_behavior_spec", "vulnerability_disclosure_policy", "bug_bounty", "frontier_safety_framework", "product_docs", "research_or_commitment_post", "law_or_regulation", "voluntary_commitment", "industry_guideline"]},
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "jurisdiction": {"enum": ["private_policy", "EU", "UK", "US", "international_voluntary"]},
+        "publisher_hq": {"type": ["string", "null"]},
+        "quote": {"type": "string", "minLength": 10, "maxLength": 160},
+        "quote_2": {"type": ["string", "null"], "maxLength": 160},
+        "agent_disclosure_addressed": {"type": "boolean"},
+        "agent_disclosure_treatment": {"enum": ["rewarded", "encouraged", "channel_provided", "penalty_cautioned_against", "penalized", "studied_no_policy", "silent"]},
+        "human_reporter_treatment": {"enum": ["safe_harbor", "reward", "safe_harbor_and_reward", "acknowledgement", "reporting_channel_only", "reporting_incentivized", "mandatory_reporting_duty", "whistleblower_protection", "not_addressed"]},
+        "boundary_rule": {"type": ["string", "null"]},
+        "coder_notes": {"type": ["string", "null"]}
+      }
+    }
+  }
+}
