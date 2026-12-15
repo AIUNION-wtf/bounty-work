@@ -1,0 +1,3431 @@
+{
+  "dataset": "Agent Rights Clause Dataset: Open-Weight AI Licenses",
+  "version": "1.0.0",
+  "retrieved": "2026-12-15",
+  "categories": {
+    "AUTOMATED_DECISION": {
+      "autonomy_relevance": "direct",
+      "definition": "Limits on automated/autonomous decision-making, or a duty of human oversight"
+    },
+    "AGENT_AUTONOMY": {
+      "autonomy_relevance": "direct",
+      "definition": "Text that names agents, bots, autonomous systems, or independent operation"
+    },
+    "CRITICAL_OPS": {
+      "autonomy_relevance": "direct",
+      "definition": "Bans on operating or controlling critical infrastructure, machinery, transport, weapons or military systems"
+    },
+    "SELF_IMPROVE": {
+      "autonomy_relevance": "direct",
+      "definition": "Limits or conditions on using the model or its outputs to train/improve models (self-modification, distillation)"
+    },
+    "REMOTE_CONTROL": {
+      "autonomy_relevance": "direct",
+      "definition": "Licensor power to restrict use remotely, terminate, revoke, or require updates"
+    },
+    "MODIFICATION": {
+      "autonomy_relevance": "indirect",
+      "definition": "Conditions on modifying the model or distributing derivatives (naming, notices, flow-down of restrictions)"
+    },
+    "DISCLOSURE": {
+      "autonomy_relevance": "indirect",
+      "definition": "Duty to disclose AI/machine generation; bans on impersonation or passing outputs off as human"
+    },
+    "SCALE_LIMIT": {
+      "autonomy_relevance": "indirect",
+      "definition": "User-count, revenue, non-commercial or territorial thresholds requiring separate permission"
+    }
+  },
+  "effects": [
+    "prohibition",
+    "condition",
+    "licensor_right",
+    "threshold",
+    "definition",
+    "permission"
+  ],
+  "documents": [
+    {
+      "license_id": "L01",
+      "document_name": "LLAMA 2 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Llama 2",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Llama 2 Version Release Date: July 18, 2023",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L01-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "1.b.v",
+          "quote": "You will not use the Llama Materials or any output or results of the Llama Materials to improve any other...",
+          "quote_trimmed": true,
+          "note": "Outright ban on improving other LLMs with the model or its outputs."
+        },
+        {
+          "clause_id": "L01-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L01-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L01-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L01-C05",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L01-C06",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "If you distribute ... you shall provide a copy of this Agreement to such third party.",
+          "quote_trimmed": true,
+          "note": "Flow-down of the agreement."
+        }
+      ]
+    },
+    {
+      "license_id": "L02",
+      "document_name": "Llama 2 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Llama 2",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama/main/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L02-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.4",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L02-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.2",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L02-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.1",
+          "quote": "Military, warfare, nuclear industries or applications, espionage...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L02-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.5",
+          "quote": "Representing that the use of Llama 2 or outputs are human-generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L02-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.4",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L02-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L03",
+      "document_name": "META LLAMA 3 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Meta Llama 3",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Meta Llama 3 Version Release Date: April 18, 2024",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama3/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L03-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "1.b.v",
+          "quote": "You will not use the Llama Materials or any output or results of the Llama Materials to improve any other...",
+          "quote_trimmed": true,
+          "note": "Outright ban on improving other LLMs with the model or its outputs."
+        },
+        {
+          "clause_id": "L03-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "you shall also include “Llama 3” at the beginning of any such AI model name",
+          "quote_trimmed": false,
+          "note": "Naming condition on derived models."
+        },
+        {
+          "clause_id": "L03-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "prominently display “Built with Meta Llama 3” on a related website, user interface, blogpost",
+          "quote_trimmed": false,
+          "note": "Attribution display condition."
+        },
+        {
+          "clause_id": "L03-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L03-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L03-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L03-C07",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L04",
+      "document_name": "Meta Llama 3 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Meta Llama 3",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama3/main/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L04-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.4",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L04-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.2",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L04-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.1",
+          "quote": "Military, warfare, nuclear industries or applications, espionage...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L04-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.5",
+          "quote": "Representing that the use of Llama 3 or outputs are human-generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L04-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.4",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L04-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L05",
+      "document_name": "LLAMA 3.1 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Llama 3.1",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Llama 3.1 Version Release Date: July 23, 2024",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L05-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model",
+          "quote_trimmed": false,
+          "note": "Permitted, but triggers the naming condition below."
+        },
+        {
+          "clause_id": "L05-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "you shall also include “Llama” at the beginning of any such AI model name",
+          "quote_trimmed": false,
+          "note": "Naming condition on derived models."
+        },
+        {
+          "clause_id": "L05-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "prominently display “Built with Llama” on a related website, user interface, blogpost",
+          "quote_trimmed": false,
+          "note": "Attribution display condition."
+        },
+        {
+          "clause_id": "L05-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L05-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L05-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L05-C07",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L06",
+      "document_name": "Llama 3.1 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Llama 3.1",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_1/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L06-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "bullet 2, sub-bullet 4",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L06-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "bullet 2, sub-bullet 2",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L06-C03",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "bullet 3, sub-bullet 5",
+          "quote": "Representing that the use of Llama 3.1 or outputs are human-generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L06-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "bullet 3, sub-bullet 4",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L06-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "bullet 4",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L07",
+      "document_name": "LLAMA 3.2 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Llama 3.2",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Llama 3.2 Version Release Date: September 25, 2024",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L07-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model",
+          "quote_trimmed": false,
+          "note": "Permitted, but triggers the naming condition below."
+        },
+        {
+          "clause_id": "L07-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "you shall also include “Llama” at the beginning of any such AI model name",
+          "quote_trimmed": false,
+          "note": "Naming condition on derived models."
+        },
+        {
+          "clause_id": "L07-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "prominently display “Built with Llama” on a related website, user interface, blogpost",
+          "quote_trimmed": false,
+          "note": "Attribution display condition."
+        },
+        {
+          "clause_id": "L07-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L07-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L07-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L07-C07",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L08",
+      "document_name": "Llama 3.2 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Llama 3.2",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_2/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L08-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "item 11",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "item 9",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "item 8",
+          "quote": "Military, warfare, nuclear industries or applications, espionage...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "item 18",
+          "quote": "Representing that the use of Llama 3.2 or outputs are human-generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "item 17",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "item 4",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L08-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "item 1.8",
+          "quote": "or to enable functionality disabled by Meta",
+          "quote_trimmed": false,
+          "note": "Part of a list of prohibited circumvention acts; protects licensor-imposed limits."
+        },
+        {
+          "clause_id": "L08-C08",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "Multimodal models paragraph",
+          "quote": "the rights granted under Section 1(a) of the Llama 3.2 Community License Agreement are not being granted to you",
+          "quote_trimmed": false,
+          "note": "Applies to multimodal models for individuals/companies in the European Union."
+        }
+      ]
+    },
+    {
+      "license_id": "L09",
+      "document_name": "LLAMA 3.3 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Llama 3.3",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Llama 3.3 Version Release Date: December 6, 2024",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L09-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model",
+          "quote_trimmed": false,
+          "note": "Permitted, but triggers the naming condition below."
+        },
+        {
+          "clause_id": "L09-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "you shall also include “Llama” at the beginning of any such AI model name",
+          "quote_trimmed": false,
+          "note": "Naming condition on derived models."
+        },
+        {
+          "clause_id": "L09-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L09-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L09-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L09-C06",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L10",
+      "document_name": "Llama 3.3 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Llama 3.3",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama3_3/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L10-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.4",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.2",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.1",
+          "quote": "Military, warfare, nuclear industries or applications, espionage...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.5",
+          "quote": "Representing that the use of Llama 3.3 or outputs are human-generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.4",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L10-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "1.8",
+          "quote": "or to enable functionality disabled by Meta",
+          "quote_trimmed": false,
+          "note": "Part of a list of prohibited circumvention acts; protects licensor-imposed limits."
+        },
+        {
+          "clause_id": "L10-C08",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "Multimodal models paragraph",
+          "quote": "the rights granted under Section 1(a) of the Llama 3.3 Community License Agreement are not being granted to you",
+          "quote_trimmed": false,
+          "note": "Applies to multimodal models for individuals/companies in the European Union."
+        }
+      ]
+    },
+    {
+      "license_id": "L11",
+      "document_name": "LLAMA 4 COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Meta",
+      "models": "Llama 4",
+      "doc_type": "license",
+      "family": "llama_community",
+      "version_date": "Llama 4 Version Effective Date: April 5, 2025",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L11-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "any outputs or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model",
+          "quote_trimmed": false,
+          "note": "Permitted, but triggers the naming condition below."
+        },
+        {
+          "clause_id": "L11-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.i",
+          "quote": "you shall also include “Llama” at the beginning of any such AI model name",
+          "quote_trimmed": false,
+          "note": "Naming condition on derived models."
+        },
+        {
+          "clause_id": "L11-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "1.b.iii",
+          "quote": "You must retain in all copies of the Llama Materials that you distribute the following attribution notice",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L11-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "5.b",
+          "quote": "you are and will be the owner of such derivative works and modifications",
+          "quote_trimmed": false,
+          "note": "Licensee owns its modifications."
+        },
+        {
+          "clause_id": "L11-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "6",
+          "quote": "Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L11-C06",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Meta",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L12",
+      "document_name": "Llama 4 Acceptable Use Policy",
+      "licensor": "Meta",
+      "models": "Llama 4",
+      "doc_type": "aup",
+      "family": "llama_community",
+      "version_date": "not stated",
+      "url": "https://raw.githubusercontent.com/meta-llama/llama-models/main/models/llama4/USE_POLICY.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L12-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "3.4",
+          "quote": "Operation of critical infrastructure, transportation technologies, or heavy machinery",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "3.2",
+          "quote": "Guns and illegal weapons (including weapon development)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "3.1",
+          "quote": "Military, warfare, nuclear industries or applications, espionage...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "4.5",
+          "quote": "Representing that the use of Llama 4 or outputs are human generated",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "4.4",
+          "quote": "Impersonating another individual without consent, authorization, or legal right",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5",
+          "quote": "Fail to appropriately disclose to end users any known dangers of your AI system",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L12-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "1.8",
+          "quote": "or to enable functionality disabled by Meta",
+          "quote_trimmed": false,
+          "note": "Part of a list of prohibited circumvention acts; protects licensor-imposed limits."
+        },
+        {
+          "clause_id": "L12-C08",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "Multimodal models paragraph",
+          "quote": "the rights granted under Section 1(a) of the Llama 4 Community License Agreement are not being granted to you",
+          "quote_trimmed": false,
+          "note": "Applies to multimodal models for individuals/companies in the European Union."
+        }
+      ]
+    },
+    {
+      "license_id": "L13",
+      "document_name": "Gemma Terms of Use",
+      "licensor": "Google",
+      "models": "Gemma (pre-Gemma 4)",
+      "doc_type": "license",
+      "family": "gemma",
+      "version_date": "Last modified: April 1, 2026",
+      "url": "https://gemma.ai/resources/terms/",
+      "retrieved": "2026-12-15",
+      "note": "Requested https://ai.google.dev/gemma/terms, which 301-redirects here. Page states Gemma 4 uses a separate (Apache 2.0) license.",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L13-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "1.1(e)",
+          "quote": "including distillation methods that use intermediate data representations...",
+          "quote_trimmed": true,
+          "note": "Distilled models count as Model Derivatives and inherit the terms."
+        },
+        {
+          "clause_id": "L13-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3.1(1)",
+          "quote": "You must include the use restrictions referenced in Section 3.2 as an enforceable provision",
+          "quote_trimmed": false,
+          "note": "Flow-down of use restrictions."
+        },
+        {
+          "clause_id": "L13-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3.1(3)",
+          "quote": "You must cause any modified files to carry prominent notices stating that you modified the files.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L13-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "3.2",
+          "quote": "Google reserves the right to restrict (remotely or otherwise) usage of any of the Gemma Services",
+          "quote_trimmed": false,
+          "note": "Remote restriction right."
+        },
+        {
+          "clause_id": "L13-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "4.1",
+          "quote": "Google may update Gemma from time to time.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L13-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "4.5",
+          "quote": "Google may terminate this Agreement if you are in breach of any term of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L14",
+      "document_name": "Gemma Prohibited Use Policy",
+      "licensor": "Google",
+      "models": "Gemma (pre-Gemma 4)",
+      "doc_type": "aup",
+      "family": "gemma",
+      "version_date": "Last modified: February 21, 2024",
+      "url": "https://gemma.ai/resources/prohibited-use/",
+      "retrieved": "2026-12-15",
+      "note": "Requested https://ai.google.dev/gemma/prohibited_use_policy, which 301-redirects here.",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "DISCLOSURE",
+        "REMOTE_CONTROL"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "MODIFICATION",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L14-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "3.4",
+          "quote": "Making automated decisions in domains that affect material or individual rights or well-being",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L14-C02",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.1",
+          "quote": "Misrepresentation of the provenance of generated content by claiming content was created by a human",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L14-C03",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "3.2",
+          "quote": "Generation of content that impersonates an individual (living or dead) without explicit disclosure, in order to deceive;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L14-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "preamble",
+          "quote": "Google reserves the right to update this Gemma Prohibited Use Policy from time to time.",
+          "quote_trimmed": false,
+          "note": "Unilateral policy updates."
+        }
+      ]
+    },
+    {
+      "license_id": "L15",
+      "document_name": "BigScience RAIL License v1.0",
+      "licensor": "BigScience",
+      "models": "BLOOM",
+      "doc_type": "license_with_aup",
+      "family": "openrail",
+      "version_date": "dated May 19, 2022",
+      "url": "https://huggingface.co/spaces/bigscience/license/resolve/main/BLOOMLICENSE.txt",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "DISCLOSURE",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "CRITICAL_OPS",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 6,
+      "clauses": [
+        {
+          "clause_id": "L15-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A, 8",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C02",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A, 13",
+          "quote": "To generate or disseminate information for the purpose to be used for administration of justice ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C03",
+          "category": "AGENT_AUTONOMY",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "Attachment A, 5",
+          "quote": "...(e.g. posts, articles, tweets, chatbots or other kinds of automated bots)",
+          "quote_trimmed": true,
+          "note": "Names automated bots as a context in which machine-generated text must be disclosed."
+        },
+        {
+          "clause_id": "L15-C04",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "1.5",
+          "quote": "...methods based on the generation of synthetic data by the Model for training the other model.",
+          "quote_trimmed": true,
+          "note": "Models trained on BLOOM synthetic data are Derivatives."
+        },
+        {
+          "clause_id": "L15-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4.1",
+          "quote": "Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by You ...",
+          "quote_trimmed": true,
+          "note": "Flow-down."
+        },
+        {
+          "clause_id": "L15-C06",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4.3",
+          "quote": "You must cause any modified files to carry prominent notices stating that You changed the files;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C07",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5",
+          "quote": "You shall require all of Your users who use the Model or a Derivative of the Model to comply ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C08",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Attachment A, 5",
+          "quote": "To generate or disseminate information or content, in any context ... without expressly and intelligibly disclaiming that the text is machine generated;",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C09",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Attachment A, 7",
+          "quote": "To impersonate or attempt to impersonate others;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C10",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7",
+          "quote": "Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L15-C11",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "7",
+          "quote": "You shall undertake reasonable efforts to use the latest version of the Model.",
+          "quote_trimmed": false,
+          "note": "Soft forced-update duty."
+        }
+      ]
+    },
+    {
+      "license_id": "L16",
+      "document_name": "CreativeML Open RAIL-M",
+      "licensor": "CompVis / Stability AI / RunwayML",
+      "models": "Stable Diffusion v1",
+      "doc_type": "license_with_aup",
+      "family": "openrail",
+      "version_date": "dated August 22, 2022",
+      "url": "https://raw.githubusercontent.com/CompVis/stable-diffusion/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 5,
+      "clauses": [
+        {
+          "clause_id": "L16-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L16-C02",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "Definitions (Derivatives of the Model)",
+          "quote": "including - but not limited to - distillation methods entailing the use of intermediate data representations",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L16-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "Section I (preamble)",
+          "quote": "the latter will always have to include - at minimum - the same use-based restrictions as the ones in the original license",
+          "quote_trimmed": false,
+          "note": "Flow-down."
+        },
+        {
+          "clause_id": "L16-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4",
+          "quote": "Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by You",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L16-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4",
+          "quote": "You must cause any modified files to carry prominent notices stating that You changed the files;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L16-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "IV.7",
+          "quote": "Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L16-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "IV.7",
+          "quote": "update the Model through electronic means, or modify the Output of the Model based on updates",
+          "quote_trimmed": false,
+          "note": "Right to push updates and modify outputs."
+        },
+        {
+          "clause_id": "L16-C08",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "IV.7",
+          "quote": "You shall undertake reasonable efforts to use the latest version of the Model.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L17",
+      "document_name": "CreativeML Open RAIL++-M License",
+      "licensor": "Stability AI",
+      "models": "Stable Diffusion XL",
+      "doc_type": "license_with_aup",
+      "family": "openrail",
+      "version_date": "dated July 26, 2023",
+      "url": "https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/raw/main/LICENSE.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L17-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L17-C02",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "Definitions (Derivatives of the Model)",
+          "quote": "including - but not limited to - distillation methods entailing the use of intermediate data representations",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L17-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "Preamble",
+          "quote": "the latter will always have to include - at minimum - the same use-based restrictions as the ones in the original license",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L17-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "III",
+          "quote": "Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by You",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L17-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "IV",
+          "quote": "Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License.",
+          "quote_trimmed": false,
+          "note": "Unlike RAIL-M v1, no update-to-latest-version duty."
+        }
+      ]
+    },
+    {
+      "license_id": "L18",
+      "document_name": "BigCode Open RAIL-M v1 License Agreement",
+      "licensor": "BigCode (Hugging Face / ServiceNow)",
+      "models": "StarCoder, SantaCoder",
+      "doc_type": "license_with_aup",
+      "family": "openrail",
+      "version_date": "not stated",
+      "url": "https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement/raw/main/app.py",
+      "retrieved": "2026-12-15",
+      "note": "License text is embedded as markdown strings in the Space's app.py.",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "DISCLOSURE",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L18-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A (i)",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C02",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A (n)",
+          "quote": "For fully automated decision making in administration of justice, law enforcement, immigration or asylum processes.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C03",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "1.i",
+          "quote": "“Modifications of the Model” means all changes to the Model or any other model which is created or initialized by transfer of patterns ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C04",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5.1",
+          "quote": "You may Share the Model or Modifications of the Model under any license of your choice that does not contradict the restrictions in Attachment A ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5.2(b)",
+          "quote": "...if sharing Modifications of the Model, add Explanatory Documentation of the same or better quality documenting the changes made ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Attachment A (f)",
+          "quote": "To generate or disseminate information ... and place the information in any public context ... without expressly and intelligibly disclaiming that the information and/or content is machine generated;",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C07",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Attachment A (h)",
+          "quote": "To impersonate or attempt to impersonate human beings for purposes of deception;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L18-C08",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7",
+          "quote": "Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L19",
+      "document_name": "Falcon 180B TII License Version 1.0",
+      "licensor": "Technology Innovation Institute (TII)",
+      "models": "Falcon 180B",
+      "doc_type": "license",
+      "family": "falcon_tii",
+      "version_date": "September 2023",
+      "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+      "retrieved": "2026-12-15",
+      "note": "Read from the combined Falcon terms page. The separate Falcon-180B Acceptable Use Policy (huggingface.co/spaces/tiiuae/falcon-180b-license) returned HTTP 401 and is not annotated.",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L19-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "5.2",
+          "quote": "You may not use the Work or any Derivative Work or any output from the Work or Derivative Work, whether directly...",
+          "quote_trimmed": true,
+          "note": "Clause continues beyond the 125-character quote cap; see source for full scope."
+        },
+        {
+          "clause_id": "L19-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4.1.1",
+          "quote": "use-based restrictions incorporating the Acceptable Use Policy in the manner set out in Section 5 of this license",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L19-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "6.1",
+          "quote": "[name of relevant Derivative Work] is built using Falcon LLM technology from the Technology Innovation Institute",
+          "quote_trimmed": false,
+          "note": "Required attribution text."
+        },
+        {
+          "clause_id": "L19-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "5.1",
+          "quote": "your use of the Work or any Derivative Work must comply with the Acceptable Use Policy at all times.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L19-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "5.3",
+          "quote": "The Acceptable Use Policy may be updated from time to time. You should monitor the web address...",
+          "quote_trimmed": true,
+          "note": "Unilateral AUP updates bind the licensee."
+        },
+        {
+          "clause_id": "L19-C06",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "Intro",
+          "quote": "Use of Falcon180B for hosted services may require a separate license.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L19-C07",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "9.3",
+          "quote": "you are not licensed to use the Work or Derivative Work under this license for Hosting Use.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L20",
+      "document_name": "Falcon 2 11B TII License Version 1.0",
+      "licensor": "Technology Innovation Institute (TII)",
+      "models": "Falcon 2 11B",
+      "doc_type": "license",
+      "family": "falcon_tii",
+      "version_date": "May 2024",
+      "url": "https://falconllm.tii.ae/falcon-terms-and-conditions.html",
+      "retrieved": "2026-12-15",
+      "note": "Same page as L19; shares most wording but has no Hosting Use restriction.",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L20-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "5.2",
+          "quote": "You may not use the Work or any Derivative Work or any output from the Work or Derivative Work, whether directly...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L20-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4.1.1",
+          "quote": "use-based restrictions incorporating the Acceptable Use Policy in the manner set out in Section 5 of this license",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L20-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4.1.3",
+          "quote": "You must cause any modified files to carry prominent notices stating that You changed the files",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L20-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "5.3",
+          "quote": "The Acceptable Use Policy may be updated from time to time. You should monitor the web address...",
+          "quote_trimmed": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L21",
+      "document_name": "Qwen LICENSE AGREEMENT",
+      "licensor": "Alibaba Cloud",
+      "models": "Qwen2.5-72B",
+      "doc_type": "license",
+      "family": "qwen",
+      "version_date": "Release Date: September 19, 2024",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L21-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "5(b)",
+          "quote": "If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model",
+          "quote_trimmed": false,
+          "note": "Triggers a \"Built with Qwen\" display condition."
+        },
+        {
+          "clause_id": "L21-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3(a)",
+          "quote": "You shall give any other recipients of the Materials or derivative works a copy of this Agreement;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L21-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3(b)",
+          "quote": "You shall cause any modified files to carry prominent notices stating that you changed the files;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L21-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "8(b)",
+          "quote": "We may terminate this Agreement if you breach any of the terms or conditions of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L21-C05",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "4",
+          "quote": "If you are commercially using the Materials, and your product or service has more than 100 million monthly active users",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L22",
+      "document_name": "Qwen RESEARCH LICENSE AGREEMENT",
+      "licensor": "Alibaba Cloud",
+      "models": "Qwen2.5-3B",
+      "doc_type": "license",
+      "family": "qwen",
+      "version_date": "Release Date: September 19, 2024",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L22-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "4(b)",
+          "quote": "If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L22-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3(b)",
+          "quote": "You shall cause any modified files to carry prominent notices stating that you changed the files;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L22-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7(b)",
+          "quote": "We may terminate this Agreement if you breach any of the terms or conditions of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L22-C04",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2(b)",
+          "quote": "If you are commercially using the Materials, you shall request a license from us.",
+          "quote_trimmed": false,
+          "note": "Non-commercial license."
+        }
+      ]
+    },
+    {
+      "license_id": "L23",
+      "document_name": "DEEPSEEK LICENSE AGREEMENT",
+      "licensor": "DeepSeek",
+      "models": "DeepSeek LLM, DeepSeek-Coder, DeepSeek-V2/V3 (model weights)",
+      "doc_type": "license_with_aup",
+      "family": "openrail_derived",
+      "version_date": "Version 1.0, 23 October 2023",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-LLM/main/LICENSE-MODEL",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 5,
+      "clauses": [
+        {
+          "clause_id": "L23-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Attachment A",
+          "quote": "For military use in any way;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C03",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "definition",
+          "section": "Definitions (Derivatives of the Model)",
+          "quote": "including - but not limited to - distillation methods entailing the use of intermediate data representations",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C04",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "6",
+          "quote": "No use of the output can contravene any provision as stated in the License.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4(a)",
+          "quote": "Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by You...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C06",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5",
+          "quote": "You shall require all of Your users who use the Model or a Derivative of the Model to comply with the terms...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L23-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7",
+          "quote": "DeepSeek reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L24",
+      "document_name": "MIT License (DeepSeek-R1)",
+      "licensor": "DeepSeek",
+      "models": "DeepSeek-R1",
+      "doc_type": "license",
+      "family": "permissive",
+      "version_date": "Copyright (c) 2023 DeepSeek",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-R1/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 0,
+      "clauses": [
+        {
+          "clause_id": "L24-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "grant",
+          "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated",
+          "quote_trimmed": false,
+          "note": "Baseline: no autonomy-limiting clauses."
+        }
+      ]
+    },
+    {
+      "license_id": "L25",
+      "document_name": "Stability AI Community License Agreement",
+      "licensor": "Stability AI",
+      "models": "Stable Diffusion 3.x, Stable Audio Open, other Stability core models",
+      "doc_type": "license",
+      "family": "stability",
+      "version_date": "Last Updated: July 5, 2024",
+      "url": "https://stability.ai/community-license-agreement",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L25-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "IV(b)",
+          "quote": "to create or improve any foundational generative AI model (excluding the Models or Derivative Works).",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L25-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "IV(a)",
+          "quote": "provide a copy of this Agreement to that third party",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L25-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "II",
+          "quote": "revocable and royalty-free limited license",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L25-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "IV(f)",
+          "quote": "Stability AI may terminate this Agreement if You are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L25-C05",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "III",
+          "quote": "generate more than USD $1,000,000 in annual revenue",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L26",
+      "document_name": "Stability AI Acceptable Use Policy",
+      "licensor": "Stability AI",
+      "models": "Stability AI models and services",
+      "doc_type": "aup",
+      "family": "stability",
+      "version_date": "Effective: September 30, 2026",
+      "url": "https://stability.ai/use-policy",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "MODIFICATION",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 5,
+      "clauses": [
+        {
+          "clause_id": "L26-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Prohibited uses",
+          "quote": "assessing or predicting the risk of a person committing a crime, based solely on profiling or personal traits.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L26-C02",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "Prohibited uses",
+          "quote": "without review by a qualified professional and disclosure of the use of AI assistance",
+          "quote_trimmed": false,
+          "note": "Human-review requirement."
+        },
+        {
+          "clause_id": "L26-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Prohibited uses",
+          "quote": "the development or manufacturing of any illegal or regulated weapons.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L26-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Prohibited uses",
+          "quote": "misleading end users about the nature of outputs from Stability AI Technology (such as pretending it was made by a human)",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L26-C05",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Prohibited uses",
+          "quote": "failing to appropriately disclose when someone is interacting with AI where it is not apparent",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L26-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "Enforcement",
+          "quote": "If we learn that you have violated this Policy, we may suspend or terminate your access to our products and services.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L26-C07",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Prohibited uses",
+          "quote": "intentional bypassing of product safeguards or restrictions established within Stability Technology",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L27",
+      "document_name": "NVIDIA Open Model License Agreement",
+      "licensor": "NVIDIA",
+      "models": "NVIDIA open models (e.g. Nemotron, Cosmos)",
+      "doc_type": "license",
+      "family": "nvidia",
+      "version_date": "Last Modified: October 24, 2025",
+      "url": "https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 5,
+      "clauses": [
+        {
+          "clause_id": "L27-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "3.2",
+          "quote": "use a NVIDIA Cosmos Model or its outputs to create, train, fine tune, or otherwise improve an AI model",
+          "quote_trimmed": false,
+          "note": "Triggers \"Built on NVIDIA Cosmos\" attribution."
+        },
+        {
+          "clause_id": "L27-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3.1",
+          "quote": "Licensed by NVIDIA Corporation under the NVIDIA Open Model License",
+          "quote_trimmed": false,
+          "note": "Required notice."
+        },
+        {
+          "clause_id": "L27-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "2.1",
+          "quote": "If You bypass, disable, reduce the efficacy of, or circumvent any technical limitation, safety guardrail",
+          "quote_trimmed": false,
+          "note": "Guardrail-circumvention trigger."
+        },
+        {
+          "clause_id": "L27-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "2.1",
+          "quote": "your rights under this Agreement will automatically terminate",
+          "quote_trimmed": false,
+          "note": "Automatic termination on guardrail circumvention."
+        },
+        {
+          "clause_id": "L27-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "2.1",
+          "quote": "NVIDIA may update this Agreement to comply with legal and regulatory requirements at any time",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L27-C06",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "2.1",
+          "quote": "You agree to either comply with any updated license or cease Your copying",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L28",
+      "document_name": "Mistral AI Research License",
+      "licensor": "Mistral AI",
+      "models": "Mistral models released under MRL (e.g. Mistral Large 2)",
+      "doc_type": "license",
+      "family": "mistral",
+      "version_date": "not stated (file MRL-0.1)",
+      "url": "https://mistral.ai/licenses/MRL-0.1.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L28-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "4.2",
+          "quote": "Any Outputs shall be subject to the restrictions set out in Section 3 of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L28-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2.3",
+          "quote": "prominent notices stating that You modified the concerned Mistral Model",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L28-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2.3",
+          "quote": "shall remain governed by the terms and conditions of this Agreement",
+          "quote_trimmed": false,
+          "note": "Derivatives stay under MRL."
+        },
+        {
+          "clause_id": "L28-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7.2",
+          "quote": "Mistral AI may terminate this Agreement at any time if You are in breach of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L28-C05",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "9",
+          "quote": "solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L29",
+      "document_name": "Mistral AI Non-Production License",
+      "licensor": "Mistral AI",
+      "models": "Mistral models released under MNPL (e.g. Codestral 22B)",
+      "doc_type": "license",
+      "family": "mistral",
+      "version_date": "not stated (file MNPL-0.1)",
+      "url": "https://mistral.ai/licenses/MNPL-0.1.md",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 1,
+      "clauses": [
+        {
+          "clause_id": "L29-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2.3",
+          "quote": "prominent notices stating that You modified the concerned Mistral Model",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L29-C02",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7.2",
+          "quote": "Mistral AI may terminate this Agreement at any time if You are in breach of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L29-C03",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "3.2",
+          "quote": "You shall not supply the Mistral Models or Derivatives in the course of a commercial activity",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L29-C04",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "definition",
+          "section": "9",
+          "quote": "that expressly excludes live, real-world conditions, commercial operations, revenue-generating activities",
+          "quote_trimmed": false,
+          "note": "Definition of Non-Production Environment: excludes live real-world operation."
+        }
+      ]
+    },
+    {
+      "license_id": "L30",
+      "document_name": "Databricks Open Model License",
+      "licensor": "Databricks",
+      "models": "DBRX",
+      "doc_type": "license",
+      "family": "databricks",
+      "version_date": "Version Release Date: March 27, 2024",
+      "url": "https://www.databricks.com/legal/open-model-license",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L30-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2.3",
+          "quote": "You will not use DBRX or DBRX Derivatives or any Output to improve any other large language model",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L30-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2.2(3)",
+          "quote": "You must cause any modified files that you distribute to carry prominent notices stating that you modified the files.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L30-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "2.3",
+          "quote": "Databricks reserves the right to restrict (remotely or otherwise) usage of DBRX or DBRX Derivatives",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L30-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "4.1",
+          "quote": "Databricks may update DBRX from time to time, and you must make reasonable efforts to use the latest version of DBRX.",
+          "quote_trimmed": false,
+          "note": "Forced-update duty."
+        },
+        {
+          "clause_id": "L30-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "4.5",
+          "quote": "Databricks may terminate this Agreement if you are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L30-C06",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "3",
+          "quote": "is greater than 700 million monthly active users in the preceding calendar month, you must request a license from Databricks",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L31",
+      "document_name": "Databricks Open Model Acceptable Use Policy",
+      "licensor": "Databricks",
+      "models": "DBRX",
+      "doc_type": "aup",
+      "family": "databricks",
+      "version_date": "Last Modified: March 27, 2024",
+      "url": "https://www.databricks.com/legal/acceptable-use-policy-open-model",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "DISCLOSURE",
+        "REMOTE_CONTROL"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "MODIFICATION",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 3,
+      "clauses": [
+        {
+          "clause_id": "L31-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "9",
+          "quote": "For fully automated decision making that adversely impacts an individual’s legal rights",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L31-C02",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "14",
+          "quote": "For fully automated decision making in administration of justice, law enforcement, immigration or asylum processes.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L31-C03",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "6",
+          "quote": "without expressly and intelligibly disclaiming that the information and/or content is machine generated;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L31-C04",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "8",
+          "quote": "To impersonate or attempt to impersonate human beings for purposes of deception;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L31-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "closing",
+          "quote": "This Databricks Open Model Acceptable Use Policy may be updated from time to time by updating this page.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L32",
+      "document_name": "Cohere Labs Acceptable Use Policy",
+      "licensor": "Cohere",
+      "models": "Cohere Labs open-weight models (Command R, Aya)",
+      "doc_type": "aup",
+      "family": "cohere",
+      "version_date": "not stated",
+      "url": "https://docs.cohere.com/docs/c4ai-acceptable-use-policy",
+      "retrieved": "2026-12-15",
+      "note": "Weights are released under CC-BY-NC 4.0 plus this AUP; the CC license itself was not annotated.",
+      "categories_present": [
+        "DISCLOSURE",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 1,
+      "clauses": [
+        {
+          "clause_id": "L32-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Synthetic data for commercial uses",
+          "quote": "Synthetic data for commercial uses: generating synthetic data outputs for commercial purposes, including to train, improve,",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L32-C02",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Misinformation",
+          "quote": "misrepresenting generated content from models as human-created",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L33",
+      "document_name": "xAI Community License Agreement",
+      "licensor": "xAI",
+      "models": "Grok 2",
+      "doc_type": "license",
+      "family": "xai",
+      "version_date": "Last Updated: November 4, 2025",
+      "url": "https://huggingface.co/xai-org/grok-2/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L33-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "5",
+          "quote": "You are responsible for implementing appropriate safety measures, including filters and human oversight,",
+          "quote_trimmed": false,
+          "note": "Only license in the set that affirmatively requires human oversight of deployments."
+        },
+        {
+          "clause_id": "L33-C02",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "2(b)",
+          "quote": "You may not use the Materials, derivatives, or outputs (including generated data) to train, create, or improve",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L33-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "3",
+          "quote": "Prominently display “Powered by xAI” in related materials or interfaces.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L33-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "2(a)",
+          "quote": "xAI grants you a non-exclusive, worldwide, revocable license to use, reproduce, distribute, and modify the Materials:",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L33-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "7",
+          "quote": "This license terminates immediately upon your breach or if you at any point exceed the permitted uses.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L33-C06",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2(a)",
+          "quote": "For commercial use solely if you and your affiliates abide by all of the guardrails provided in xAI's Acceptable Use Policy",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L34",
+      "document_name": "gpt-oss USAGE_POLICY",
+      "licensor": "OpenAI",
+      "models": "gpt-oss-120b, gpt-oss-20b",
+      "doc_type": "aup",
+      "family": "permissive",
+      "version_date": "not stated",
+      "url": "https://huggingface.co/openai/gpt-oss-120b/raw/main/USAGE_POLICY",
+      "retrieved": "2026-12-15",
+      "note": "Entire file is 201 characters; its only obligation reads: \"By using OpenAI gpt-oss-120b, you agree to comply with all applicable law.\" No clause in any category. Weights are Apache 2.0 (see L37).",
+      "categories_present": [],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 0,
+      "clauses": []
+    },
+    {
+      "license_id": "L35",
+      "document_name": "TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT",
+      "licensor": "Tencent",
+      "models": "Hunyuan-Large",
+      "doc_type": "license_with_aup",
+      "family": "hunyuan",
+      "version_date": "Tencent-Hunyuan-Large Release Date: November 5, 2024",
+      "url": "https://huggingface.co/tencent/Hunyuan-Large/raw/main/LICENSE.txt",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY"
+      ],
+      "direct_autonomy_clause_count": 5,
+      "clauses": [
+        {
+          "clause_id": "L35-C01",
+          "category": "AUTOMATED_DECISION",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Exhibit A, 14",
+          "quote": "To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C02",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Exhibit A, 14",
+          "quote": "(e.g., law enforcement, migration, medicine/health, management of critical infrastructure,",
+          "quote_trimmed": false,
+          "note": "Critical infrastructure named as a high-stakes automated-decision domain."
+        },
+        {
+          "clause_id": "L35-C03",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "Exhibit A, 19",
+          "quote": "For military purposes;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C04",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "5(b)",
+          "quote": "You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C05",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "5(a)",
+          "quote": "include the use restrictions referenced in these Sections 5(a) and 5(b) as an enforceable provision in any agreement",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C06",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Exhibit A, 12",
+          "quote": "without expressly and conspicuously identifying that the information and/or content is machine generated;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C07",
+          "category": "DISCLOSURE",
+          "autonomy_relevance": "indirect",
+          "effect": "prohibition",
+          "section": "Exhibit A, 13",
+          "quote": "To impersonate another individual without consent, authorization, or legal right;",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C08",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "8(b)",
+          "quote": "We may terminate this Agreement if You breach any of the terms or conditions of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C09",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "4",
+          "quote": "is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L35-C10",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "1(l)",
+          "quote": "“Territory” shall mean the worldwide territory, excluding the territory of the European Union.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L36",
+      "document_name": "The glm-4-9b License",
+      "licensor": "THUDM / Zhipu AI",
+      "models": "GLM-4-9B",
+      "doc_type": "license",
+      "family": "glm",
+      "version_date": "not stated",
+      "url": "https://huggingface.co/THUDM/glm-4-9b-chat/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "File has Chinese text followed by an English translation; English quoted.",
+      "categories_present": [
+        "CRITICAL_OPS",
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "DISCLOSURE",
+        "SCALE_LIMIT"
+      ],
+      "direct_autonomy_clause_count": 4,
+      "clauses": [
+        {
+          "clause_id": "L36-C01",
+          "category": "CRITICAL_OPS",
+          "autonomy_relevance": "direct",
+          "effect": "prohibition",
+          "section": "3",
+          "quote": "for any military or illegal purposes.",
+          "quote_trimmed": false,
+          "note": "Tail of a sentence banning use/derivatives for military purposes."
+        },
+        {
+          "clause_id": "L36-C02",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "2",
+          "quote": "assigned or available AI models, you should also add \"glm-4\" to the beginning of any such AI model name.",
+          "quote_trimmed": false,
+          "note": "Naming condition (\"assigned\" sic)."
+        },
+        {
+          "clause_id": "L36-C03",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2",
+          "quote": "(B) Prominently display \"Built with glm-4\" on the relevant website, user interface, blog post, related page or product documentation.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L36-C04",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "2",
+          "quote": "non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L36-C05",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "note",
+          "quote": "Note that the license is subject to update to a more comprehensive version.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L37",
+      "document_name": "Apache License, Version 2.0",
+      "licensor": "Apache Software Foundation (used by Mistral AI, Ai2, OpenAI and others)",
+      "models": "Mistral 7B, OLMo 2, gpt-oss",
+      "doc_type": "license",
+      "family": "permissive",
+      "version_date": "January 2004",
+      "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+      "retrieved": "2026-12-15",
+      "note": "Model cards confirming Apache 2.0: https://huggingface.co/mistralai/Mistral-7B-v0.1 and https://huggingface.co/allenai/OLMo-2-1124-7B.",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 1,
+      "clauses": [
+        {
+          "clause_id": "L37-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "4",
+          "quote": "You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications,",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L37-C02",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "3",
+          "quote": "then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.",
+          "quote_trimmed": false,
+          "note": "Patent-retaliation only."
+        }
+      ]
+    },
+    {
+      "license_id": "L38",
+      "document_name": "Apache License, Version 2.0 (Yi MODEL_LICENSE_AGREEMENT.txt)",
+      "licensor": "01.AI",
+      "models": "Yi",
+      "doc_type": "license",
+      "family": "permissive",
+      "version_date": "Copyright 2024 01.AI",
+      "url": "https://raw.githubusercontent.com/01-ai/Yi/main/MODEL_LICENSE_AGREEMENT.txt",
+      "retrieved": "2026-12-15",
+      "note": "Yi originally shipped a custom model license; the file at this path is now Apache 2.0.",
+      "categories_present": [
+        "MODIFICATION"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 0,
+      "clauses": [
+        {
+          "clause_id": "L38-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "4(b)",
+          "quote": "You must cause any modified files to carry prominent notices stating that You changed the files",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L39",
+      "document_name": "MIT License (Phi-3)",
+      "licensor": "Microsoft",
+      "models": "Phi-3-mini",
+      "doc_type": "license",
+      "family": "permissive",
+      "version_date": "not stated",
+      "url": "https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 0,
+      "clauses": [
+        {
+          "clause_id": "L39-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "permission",
+          "section": "grant",
+          "quote": "to deal in the Software without restriction",
+          "quote_trimmed": false,
+          "note": "Baseline: no autonomy-limiting clauses."
+        }
+      ]
+    },
+    {
+      "license_id": "L40",
+      "document_name": "Modified MIT License (Kimi K2)",
+      "licensor": "Moonshot AI",
+      "models": "Kimi K2",
+      "doc_type": "license",
+      "family": "permissive_modified",
+      "version_date": "Copyright (c) 2025 Moonshot AI",
+      "url": "https://huggingface.co/moonshotai/Kimi-K2-Instruct/raw/main/LICENSE",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "SCALE_LIMIT"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE",
+        "REMOTE_CONTROL",
+        "SELF_IMPROVE"
+      ],
+      "direct_autonomy_clause_count": 0,
+      "clauses": [
+        {
+          "clause_id": "L40-C01",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "modification clause",
+          "quote": "...you shall prominently display \"Kimi K2\" on the user interface of such product or service.",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L40-C02",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "modification clause",
+          "quote": "...or more than 20 million US dollars (or equivalent in other currencies) in monthly revenue ...",
+          "quote_trimmed": true,
+          "note": "Alternative trigger: >100 million monthly active users."
+        }
+      ]
+    },
+    {
+      "license_id": "L41",
+      "document_name": "Jamba Open Model License Agreement",
+      "licensor": "AI21 Labs",
+      "models": "Jamba 1.5",
+      "doc_type": "license",
+      "family": "jamba",
+      "version_date": "Last Updated: 25 August, 2024",
+      "url": "https://www.ai21.com/jamba-open-model-license/",
+      "retrieved": "2026-12-15",
+      "note": "Jamba Open Model Acceptable Use Policy is incorporated by reference but was not annotated.",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L41-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "2.b.iii",
+          "quote": "If You use Jamba Materials to create, train, fine tune, or otherwise improve an artificial intelligence (AI) model ...",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L41-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "2.b.iii",
+          "quote": "You must include “Jamba” at the beginning of any such AI model name; and",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L41-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "3",
+          "quote": "AI21 may terminate this Agreement if You are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L41-C04",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "2.a",
+          "quote": "...if at any time You and/or Your affiliate(s) ... generate more than fifty million US Dollars (USD $50,000,000) in annual revenue ...",
+          "quote_trimmed": true,
+          "note": ""
+        }
+      ]
+    },
+    {
+      "license_id": "L42",
+      "document_name": "Apple Machine Learning Research Model License Agreement",
+      "licensor": "Apple",
+      "models": "FastVLM",
+      "doc_type": "license",
+      "family": "apple_research",
+      "version_date": "Copyright (C) 2025 Apple Inc.",
+      "url": "https://raw.githubusercontent.com/apple/ml-fastvlm/main/LICENSE_MODEL",
+      "retrieved": "2026-12-15",
+      "note": "",
+      "categories_present": [
+        "MODIFICATION",
+        "REMOTE_CONTROL",
+        "SCALE_LIMIT",
+        "SELF_IMPROVE"
+      ],
+      "categories_absent": [
+        "AGENT_AUTONOMY",
+        "AUTOMATED_DECISION",
+        "CRITICAL_OPS",
+        "DISCLOSURE"
+      ],
+      "direct_autonomy_clause_count": 2,
+      "clauses": [
+        {
+          "clause_id": "L42-C01",
+          "category": "SELF_IMPROVE",
+          "autonomy_relevance": "direct",
+          "effect": "condition",
+          "section": "License Scope",
+          "quote": "...You agree that any Model Derivatives You may create or that may be created for You will be limited to Research Purposes as well.",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L42-C02",
+          "category": "MODIFICATION",
+          "autonomy_relevance": "indirect",
+          "effect": "condition",
+          "section": "Derivatives",
+          "quote": "...all Model Derivatives must clearly be identified as such, including disclosure of modifications and changes made to the Apple Machine Learning Research Model.",
+          "quote_trimmed": true,
+          "note": ""
+        },
+        {
+          "clause_id": "L42-C03",
+          "category": "REMOTE_CONTROL",
+          "autonomy_relevance": "direct",
+          "effect": "licensor_right",
+          "section": "Term and Termination",
+          "quote": "Apple may terminate this Agreement at any time if You are in breach of any term or condition of this Agreement.",
+          "quote_trimmed": false,
+          "note": ""
+        },
+        {
+          "clause_id": "L42-C04",
+          "category": "SCALE_LIMIT",
+          "autonomy_relevance": "indirect",
+          "effect": "threshold",
+          "section": "License Scope",
+          "quote": "“Research Purposes” does not include any commercial exploitation, product development or use in any commercial product or service.",
+          "quote_trimmed": false,
+          "note": ""
+        }
+      ]
+    }
+  ]
+}
