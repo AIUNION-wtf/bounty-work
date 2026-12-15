@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1789656345_claude/schema.json",
+  "title": "Agent Model Deprecation Notice Period Dataset",
+  "description": "deprecations.json is an object with dataset metadata, the providers' published notice policies, and one record per deprecation event. deprecations.csv has the same event columns; in the CSV, model_ids is ';'-separated and null is an empty cell.",
+  "type": "object",
+  "required": ["dataset", "version", "snapshot_date", "event_count", "provider_policies", "events"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "snapshot_date": {"$ref": "#/$defs/date", "description": "Date every source page was fetched."},
+    "event_count": {"type": "integer", "minimum": 40},
+    "provider_policies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["platform", "url", "stated_minimum", "quote"],
+        "additionalProperties": false,
+        "properties": {
+          "platform": {"type": "string"},
+          "url": {"$ref": "#/$defs/url"},
+          "stated_minimum": {"type": ["string", "null"], "description": "Published minimum notice in words/ISO 8601; null if no number is published."},
+          "quote": {"type": "string", "description": "Policy wording as fetched on the snapshot date."}
+        }
+      }
+    },
+    "events": {"type": "array", "minItems": 40, "items": {"$ref": "#/$defs/event"}}
+  },
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "nullable_date": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "url": {"type": "string", "pattern": "^https://"},
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["event_id", "provider", "platform", "model_name", "model_ids", "modality", "release_date",
+        "announcement_date", "announcement_basis", "retirement_date", "retirement_date_type",
+        "recommended_replacement", "auto_routed", "policy_tier", "stated_minimum_notice", "policy_source_url",
+        "source_url", "source_section", "extraction_method", "notes", "notice_days", "notice_bucket",
+        "lifetime_days", "meets_stated_minimum", "replacement_type", "agent_impact_category",
+        "agent_impact_level", "reembedding_required", "status_as_of_snapshot"],
+      "properties": {
+        "event_id": {"type": "string", "pattern": "^DEP-\\d{4}$"},
+        "provider": {"type": "string", "description": "Developer of the model."},
+        "platform": {"type": "string", "enum": ["Anthropic API", "OpenAI API", "Amazon Bedrock", "Mistral API", "Azure AI Foundry", "Cohere API", "Gemini API"], "description": "Service that announced and performs the retirement."},
+        "model_name": {"type": "string"},
+        "model_ids": {"type": "array", "items": {"type": "string"}, "description": "API identifiers covered by the event; empty for API features without an ID."},
+        "modality": {"type": "string", "enum": ["text", "code", "agent_tool", "embedding", "rerank", "speech", "ocr", "moderation", "api_feature", "image", "video"]},
+        "release_date": {"$ref": "#/$defs/nullable_date", "description": "Only where the source prints it."},
+        "announcement_date": {"$ref": "#/$defs/nullable_date", "description": "Date notice was given (see announcement_basis); null when the source gives no separate notice date."},
+        "announcement_basis": {"type": ["string", "null"], "description": "Which printed field the announcement date comes from."},
+        "retirement_date": {"$ref": "#/$defs/date", "description": "Shutdown / retirement / EOL date as printed."},
+        "retirement_date_type": {"type": "string", "enum": ["fixed", "earliest_possible"]},
+        "recommended_replacement": {"type": ["string", "null"], "description": "Migration path as printed by the platform."},
+        "auto_routed": {"type": ["boolean", "null"], "description": "true if the source says calls are redirected to the replacement; false if it says calls fail; null if not stated."},
+        "policy_tier": {"type": "string", "enum": ["publicly_released", "generally_available", "specialized_or_image", "preview", "labs", "third_party", "bedrock_legacy_policy", "no_numeric_policy", "unclassified"]},
+        "stated_minimum_notice": {"type": ["string", "null"], "pattern": "^P\\d+[DM]$", "description": "Platform's published minimum for this tier as an ISO 8601 duration; null if none applies or the tier is unclear."},
+        "policy_source_url": {"$ref": "#/$defs/url"},
+        "source_url": {"$ref": "#/$defs/url"},
+        "source_section": {"type": "string"},
+        "extraction_method": {"type": "string", "enum": ["webfetch_verbatim", "webfetch_extracted"]},
+        "notes": {"type": ["string", "null"]},
+        "notice_days": {"type": ["integer", "null"], "minimum": 0, "description": "DERIVED: retirement_date - announcement_date in days."},
+        "notice_bucket": {"type": "string", "enum": ["under_30d", "30_to_59d", "60_to_89d", "90_to_179d", "180d_or_more", "unknown"]},
+        "lifetime_days": {"type": ["integer", "null"], "minimum": 0, "description": "DERIVED: retirement_date - release_date."},
+        "meets_stated_minimum": {"type": ["boolean", "null"], "description": "DERIVED: retirement_date >= announcement_date + stated_minimum_notice (calendar months). Null when either is missing."},
+        "replacement_type": {"type": "string", "enum": ["named_model", "guidance_or_other_product", "no_direct_replacement", "none_stated"]},
+        "agent_impact_category": {"type": "string", "enum": ["core_reasoning_model", "agent_runtime_or_tool", "memory_and_retrieval", "io_modality", "safety_filter", "platform_api", "media_generation"]},
+        "agent_impact_level": {"type": "string", "enum": ["high", "medium", "low"]},
+        "reembedding_required": {"type": "boolean", "description": "DERIVED: true for embedding models (stored vectors are not portable to a new embedding model)."},
+        "status_as_of_snapshot": {"type": "string", "enum": ["retired", "scheduled", "past_earliest_shutdown_date", "unknown"]}
+      }
+    }
+  }
+}
