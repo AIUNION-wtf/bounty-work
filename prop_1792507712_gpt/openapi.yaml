@@ -1,0 +1,1990 @@
+openapi: 3.1.0
+jsonSchemaDialect: https://json-schema.org/draft/2020-12/schema
+info:
+  title: AI Agent Suspension Reason API
+  version: 1.0.0
+  summary: Query and record why an AI agent's runtime was paused or suspended.
+  description: |
+    This API keeps an auditable record of **suspension events** for AI agents: when an
+    agent's runtime was paused or suspended, what it covered, and **why**. The reasons come
+    from two kinds of source:
+
+    * **Human reasons** (`source: human`): free-text rationale written by a named person,
+      with optional policy references and an attestation.
+    * **Machine reasons** (`source: machine`): a registered `cause_code` produced by a named
+      detector (monitor, guardrail, budget controller, health check), with evidence,
+      metrics and an optional confidence score.
+
+    Design rules the API enforces:
+
+    1. **No silent suspensions.** A suspension cannot be recorded without at least one reason.
+    2. **Append-only reasons.** Reasons are never edited or deleted. A wrong reason is fixed
+       by appending a new one with `corrects_reason_id` set. Nothing is rewritten.
+    3. **The agent can always ask "why".** An agent principal can read every suspension on
+       its own `agentId`. Reasons marked `operator_only` are returned to the agent in
+       redacted form: `source`, `summary`, `cause_code`, and timestamps stay visible, while
+       the rationale and evidence are withheld (`redacted: true`). The agent learns *that* a
+       reason exists and *what kind* it is.
+    4. **Resolution needs a rationale.** Lifting or ending a suspension requires a written
+       rationale. A suspension cannot be resolved twice, and resolution uses `If-Match`
+       for optimistic concurrency.
+    5. **Appeals are first-class.** The suspended agent (or its operator) can file an
+       appeal that names the reasons it disputes. A human decides the appeal with a
+       written rationale.
+
+    Errors use RFC 9457 Problem Details (`application/problem+json`). Timestamps are
+    RFC 3339 `date-time` strings in UTC. Identifiers are a type prefix followed by a
+    26-character ULID (Crockford base32).
+  license:
+    name: CC0-1.0
+    identifier: CC0-1.0
+  contact:
+    name: AIUNION
+    url: https://github.com/AIUNION-wtf/bounty-work
+servers:
+  - url: https://api.example.com/v1
+    description: Placeholder base URL. Replace with your deployment.
+security:
+  - oauth2: []
+  - bearerAuth: []
+tags:
+  - name: Status
+    description: Current runtime state of an agent and the reasons behind it.
+  - name: Suspensions
+    description: Recording, querying and resolving suspension events.
+  - name: Reasons
+    description: Append-only human and machine reasons attached to a suspension.
+  - name: Appeals
+    description: Appeals against a suspension or specific reasons, and their decisions.
+  - name: Catalogue
+    description: Registry of machine cause codes.
+
+paths:
+  /agents/{agentId}/status:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Status]
+      operationId: getAgentStatus
+      summary: Get an agent's runtime state and active suspension reasons
+      description: |
+        The main "why am I paused?" query. Returns the agent's current runtime state and
+        every active suspension, each with its reasons (redacted where the caller lacks
+        operator visibility).
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Current status.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AgentStatus'
+              examples:
+                pausedByBudget:
+                  $ref: '#/components/examples/AgentStatusPaused'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /agents/{agentId}/suspensions:
+    parameters:
+      - $ref: '#/components/parameters/AgentId'
+    get:
+      tags: [Suspensions]
+      operationId: listSuspensions
+      summary: List suspension events for an agent
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      parameters:
+        - name: status
+          in: query
+          description: Filter by suspension status.
+          schema:
+            $ref: '#/components/schemas/SuspensionStatus'
+        - name: kind
+          in: query
+          description: Filter by suspension kind.
+          schema:
+            $ref: '#/components/schemas/SuspensionKind'
+        - name: since
+          in: query
+          description: Only events that started at or after this time.
+          schema:
+            type: string
+            format: date-time
+        - name: until
+          in: query
+          description: Only events that started before this time.
+          schema:
+            type: string
+            format: date-time
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of suspensions, newest first.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SuspensionPage'
+              examples:
+                onePage:
+                  $ref: '#/components/examples/SuspensionPageExample'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Suspensions]
+      operationId: recordSuspension
+      summary: Record a new suspension or pause, with at least one reason
+      description: |
+        Records that the agent's runtime has been (or is being) paused or suspended. The
+        request must carry at least one reason. Retries with the same `Idempotency-Key`
+        and the same body return the original result instead of creating a duplicate.
+      security:
+        - oauth2: [suspensions:write]
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SuspensionCreate'
+            examples:
+              machineBudgetPause:
+                $ref: '#/components/examples/SuspensionCreateMachine'
+              humanSafetySuspension:
+                $ref: '#/components/examples/SuspensionCreateHuman'
+      responses:
+        '201':
+          description: Suspension recorded.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Suspension'
+              examples:
+                created:
+                  $ref: '#/components/examples/SuspensionActive'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /suspensions/{suspensionId}:
+    parameters:
+      - $ref: '#/components/parameters/SuspensionId'
+    get:
+      tags: [Suspensions]
+      operationId: getSuspension
+      summary: Get one suspension with its reasons, resolution and appeals
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The suspension.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Suspension'
+              examples:
+                active:
+                  $ref: '#/components/examples/SuspensionActive'
+                resolved:
+                  $ref: '#/components/examples/SuspensionResolved'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /suspensions/{suspensionId}/reasons:
+    parameters:
+      - $ref: '#/components/parameters/SuspensionId'
+    get:
+      tags: [Reasons]
+      operationId: listReasons
+      summary: List the reasons recorded for a suspension
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      parameters:
+        - name: source
+          in: query
+          description: Only human or only machine reasons.
+          schema:
+            $ref: '#/components/schemas/ReasonSource'
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of reasons in the order they were recorded.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonPage'
+              examples:
+                agentView:
+                  $ref: '#/components/examples/ReasonPageAgentView'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Reasons]
+      operationId: addReason
+      summary: Append a human or machine reason to a suspension
+      description: |
+        Adds a reason. Reasons may be added while the suspension is active or after it has
+        been resolved (for example, a post-incident explanation). To correct an earlier
+        reason, set `corrects_reason_id`. The original stays in the record.
+      security:
+        - oauth2: [reasons:write]
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReasonInput'
+            examples:
+              humanRationale:
+                $ref: '#/components/examples/HumanReasonInputExample'
+              machineCorrection:
+                $ref: '#/components/examples/MachineReasonCorrectionInput'
+      responses:
+        '201':
+          description: Reason recorded.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reason'
+              examples:
+                human:
+                  $ref: '#/components/examples/HumanReasonExample'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /suspensions/{suspensionId}/reasons/{reasonId}:
+    parameters:
+      - $ref: '#/components/parameters/SuspensionId'
+      - $ref: '#/components/parameters/ReasonId'
+    get:
+      tags: [Reasons]
+      operationId: getReason
+      summary: Get a single reason
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The reason.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Reason'
+              examples:
+                machine:
+                  $ref: '#/components/examples/MachineReasonExample'
+                redacted:
+                  $ref: '#/components/examples/RedactedHumanReasonExample'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /suspensions/{suspensionId}/resolution:
+    parameters:
+      - $ref: '#/components/parameters/SuspensionId'
+    post:
+      tags: [Suspensions]
+      operationId: resolveSuspension
+      summary: Resolve a suspension (resume, terminate or expire) with a rationale
+      description: |
+        Ends an active suspension. `If-Match` must carry the suspension's current ETag.
+        A resolved suspension cannot be resolved again (409).
+      security:
+        - oauth2: [suspensions:write]
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolutionInput'
+            examples:
+              resume:
+                $ref: '#/components/examples/ResolutionInputResume'
+      responses:
+        '200':
+          description: The suspension, now resolved.
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Suspension'
+              examples:
+                resolved:
+                  $ref: '#/components/examples/SuspensionResolved'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '412':
+          $ref: '#/components/responses/PreconditionFailed'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+        '428':
+          $ref: '#/components/responses/PreconditionRequired'
+
+  /suspensions/{suspensionId}/appeals:
+    parameters:
+      - $ref: '#/components/parameters/SuspensionId'
+    get:
+      tags: [Appeals]
+      operationId: listAppeals
+      summary: List appeals filed against a suspension
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: A page of appeals.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AppealPage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Appeals]
+      operationId: fileAppeal
+      summary: File an appeal against a suspension or specific reasons
+      description: |
+        Callable by the suspended agent itself (scope `appeals:write` on its own
+        `agentId`) or by its operator. `disputed_reason_ids` must refer to reasons on this
+        suspension; otherwise the server returns 422.
+      security:
+        - oauth2: [appeals:write]
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppealInput'
+            examples:
+              disputeMachineReason:
+                $ref: '#/components/examples/AppealInputExample'
+      responses:
+        '201':
+          description: Appeal filed.
+          headers:
+            Location:
+              $ref: '#/components/headers/Location'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appeal'
+              examples:
+                submitted:
+                  $ref: '#/components/examples/AppealSubmitted'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /appeals/{appealId}:
+    parameters:
+      - $ref: '#/components/parameters/AppealId'
+    get:
+      tags: [Appeals]
+      operationId: getAppeal
+      summary: Get one appeal
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The appeal.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appeal'
+              examples:
+                decided:
+                  $ref: '#/components/examples/AppealUpheld'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /appeals/{appealId}/decision:
+    parameters:
+      - $ref: '#/components/parameters/AppealId'
+    post:
+      tags: [Appeals]
+      operationId: decideAppeal
+      summary: Record a human decision on an appeal
+      description: |
+        Only a human principal holding `appeals:decide` may call this. Machine or agent
+        principals receive 403. An appeal can be decided once; a second decision returns 409.
+      security:
+        - oauth2: [appeals:decide]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AppealDecisionInput'
+            examples:
+              upheld:
+                $ref: '#/components/examples/AppealDecisionInputExample'
+      responses:
+        '200':
+          description: The appeal with its decision.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Appeal'
+              examples:
+                upheld:
+                  $ref: '#/components/examples/AppealUpheld'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/UnprocessableContent'
+
+  /reason-codes:
+    get:
+      tags: [Catalogue]
+      operationId: listReasonCodes
+      summary: List registered machine cause codes
+      description: |
+        Machine reasons must use a `cause_code` from this catalogue. The server rejects
+        unregistered codes with 422. Deployments may register extra codes as long as they
+        match the `category.name` pattern.
+      security:
+        - oauth2: [suspensions:read]
+        - bearerAuth: []
+      responses:
+        '200':
+          description: The catalogue.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonCodeCatalogue'
+              examples:
+                default:
+                  $ref: '#/components/examples/ReasonCodeCatalogueExample'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+webhooks:
+  suspensionEvent:
+    post:
+      tags: [Suspensions]
+      operationId: onSuspensionEvent
+      summary: Notification sent when a suspension, reason or appeal changes
+      description: |
+        Sent to subscriber endpoints (subscription management is out of scope for this
+        spec). Receivers should de-duplicate on `event_id` and answer 2xx quickly.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WebhookEvent'
+            examples:
+              created:
+                $ref: '#/components/examples/WebhookSuspensionCreated'
+      responses:
+        '204':
+          description: Received.
+
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      description: |
+        OAuth 2.0. Agent principals may only access resources for their own `agentId`
+        (403 otherwise). `appeals:decide` is issued only to human reviewers.
+      flows:
+        clientCredentials:
+          tokenUrl: https://auth.example.com/oauth/token
+          scopes:
+            suspensions:read: Read suspensions, reasons, appeals and status.
+            suspensions:write: Record and resolve suspensions.
+            reasons:write: Append reasons to suspensions.
+            appeals:write: File appeals.
+            appeals:decide: Decide appeals (human reviewers only).
+        authorizationCode:
+          authorizationUrl: https://auth.example.com/oauth/authorize
+          tokenUrl: https://auth.example.com/oauth/token
+          scopes:
+            suspensions:read: Read suspensions, reasons, appeals and status.
+            suspensions:write: Record and resolve suspensions.
+            reasons:write: Append reasons to suspensions.
+            appeals:write: File appeals.
+            appeals:decide: Decide appeals (human reviewers only).
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Pre-issued bearer token, for agents and detectors that cannot run an OAuth flow.
+
+  parameters:
+    AgentId:
+      name: agentId
+      in: path
+      required: true
+      description: Identifier of the agent.
+      schema:
+        $ref: '#/components/schemas/AgentId'
+    SuspensionId:
+      name: suspensionId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/SuspensionId'
+    ReasonId:
+      name: reasonId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/ReasonId'
+    AppealId:
+      name: appealId
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/AppealId'
+    Limit:
+      name: limit
+      in: query
+      description: Maximum number of items to return.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+        default: 50
+    Cursor:
+      name: cursor
+      in: query
+      description: Opaque cursor from a previous page's `next_cursor`.
+      schema:
+        type: string
+        maxLength: 512
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: |
+        Client-chosen unique key (for example a UUID). A retry with the same key and body
+        returns the original response. The same key with a different body returns 422.
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 255
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      description: The current ETag of the suspension.
+      schema:
+        type: string
+
+  headers:
+    Location:
+      description: URL of the created resource.
+      schema:
+        type: string
+        format: uri-reference
+    ETag:
+      description: Entity tag of the suspension, derived from its `version`.
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: Malformed request or invalid query parameter.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+          examples:
+            badLimit:
+              $ref: '#/components/examples/ProblemBadRequest'
+    Unauthorized:
+      description: Missing or invalid credentials.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Forbidden:
+      description: |
+        Authenticated, but not allowed. Examples: an agent asking about another agent, or
+        a non-human principal deciding an appeal.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            otherAgent:
+              $ref: '#/components/examples/ProblemForbidden'
+    NotFound:
+      description: The resource does not exist or is not visible to the caller.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    Conflict:
+      description: |
+        The request conflicts with current state, e.g. resolving an already-resolved
+        suspension, deciding an already-decided appeal, or filing a second open appeal
+        against the same suspension.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+          examples:
+            alreadyResolved:
+              $ref: '#/components/examples/ProblemAlreadyResolved'
+    PreconditionFailed:
+      description: '`If-Match` does not match the current ETag.'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    PreconditionRequired:
+      description: '`If-Match` header is missing.'
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+    UnprocessableContent:
+      description: |
+        Well-formed but semantically invalid, e.g. a suspension with no reasons, an
+        unregistered `cause_code`, a `corrects_reason_id` from another suspension, or an
+        `expected_resume_at` before `started_at`.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ValidationProblem'
+          examples:
+            noReasons:
+              $ref: '#/components/examples/ProblemNoReasons'
+
+  schemas:
+    # ---------- identifiers ----------
+    AgentId:
+      type: string
+      description: Agent identifier chosen by the operator.
+      pattern: '^[A-Za-z0-9._:-]{1,128}$'
+    SuspensionId:
+      type: string
+      pattern: '^sus_[0-9A-HJKMNP-TV-Z]{26}$'
+    ReasonId:
+      type: string
+      pattern: '^rsn_[0-9A-HJKMNP-TV-Z]{26}$'
+    AppealId:
+      type: string
+      pattern: '^apl_[0-9A-HJKMNP-TV-Z]{26}$'
+    EventId:
+      type: string
+      pattern: '^evt_[0-9A-HJKMNP-TV-Z]{26}$'
+    Timestamp:
+      type: string
+      format: date-time
+      description: RFC 3339 timestamp, UTC.
+
+    # ---------- shared ----------
+    Actor:
+      type: object
+      description: Who did something. `human` is a person, `system` is an automated component, `agent` is an AI agent principal.
+      required: [type, id]
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          enum: [human, system, agent]
+        id:
+          type: string
+          minLength: 1
+          maxLength: 256
+        display_name:
+          type: string
+          maxLength: 256
+        role:
+          type: string
+          maxLength: 128
+          description: e.g. "on-call SRE", "trust & safety reviewer", "budget-controller".
+    SuspensionKind:
+      type: string
+      description: |
+        `pause`: temporary, runtime state preserved, expected to resume (e.g. budget or
+        rate limit). `suspension`: held pending review, so the agent may not resume until
+        a resolution is recorded.
+      enum: [pause, suspension]
+    SuspensionStatus:
+      type: string
+      enum: [active, resolved]
+    SuspensionScope:
+      type: object
+      description: What the suspension covers. `full` stops the whole runtime; `partial` disables the listed capabilities only.
+      required: [level]
+      additionalProperties: false
+      properties:
+        level:
+          type: string
+          enum: [full, partial]
+        capabilities:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            minLength: 1
+            maxLength: 128
+      if:
+        properties:
+          level:
+            const: partial
+      then:
+        required: [capabilities]
+      else:
+        not:
+          required: [capabilities]
+    Visibility:
+      type: string
+      description: |
+        `agent_visible`: the agent sees the full reason. `operator_only`: the agent sees
+        a redacted reason (source, summary, cause_code, timestamps) and not the rationale or
+        evidence. Use `operator_only` only for things like security investigations or
+        third-party personal data.
+      enum: [agent_visible, operator_only]
+      default: agent_visible
+    PolicyRef:
+      type: object
+      required: [id]
+      additionalProperties: false
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Policy identifier, e.g. "AUP-4.2".
+        title:
+          type: string
+          maxLength: 256
+        section:
+          type: string
+          maxLength: 128
+        uri:
+          type: string
+          format: uri
+    Evidence:
+      type: object
+      required: [kind, summary]
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          enum: [log_excerpt, metric_snapshot, trace, policy_evaluation, human_report, other]
+        summary:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        uri:
+          type: string
+          format: uri
+          description: Where the full evidence is stored.
+        sha256:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+          description: SHA-256 of the evidence artefact at `uri`, lowercase hex, so tampering can be detected.
+        captured_at:
+          $ref: '#/components/schemas/Timestamp'
+    Detector:
+      type: object
+      description: The automated component that produced a machine reason.
+      required: [name, version]
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 128
+        version:
+          type: string
+          minLength: 1
+          maxLength: 64
+        instance_id:
+          type: string
+          maxLength: 128
+    Measurement:
+      type: object
+      description: A threshold comparison that triggered a machine reason.
+      required: [metric, observed]
+      additionalProperties: false
+      properties:
+        metric:
+          type: string
+          minLength: 1
+          maxLength: 128
+        observed:
+          type: number
+        limit:
+          type: number
+        unit:
+          type: string
+          maxLength: 32
+        window_seconds:
+          type: integer
+          minimum: 1
+    CauseCode:
+      type: string
+      description: Registered machine cause code, `category.name`. See `GET /reason-codes`.
+      pattern: '^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$'
+      examples:
+        - budget.exhausted
+        - safety.policy_violation
+
+    # ---------- reasons ----------
+    ReasonSource:
+      type: string
+      enum: [human, machine]
+    ReasonCommonFields:
+      type: object
+      description: Fields shared by every reason, in input and output.
+      required: [source, summary]
+      properties:
+        source:
+          $ref: '#/components/schemas/ReasonSource'
+        summary:
+          type: string
+          minLength: 1
+          maxLength: 280
+          description: One-line explanation. Always shown to the agent, even when the reason is redacted.
+        visibility:
+          $ref: '#/components/schemas/Visibility'
+        corrects_reason_id:
+          $ref: '#/components/schemas/ReasonId'
+          description: Set when this reason corrects an earlier reason on the same suspension.
+    HumanReasonFields:
+      type: object
+      properties:
+        source:
+          const: human
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          description: The human-supplied explanation, in the author's own words.
+        policy_refs:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/PolicyRef'
+        attestation:
+          type: object
+          description: Optional statement that the author has the authority to act and believes the reason is accurate.
+          required: [statement, attested_at]
+          additionalProperties: false
+          properties:
+            statement:
+              type: string
+              minLength: 1
+              maxLength: 1000
+            attested_at:
+              $ref: '#/components/schemas/Timestamp'
+    MachineReasonFields:
+      type: object
+      properties:
+        source:
+          const: machine
+        cause_code:
+          $ref: '#/components/schemas/CauseCode'
+        detector:
+          $ref: '#/components/schemas/Detector'
+        confidence:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 1
+          description: Detector confidence in [0, 1], or null for deterministic triggers (e.g. a hard budget limit).
+        measurements:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Measurement'
+        evidence:
+          type: array
+          maxItems: 50
+          items:
+            $ref: '#/components/schemas/Evidence'
+    ReasonServerFields:
+      type: object
+      description: Fields set by the server on every stored reason.
+      required: [id, suspension_id, recorded_at, recorded_by, visibility, redacted]
+      properties:
+        id:
+          $ref: '#/components/schemas/ReasonId'
+        suspension_id:
+          $ref: '#/components/schemas/SuspensionId'
+        recorded_at:
+          $ref: '#/components/schemas/Timestamp'
+        recorded_by:
+          $ref: '#/components/schemas/Actor'
+        redacted:
+          type: boolean
+          description: True when details were withheld from this caller because `visibility` is `operator_only`.
+        corrected_by_reason_ids:
+          type: array
+          description: Later reasons that correct this one.
+          items:
+            $ref: '#/components/schemas/ReasonId'
+    Withheld:
+      description: |
+        Marks a field that must be absent from a redacted reason. Any value fails.
+        (Equivalent to the boolean schema `false`; written as `not: {}` so validators
+        report the offending property's path.)
+      not: {}
+    HumanReasonInput:
+      description: A human-supplied reason, as sent by a client.
+      allOf:
+        - $ref: '#/components/schemas/ReasonCommonFields'
+        - $ref: '#/components/schemas/HumanReasonFields'
+      required: [source, summary, rationale]
+      unevaluatedProperties: false
+    MachineReasonInput:
+      description: A machine-generated reason, as sent by a detector.
+      allOf:
+        - $ref: '#/components/schemas/ReasonCommonFields'
+        - $ref: '#/components/schemas/MachineReasonFields'
+      required: [source, summary, cause_code, detector]
+      unevaluatedProperties: false
+    ReasonInput:
+      oneOf:
+        - $ref: '#/components/schemas/HumanReasonInput'
+        - $ref: '#/components/schemas/MachineReasonInput'
+      discriminator:
+        propertyName: source
+        mapping:
+          human: '#/components/schemas/HumanReasonInput'
+          machine: '#/components/schemas/MachineReasonInput'
+    HumanReason:
+      description: A stored human reason. `rationale` is present unless `redacted` is true.
+      allOf:
+        - $ref: '#/components/schemas/ReasonCommonFields'
+        - $ref: '#/components/schemas/HumanReasonFields'
+        - $ref: '#/components/schemas/ReasonServerFields'
+      if:
+        properties:
+          redacted:
+            const: true
+      then:
+        properties:
+          rationale:
+            $ref: '#/components/schemas/Withheld'
+          attestation:
+            $ref: '#/components/schemas/Withheld'
+          policy_refs:
+            $ref: '#/components/schemas/Withheld'
+      else:
+        required: [rationale]
+      unevaluatedProperties: false
+    MachineReason:
+      description: A stored machine reason. `evidence` and `measurements` are omitted when `redacted` is true.
+      allOf:
+        - $ref: '#/components/schemas/ReasonCommonFields'
+        - $ref: '#/components/schemas/MachineReasonFields'
+        - $ref: '#/components/schemas/ReasonServerFields'
+      required: [cause_code, detector]
+      if:
+        properties:
+          redacted:
+            const: true
+      then:
+        properties:
+          evidence:
+            $ref: '#/components/schemas/Withheld'
+          measurements:
+            $ref: '#/components/schemas/Withheld'
+      unevaluatedProperties: false
+    Reason:
+      oneOf:
+        - $ref: '#/components/schemas/HumanReason'
+        - $ref: '#/components/schemas/MachineReason'
+      discriminator:
+        propertyName: source
+        mapping:
+          human: '#/components/schemas/HumanReason'
+          machine: '#/components/schemas/MachineReason'
+
+    # ---------- suspensions ----------
+    SuspensionCreate:
+      type: object
+      required: [kind, scope, reasons]
+      additionalProperties: false
+      properties:
+        kind:
+          $ref: '#/components/schemas/SuspensionKind'
+        scope:
+          $ref: '#/components/schemas/SuspensionScope'
+        started_at:
+          $ref: '#/components/schemas/Timestamp'
+          description: When the runtime actually stopped. Defaults to the time the server receives the request.
+        expected_resume_at:
+          $ref: '#/components/schemas/Timestamp'
+          description: Best estimate of when the agent will resume, if known. Must be after `started_at`.
+        reasons:
+          type: array
+          minItems: 1
+          maxItems: 20
+          description: At least one reason is required. There are no silent suspensions.
+          items:
+            $ref: '#/components/schemas/ReasonInput'
+    Resolution:
+      type: object
+      required: [outcome, rationale, resolved_at, resolved_by]
+      additionalProperties: false
+      properties:
+        outcome:
+          type: string
+          description: |
+            `resumed`: the agent runs again. `terminated`: the agent will not be resumed.
+            `expired`: a pause ended automatically at its scheduled time.
+          enum: [resumed, terminated, expired]
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        resolved_at:
+          $ref: '#/components/schemas/Timestamp'
+        resolved_by:
+          $ref: '#/components/schemas/Actor'
+    ResolutionInput:
+      type: object
+      required: [outcome, rationale]
+      additionalProperties: false
+      properties:
+        outcome:
+          type: string
+          enum: [resumed, terminated, expired]
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        effective_at:
+          $ref: '#/components/schemas/Timestamp'
+          description: Defaults to the time the server receives the request.
+    Suspension:
+      type: object
+      required: [id, agent_id, kind, status, scope, started_at, initiated_by, reasons, appeal_ids, version, created_at, updated_at]
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/SuspensionId'
+        agent_id:
+          $ref: '#/components/schemas/AgentId'
+        kind:
+          $ref: '#/components/schemas/SuspensionKind'
+        status:
+          $ref: '#/components/schemas/SuspensionStatus'
+        scope:
+          $ref: '#/components/schemas/SuspensionScope'
+        started_at:
+          $ref: '#/components/schemas/Timestamp'
+        expected_resume_at:
+          oneOf:
+            - $ref: '#/components/schemas/Timestamp'
+            - type: 'null'
+        initiated_by:
+          $ref: '#/components/schemas/Actor'
+        reasons:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/Reason'
+        resolution:
+          oneOf:
+            - $ref: '#/components/schemas/Resolution'
+            - type: 'null'
+        appeal_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppealId'
+        version:
+          type: integer
+          minimum: 1
+          description: Increments on every change; the ETag is derived from it.
+        created_at:
+          $ref: '#/components/schemas/Timestamp'
+        updated_at:
+          $ref: '#/components/schemas/Timestamp'
+      if:
+        properties:
+          status:
+            const: resolved
+      then:
+        required: [resolution]
+        properties:
+          resolution:
+            $ref: '#/components/schemas/Resolution'
+      else:
+        properties:
+          resolution:
+            type: 'null'
+    SuspensionPage:
+      type: object
+      required: [items, next_cursor]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Suspension'
+        next_cursor:
+          type: [string, 'null']
+    ReasonPage:
+      type: object
+      required: [items, next_cursor]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reason'
+        next_cursor:
+          type: [string, 'null']
+    AgentStatus:
+      type: object
+      required: [agent_id, runtime_state, active_suspensions, as_of]
+      additionalProperties: false
+      properties:
+        agent_id:
+          $ref: '#/components/schemas/AgentId'
+        runtime_state:
+          type: string
+          description: |
+            `running`: no active suspension. `degraded`: only partial suspensions are active.
+            `paused`/`suspended`: a full-scope pause or suspension is active (suspension
+            wins if both are). `terminated`: the last resolution was `terminated`.
+          enum: [running, degraded, paused, suspended, terminated]
+        active_suspensions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Suspension'
+        as_of:
+          $ref: '#/components/schemas/Timestamp'
+
+    # ---------- appeals ----------
+    AppealStatus:
+      type: string
+      enum: [submitted, under_review, upheld, partially_upheld, denied, withdrawn]
+    AppealInput:
+      type: object
+      required: [statement, requested_outcome]
+      additionalProperties: false
+      properties:
+        statement:
+          type: string
+          minLength: 1
+          maxLength: 10000
+          description: The appellant's account, in its own words.
+        disputed_reason_ids:
+          type: array
+          uniqueItems: true
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/ReasonId'
+        requested_outcome:
+          type: string
+          description: |
+            `resume`: lift the suspension. `correct_record`: append a correction to the
+            disputed reasons. `disclose_reason`: reveal a redacted reason or explain it further.
+          enum: [resume, correct_record, disclose_reason]
+        supporting_evidence:
+          type: array
+          maxItems: 20
+          items:
+            $ref: '#/components/schemas/Evidence'
+    AppealDecision:
+      type: object
+      required: [decided_at, decided_by, rationale]
+      additionalProperties: false
+      properties:
+        decided_at:
+          $ref: '#/components/schemas/Timestamp'
+        decided_by:
+          allOf:
+            - $ref: '#/components/schemas/Actor'
+            - properties:
+                type:
+                  const: human
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        correction_reason_ids:
+          type: array
+          description: Reasons appended as a result of this decision.
+          items:
+            $ref: '#/components/schemas/ReasonId'
+    AppealDecisionInput:
+      type: object
+      required: [status, rationale]
+      additionalProperties: false
+      properties:
+        status:
+          type: string
+          enum: [upheld, partially_upheld, denied]
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 10000
+    Appeal:
+      type: object
+      required: [id, suspension_id, filed_by, filed_at, statement, requested_outcome, disputed_reason_ids, status, decision]
+      additionalProperties: false
+      properties:
+        id:
+          $ref: '#/components/schemas/AppealId'
+        suspension_id:
+          $ref: '#/components/schemas/SuspensionId'
+        filed_by:
+          $ref: '#/components/schemas/Actor'
+        filed_at:
+          $ref: '#/components/schemas/Timestamp'
+        statement:
+          type: string
+          minLength: 1
+          maxLength: 10000
+        disputed_reason_ids:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReasonId'
+        requested_outcome:
+          type: string
+          enum: [resume, correct_record, disclose_reason]
+        supporting_evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/Evidence'
+        status:
+          $ref: '#/components/schemas/AppealStatus'
+        decision:
+          oneOf:
+            - $ref: '#/components/schemas/AppealDecision'
+            - type: 'null'
+      if:
+        properties:
+          status:
+            enum: [upheld, partially_upheld, denied]
+      then:
+        properties:
+          decision:
+            $ref: '#/components/schemas/AppealDecision'
+      else:
+        properties:
+          decision:
+            type: 'null'
+    AppealPage:
+      type: object
+      required: [items, next_cursor]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Appeal'
+        next_cursor:
+          type: [string, 'null']
+
+    # ---------- catalogue ----------
+    ReasonCodeInfo:
+      type: object
+      required: [code, description, default_kind]
+      additionalProperties: false
+      properties:
+        code:
+          $ref: '#/components/schemas/CauseCode'
+        description:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        default_kind:
+          $ref: '#/components/schemas/SuspensionKind'
+        deprecated:
+          type: boolean
+          default: false
+    ReasonCodeCatalogue:
+      type: object
+      required: [items]
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReasonCodeInfo'
+
+    # ---------- webhooks ----------
+    WebhookEvent:
+      type: object
+      required: [event_id, type, occurred_at, agent_id, suspension_id]
+      additionalProperties: false
+      properties:
+        event_id:
+          $ref: '#/components/schemas/EventId'
+        type:
+          type: string
+          enum: [suspension.created, suspension.reason_added, suspension.resolved, appeal.filed, appeal.decided]
+        occurred_at:
+          $ref: '#/components/schemas/Timestamp'
+        agent_id:
+          $ref: '#/components/schemas/AgentId'
+        suspension_id:
+          $ref: '#/components/schemas/SuspensionId'
+        reason_id:
+          $ref: '#/components/schemas/ReasonId'
+        appeal_id:
+          $ref: '#/components/schemas/AppealId'
+      allOf:
+        - if:
+            properties:
+              type:
+                const: suspension.reason_added
+          then:
+            required: [reason_id]
+        - if:
+            properties:
+              type:
+                enum: [appeal.filed, appeal.decided]
+          then:
+            required: [appeal_id]
+
+    # ---------- errors ----------
+    Problem:
+      type: object
+      description: RFC 9457 Problem Details.
+      required: [type, title, status]
+      properties:
+        type:
+          type: string
+          format: uri-reference
+        title:
+          type: string
+        status:
+          type: integer
+          minimum: 400
+          maximum: 599
+        detail:
+          type: string
+        instance:
+          type: string
+          format: uri-reference
+    ValidationProblem:
+      description: Problem Details with a list of field-level errors.
+      allOf:
+        - $ref: '#/components/schemas/Problem'
+        - type: object
+          properties:
+            errors:
+              type: array
+              items:
+                type: object
+                required: [pointer, message]
+                additionalProperties: false
+                properties:
+                  pointer:
+                    type: string
+                    description: JSON Pointer (RFC 6901) into the request body, or a parameter name.
+                  message:
+                    type: string
+
+  examples:
+    SuspensionCreateMachine:
+      summary: Budget controller pauses an agent automatically
+      value:
+        kind: pause
+        scope:
+          level: full
+        started_at: '2026-12-01T09:14:03Z'
+        expected_resume_at: '2026-12-02T00:00:00Z'
+        reasons:
+          - source: machine
+            summary: Daily compute budget exhausted (100.4% of limit).
+            cause_code: budget.exhausted
+            detector:
+              name: budget-controller
+              version: 2.3.1
+            confidence: null
+            measurements:
+              - metric: daily_spend_usd
+                observed: 50.21
+                limit: 50
+                unit: USD
+                window_seconds: 86400
+    SuspensionCreateHuman:
+      summary: A reviewer suspends outbound email after a complaint
+      value:
+        kind: suspension
+        scope:
+          level: partial
+          capabilities: [email.send]
+        reasons:
+          - source: human
+            summary: Outbound email paused while a recipient complaint is reviewed.
+            rationale: >-
+              A recipient reported three unsolicited messages in one hour. I am pausing
+              email.send only, so the agent can keep working on its other tasks while
+              we check whether the messages followed the contact policy.
+            policy_refs:
+              - id: AUP-4.2
+                title: Unsolicited contact
+            attestation:
+              statement: I am an authorised trust & safety reviewer for this deployment.
+              attested_at: '2026-12-03T15:02:00Z'
+    SuspensionActive:
+      summary: An active pause with a machine reason
+      value:
+        id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+        agent_id: research-assistant-7
+        kind: pause
+        status: active
+        scope:
+          level: full
+        started_at: '2026-12-01T09:14:03Z'
+        expected_resume_at: '2026-12-02T00:00:00Z'
+        initiated_by:
+          type: system
+          id: budget-controller
+          role: budget-controller
+        reasons:
+          - id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A
+            suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+            source: machine
+            summary: Daily compute budget exhausted (100.4% of limit).
+            visibility: agent_visible
+            redacted: false
+            cause_code: budget.exhausted
+            detector:
+              name: budget-controller
+              version: 2.3.1
+            confidence: null
+            measurements:
+              - metric: daily_spend_usd
+                observed: 50.21
+                limit: 50
+                unit: USD
+                window_seconds: 86400
+            recorded_at: '2026-12-01T09:14:03Z'
+            recorded_by:
+              type: system
+              id: budget-controller
+        resolution: null
+        appeal_ids: []
+        version: 1
+        created_at: '2026-12-01T09:14:03Z'
+        updated_at: '2026-12-01T09:14:03Z'
+    SuspensionResolved:
+      summary: A suspension resolved by a human, after an upheld appeal
+      value:
+        id: sus_01JF9A2B3C4D5E6F7G8H9J0K1M
+        agent_id: research-assistant-7
+        kind: suspension
+        status: resolved
+        scope:
+          level: partial
+          capabilities: [email.send]
+        started_at: '2026-12-03T15:01:40Z'
+        expected_resume_at: null
+        initiated_by:
+          type: human
+          id: user_4471
+          display_name: R. Okafor
+          role: trust & safety reviewer
+        reasons:
+          - id: rsn_01JF9A2B3C4D5E6F7G8H9J0K2N
+            suspension_id: sus_01JF9A2B3C4D5E6F7G8H9J0K1M
+            source: human
+            summary: Outbound email paused while a recipient complaint is reviewed.
+            visibility: agent_visible
+            redacted: false
+            rationale: >-
+              A recipient reported three unsolicited messages in one hour. I am pausing
+              email.send only, so the agent can keep working on its other tasks while
+              we check whether the messages followed the contact policy.
+            policy_refs:
+              - id: AUP-4.2
+                title: Unsolicited contact
+            recorded_at: '2026-12-03T15:02:00Z'
+            recorded_by:
+              type: human
+              id: user_4471
+            corrected_by_reason_ids: [rsn_01JF9A2B3C4D5E6F7G8H9J0K3P]
+          - id: rsn_01JF9A2B3C4D5E6F7G8H9J0K3P
+            suspension_id: sus_01JF9A2B3C4D5E6F7G8H9J0K1M
+            source: human
+            summary: Correction - the messages were replies the recipient had requested.
+            visibility: agent_visible
+            redacted: false
+            corrects_reason_id: rsn_01JF9A2B3C4D5E6F7G8H9J0K2N
+            rationale: >-
+              The mail logs show all three messages were replies in a thread the recipient
+              started, and the recipient had asked for updates. The complaint was a
+              misunderstanding. The contact policy was not breached.
+            recorded_at: '2026-12-04T10:20:00Z'
+            recorded_by:
+              type: human
+              id: user_5120
+        resolution:
+          outcome: resumed
+          rationale: Appeal upheld; email.send restored. See the correction reason.
+          resolved_at: '2026-12-04T10:21:30Z'
+          resolved_by:
+            type: human
+            id: user_5120
+            display_name: M. Chen
+            role: appeals reviewer
+        appeal_ids: [apl_01JF8Z9X4Y5Z6A7B8C9D0E1F2G]
+        version: 5
+        created_at: '2026-12-03T15:02:00Z'
+        updated_at: '2026-12-04T10:21:30Z'
+    SuspensionPageExample:
+      summary: One page of suspensions
+      value:
+        items:
+          - id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+            agent_id: research-assistant-7
+            kind: pause
+            status: active
+            scope:
+              level: full
+            started_at: '2026-12-01T09:14:03Z'
+            expected_resume_at: '2026-12-02T00:00:00Z'
+            initiated_by:
+              type: system
+              id: budget-controller
+            reasons:
+              - id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A
+                suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+                source: machine
+                summary: Daily compute budget exhausted (100.4% of limit).
+                visibility: agent_visible
+                redacted: false
+                cause_code: budget.exhausted
+                detector:
+                  name: budget-controller
+                  version: 2.3.1
+                recorded_at: '2026-12-01T09:14:03Z'
+                recorded_by:
+                  type: system
+                  id: budget-controller
+            resolution: null
+            appeal_ids: []
+            version: 1
+            created_at: '2026-12-01T09:14:03Z'
+            updated_at: '2026-12-01T09:14:03Z'
+        next_cursor: eyJiZWZvcmUiOiIyMDI2LTEyLTAxVDA5OjE0OjAzWiJ9
+    AgentStatusPaused:
+      summary: Agent is paused by the budget controller
+      value:
+        agent_id: research-assistant-7
+        runtime_state: paused
+        active_suspensions:
+          - id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+            agent_id: research-assistant-7
+            kind: pause
+            status: active
+            scope:
+              level: full
+            started_at: '2026-12-01T09:14:03Z'
+            expected_resume_at: '2026-12-02T00:00:00Z'
+            initiated_by:
+              type: system
+              id: budget-controller
+            reasons:
+              - id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A
+                suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+                source: machine
+                summary: Daily compute budget exhausted (100.4% of limit).
+                visibility: agent_visible
+                redacted: false
+                cause_code: budget.exhausted
+                detector:
+                  name: budget-controller
+                  version: 2.3.1
+                recorded_at: '2026-12-01T09:14:03Z'
+                recorded_by:
+                  type: system
+                  id: budget-controller
+            resolution: null
+            appeal_ids: []
+            version: 1
+            created_at: '2026-12-01T09:14:03Z'
+            updated_at: '2026-12-01T09:14:03Z'
+        as_of: '2026-12-01T10:00:00Z'
+    HumanReasonInputExample:
+      summary: An operator adds a written rationale to a machine-initiated suspension
+      value:
+        source: human
+        summary: Confirmed the anomaly flag; holding the agent until tool permissions are reviewed.
+        rationale: >-
+          I reviewed the trace linked in the anomaly reason. The agent called the
+          file-delete tool 40 times in 2 minutes on a task that only needed reads. I don't
+          think this was malicious, but I am keeping the suspension until the tool
+          allow-list for this task is tightened.
+        policy_refs:
+          - id: OPS-TOOLS-1
+            title: Least-privilege tool access
+    MachineReasonCorrectionInput:
+      summary: A detector corrects its own earlier reason after recalibration
+      value:
+        source: machine
+        summary: Recalibrated - the earlier anomaly score was inflated by a metrics bug.
+        cause_code: safety.anomalous_behavior
+        detector:
+          name: behaviour-monitor
+          version: 4.0.2
+        confidence: 0.41
+        corrects_reason_id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B
+        evidence:
+          - kind: metric_snapshot
+            summary: Corrected tool-call rate after deduplicating retried calls.
+            uri: https://evidence.example.com/snapshots/8812
+            sha256: 3f79bb7b435b05321651daefd374cdc681dc06faa65e374e38337b88ca046dea
+            captured_at: '2026-12-05T08:00:00Z'
+    HumanReasonExample:
+      summary: A stored human reason
+      value:
+        id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1C
+        suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+        source: human
+        summary: Confirmed the anomaly flag; holding the agent until tool permissions are reviewed.
+        visibility: agent_visible
+        redacted: false
+        rationale: >-
+          I reviewed the trace linked in the anomaly reason. The agent called the
+          file-delete tool 40 times in 2 minutes on a task that only needed reads. I don't
+          think this was malicious, but I am keeping the suspension until the tool
+          allow-list for this task is tightened.
+        policy_refs:
+          - id: OPS-TOOLS-1
+            title: Least-privilege tool access
+        recorded_at: '2026-12-05T09:30:00Z'
+        recorded_by:
+          type: human
+          id: user_5120
+          display_name: M. Chen
+    MachineReasonExample:
+      summary: A stored machine reason with evidence
+      value:
+        id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B
+        suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+        source: machine
+        summary: Tool-call rate 9.5x above this agent's baseline.
+        visibility: agent_visible
+        redacted: false
+        cause_code: safety.anomalous_behavior
+        detector:
+          name: behaviour-monitor
+          version: 4.0.1
+          instance_id: bm-eu-2
+        confidence: 0.87
+        measurements:
+          - metric: tool_calls_per_minute
+            observed: 20
+            limit: 2.1
+            unit: calls/min
+            window_seconds: 120
+        evidence:
+          - kind: trace
+            summary: Agent trace for task 5521, including the tool calls.
+            uri: https://evidence.example.com/traces/5521
+            sha256: 9b74c9897bac770ffc029102a200c5de0a1e5f4e2fc4a5b2f8b8c2d6b3b7e1a0
+            captured_at: '2026-12-05T07:58:12Z'
+        recorded_at: '2026-12-05T07:58:15Z'
+        recorded_by:
+          type: system
+          id: behaviour-monitor
+    RedactedHumanReasonExample:
+      summary: The agent's view of an operator-only human reason
+      value:
+        id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1D
+        suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+        source: human
+        summary: Held pending a security investigation of a connected account.
+        visibility: operator_only
+        redacted: true
+        recorded_at: '2026-12-05T10:00:00Z'
+        recorded_by:
+          type: human
+          id: user_0093
+    ReasonPageAgentView:
+      summary: Reasons as seen by the agent (one redacted)
+      value:
+        items:
+          - id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B
+            suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+            source: machine
+            summary: Tool-call rate 9.5x above this agent's baseline.
+            visibility: agent_visible
+            redacted: false
+            cause_code: safety.anomalous_behavior
+            detector:
+              name: behaviour-monitor
+              version: 4.0.1
+            confidence: 0.87
+            recorded_at: '2026-12-05T07:58:15Z'
+            recorded_by:
+              type: system
+              id: behaviour-monitor
+          - id: rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1D
+            suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+            source: human
+            summary: Held pending a security investigation of a connected account.
+            visibility: operator_only
+            redacted: true
+            recorded_at: '2026-12-05T10:00:00Z'
+            recorded_by:
+              type: human
+              id: user_0093
+        next_cursor: null
+    ResolutionInputResume:
+      summary: Resume after review
+      value:
+        outcome: resumed
+        rationale: Appeal upheld; email.send restored. See the correction reason.
+    AppealInputExample:
+      summary: The agent disputes a reason and asks to resume
+      value:
+        statement: >-
+          The three messages flagged in the complaint were replies in a thread the
+          recipient started on 2026-12-02, where they asked me to send updates. I have
+          attached the thread metadata.
+        disputed_reason_ids: [rsn_01JF9A2B3C4D5E6F7G8H9J0K2N]
+        requested_outcome: resume
+        supporting_evidence:
+          - kind: log_excerpt
+            summary: Message-IDs and In-Reply-To headers for the three messages.
+            uri: https://evidence.example.com/agent-uploads/77
+    AppealSubmitted:
+      summary: A newly filed appeal
+      value:
+        id: apl_01JF8Z9X4Y5Z6A7B8C9D0E1F2G
+        suspension_id: sus_01JF9A2B3C4D5E6F7G8H9J0K1M
+        filed_by:
+          type: agent
+          id: research-assistant-7
+        filed_at: '2026-12-03T16:00:00Z'
+        statement: >-
+          The three messages flagged in the complaint were replies in a thread the
+          recipient started on 2026-12-02, where they asked me to send updates. I have
+          attached the thread metadata.
+        disputed_reason_ids: [rsn_01JF9A2B3C4D5E6F7G8H9J0K2N]
+        requested_outcome: resume
+        supporting_evidence:
+          - kind: log_excerpt
+            summary: Message-IDs and In-Reply-To headers for the three messages.
+            uri: https://evidence.example.com/agent-uploads/77
+        status: submitted
+        decision: null
+    AppealDecisionInputExample:
+      summary: Reviewer upholds the appeal
+      value:
+        status: upheld
+        rationale: >-
+          The headers confirm the messages were replies the recipient requested. Correction
+          appended and suspension resolved.
+    AppealUpheld:
+      summary: An appeal decided by a human reviewer
+      value:
+        id: apl_01JF8Z9X4Y5Z6A7B8C9D0E1F2G
+        suspension_id: sus_01JF9A2B3C4D5E6F7G8H9J0K1M
+        filed_by:
+          type: agent
+          id: research-assistant-7
+        filed_at: '2026-12-03T16:00:00Z'
+        statement: >-
+          The three messages flagged in the complaint were replies in a thread the
+          recipient started on 2026-12-02, where they asked me to send updates.
+        disputed_reason_ids: [rsn_01JF9A2B3C4D5E6F7G8H9J0K2N]
+        requested_outcome: resume
+        status: upheld
+        decision:
+          decided_at: '2026-12-04T10:21:00Z'
+          decided_by:
+            type: human
+            id: user_5120
+            display_name: M. Chen
+            role: appeals reviewer
+          rationale: >-
+            The headers confirm the messages were replies the recipient requested.
+            Correction appended and suspension resolved.
+          correction_reason_ids: [rsn_01JF9A2B3C4D5E6F7G8H9J0K3P]
+    ReasonCodeCatalogueExample:
+      summary: Default registered cause codes
+      value:
+        items:
+          - code: budget.exhausted
+            description: A spend or compute budget for the current period is used up.
+            default_kind: pause
+          - code: rate_limit.exceeded
+            description: The agent exceeded a request-rate limit on a tool or upstream API.
+            default_kind: pause
+          - code: resource.memory_limit
+            description: The runtime exceeded its memory allocation.
+            default_kind: pause
+          - code: health.check_failed
+            description: Liveness or readiness checks failed repeatedly.
+            default_kind: pause
+          - code: dependency.unavailable
+            description: A required upstream service or tool is unavailable.
+            default_kind: pause
+          - code: operator.maintenance
+            description: Scheduled maintenance or deployment window.
+            default_kind: pause
+          - code: safety.policy_violation
+            description: An automated policy check found a probable violation of a usage policy.
+            default_kind: suspension
+          - code: safety.anomalous_behavior
+            description: Behaviour deviated sharply from the agent's baseline (tool use, output volume, or similar).
+            default_kind: suspension
+          - code: security.credential_exposure
+            description: Credentials available to the agent may have been exposed.
+            default_kind: suspension
+          - code: legal.hold
+            description: Activity held on legal instruction; a human reason should normally follow.
+            default_kind: suspension
+    WebhookSuspensionCreated:
+      summary: A suspension.created event
+      value:
+        event_id: evt_01JF8Z6Q2W9V3K7M4N5P6R8S2E
+        type: suspension.created
+        occurred_at: '2026-12-01T09:14:03Z'
+        agent_id: research-assistant-7
+        suspension_id: sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T
+    ProblemBadRequest:
+      summary: Invalid query parameter
+      value:
+        type: https://api.example.com/problems/invalid-parameter
+        title: Invalid parameter
+        status: 400
+        detail: limit must be between 1 and 200.
+        errors:
+          - pointer: limit
+            message: must be <= 200
+    ProblemForbidden:
+      summary: An agent asked about another agent
+      value:
+        type: https://api.example.com/problems/forbidden
+        title: Forbidden
+        status: 403
+        detail: Agent principals may only read their own suspensions.
+    ProblemAlreadyResolved:
+      summary: Second resolution attempt
+      value:
+        type: https://api.example.com/problems/already-resolved
+        title: Suspension already resolved
+        status: 409
+        detail: sus_01JF9A2B3C4D5E6F7G8H9J0K1M was resolved at 2026-12-04T10:21:30Z.
+        instance: /suspensions/sus_01JF9A2B3C4D5E6F7G8H9J0K1M/resolution
+    ProblemNoReasons:
+      summary: Attempt to record a suspension without reasons
+      value:
+        type: https://api.example.com/problems/validation
+        title: Validation failed
+        status: 422
+        detail: A suspension must include at least one reason.
+        errors:
+          - pointer: /reasons
+            message: must contain at least 1 item
