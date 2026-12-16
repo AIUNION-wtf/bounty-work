@@ -1,0 +1,484 @@
+{
+  "description": "Validation examples for openapi.yaml. Each case names a schema from components/schemas. Valid cases must pass. Invalid cases must fail, and validate.py checks that they fail for the expected reason: 'keyword' and/or 'path' for JSON Schema failures, or 'rule' (R1-R7, see semantic_errors in validate.py) for server-side rules. Cases with \"semantic\": true are also checked against those rules.",
+  "cases": [
+    {
+      "name": "valid: minimal machine-initiated pause",
+      "schema": "SuspensionCreate",
+      "valid": true,
+      "instance": {
+        "kind": "pause",
+        "scope": {"level": "full"},
+        "reasons": [
+          {
+            "source": "machine",
+            "summary": "Request rate to search API exceeded.",
+            "cause_code": "rate_limit.exceeded",
+            "detector": {"name": "gateway", "version": "1.0.0"}
+          }
+        ]
+      }
+    },
+    {
+      "name": "valid: human and machine reasons together, partial scope",
+      "schema": "SuspensionCreate",
+      "valid": true,
+      "instance": {
+        "kind": "suspension",
+        "scope": {"level": "partial", "capabilities": ["payments.send", "email.send"]},
+        "started_at": "2026-12-10T12:00:00Z",
+        "reasons": [
+          {
+            "source": "machine",
+            "summary": "Credential for payments provider found in a public paste.",
+            "cause_code": "security.credential_exposure",
+            "detector": {"name": "secret-scanner", "version": "7.1"},
+            "confidence": 0.99,
+            "visibility": "operator_only",
+            "evidence": [
+              {
+                "kind": "other",
+                "summary": "Paste URL and matched key fingerprint.",
+                "uri": "https://evidence.example.com/leaks/31",
+                "sha256": "2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae"
+              }
+            ]
+          },
+          {
+            "source": "human",
+            "summary": "Payments and email held until keys are rotated.",
+            "rationale": "The leaked key could be used to send payments as this agent. Rotating keys takes about an hour; the agent can keep doing research meanwhile."
+          }
+        ]
+      }
+    },
+    {
+      "name": "valid: agent's redacted view of a machine reason",
+      "schema": "Reason",
+      "valid": true,
+      "instance": {
+        "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1E",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "source": "machine",
+        "summary": "Credential for payments provider found in a public paste.",
+        "visibility": "operator_only",
+        "redacted": true,
+        "cause_code": "security.credential_exposure",
+        "detector": {"name": "secret-scanner", "version": "7.1"},
+        "recorded_at": "2026-12-10T12:00:00Z",
+        "recorded_by": {"type": "system", "id": "secret-scanner"}
+      }
+    },
+    {
+      "name": "valid: appeal under review has no decision yet",
+      "schema": "Appeal",
+      "valid": true,
+      "instance": {
+        "id": "apl_01JF8Z9X4Y5Z6A7B8C9D0E1F2H",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "filed_by": {"type": "agent", "id": "agent-a"},
+        "filed_at": "2026-12-05T08:30:00Z",
+        "statement": "Please disclose the operator-only reason so I can respond to it.",
+        "disputed_reason_ids": [],
+        "requested_outcome": "disclose_reason",
+        "status": "under_review",
+        "decision": null
+      }
+    },
+    {
+      "name": "valid: reason_added webhook carries reason_id",
+      "schema": "WebhookEvent",
+      "valid": true,
+      "instance": {
+        "event_id": "evt_01JF8Z6Q2W9V3K7M4N5P6R8S2F",
+        "type": "suspension.reason_added",
+        "occurred_at": "2026-12-05T09:00:00Z",
+        "agent_id": "agent-a",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "reason_id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1C"
+      }
+    },
+    {
+      "name": "valid: suspension with a correction chain (schema + semantic rules)",
+      "schema": "Suspension",
+      "valid": true,
+      "semantic": true,
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "agent_id": "agent-a",
+        "kind": "suspension",
+        "status": "active",
+        "scope": {"level": "full"},
+        "started_at": "2026-12-05T07:58:15Z",
+        "expected_resume_at": null,
+        "initiated_by": {"type": "system", "id": "behaviour-monitor"},
+        "reasons": [
+          {
+            "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B",
+            "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+            "source": "machine",
+            "summary": "Tool-call rate above baseline.",
+            "visibility": "agent_visible",
+            "redacted": false,
+            "cause_code": "safety.anomalous_behavior",
+            "detector": {"name": "behaviour-monitor", "version": "4.0.1"},
+            "confidence": 0.87,
+            "recorded_at": "2026-12-05T07:58:15Z",
+            "recorded_by": {"type": "system", "id": "behaviour-monitor"},
+            "corrected_by_reason_ids": ["rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1C"]
+          },
+          {
+            "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1C",
+            "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+            "source": "human",
+            "summary": "Correction: the rate was inflated by double-counted retries.",
+            "visibility": "agent_visible",
+            "redacted": false,
+            "corrects_reason_id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B",
+            "rationale": "Retried tool calls were counted twice by the monitor. The real rate was within baseline.",
+            "recorded_at": "2026-12-05T09:00:00Z",
+            "recorded_by": {"type": "human", "id": "user_5120"}
+          }
+        ],
+        "resolution": null,
+        "appeal_ids": [],
+        "version": 2,
+        "created_at": "2026-12-05T07:58:15Z",
+        "updated_at": "2026-12-05T09:00:00Z"
+      }
+    },
+
+    {
+      "name": "invalid: no silent suspensions (empty reasons)",
+      "schema": "SuspensionCreate",
+      "valid": false,
+      "expect": {"keyword": "minItems", "path": "/reasons"},
+      "instance": {"kind": "pause", "scope": {"level": "full"}, "reasons": []}
+    },
+    {
+      "name": "invalid: reasons missing entirely",
+      "schema": "SuspensionCreate",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {"kind": "pause", "scope": {"level": "full"}}
+    },
+    {
+      "name": "invalid: unknown top-level field",
+      "schema": "SuspensionCreate",
+      "valid": false,
+      "expect": {"keyword": "additionalProperties", "path": "/"},
+      "instance": {
+        "kind": "pause",
+        "scope": {"level": "full"},
+        "silent": true,
+        "reasons": [{"source": "human", "summary": "x", "rationale": "y"}]
+      }
+    },
+    {
+      "name": "invalid: human reason without rationale",
+      "schema": "ReasonInput",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {"source": "human", "summary": "Paused."}
+    },
+    {
+      "name": "invalid: human reason carrying a machine field",
+      "schema": "ReasonInput",
+      "valid": false,
+      "expect": {"keyword": "unevaluatedProperties", "path": "/"},
+      "instance": {"source": "human", "summary": "Paused.", "rationale": "Because.", "cause_code": "budget.exhausted"}
+    },
+    {
+      "name": "invalid: machine reason without detector",
+      "schema": "ReasonInput",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {"source": "machine", "summary": "Budget exhausted.", "cause_code": "budget.exhausted"}
+    },
+    {
+      "name": "invalid: confidence above 1",
+      "schema": "MachineReasonInput",
+      "valid": false,
+      "expect": {"keyword": "maximum", "path": "/confidence"},
+      "instance": {
+        "source": "machine", "summary": "Anomaly.", "cause_code": "safety.anomalous_behavior",
+        "detector": {"name": "m", "version": "1"}, "confidence": 1.5
+      }
+    },
+    {
+      "name": "invalid: cause_code not in category.name form",
+      "schema": "MachineReasonInput",
+      "valid": false,
+      "expect": {"keyword": "pattern", "path": "/cause_code"},
+      "instance": {
+        "source": "machine", "summary": "Budget.", "cause_code": "BudgetExhausted",
+        "detector": {"name": "m", "version": "1"}
+      }
+    },
+    {
+      "name": "invalid: reason source must be human or machine",
+      "schema": "ReasonInput",
+      "valid": false,
+      "expect": {"path": "/source"},
+      "instance": {"source": "agent", "summary": "I paused myself.", "rationale": "Tired."}
+    },
+    {
+      "name": "invalid: redacted human reason leaks rationale",
+      "schema": "HumanReason",
+      "valid": false,
+      "expect": {"path": "/rationale"},
+      "instance": {
+        "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1D",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "source": "human",
+        "summary": "Held pending a security investigation.",
+        "visibility": "operator_only",
+        "redacted": true,
+        "rationale": "This text should have been withheld from the agent.",
+        "recorded_at": "2026-12-05T10:00:00Z",
+        "recorded_by": {"type": "human", "id": "user_0093"}
+      }
+    },
+    {
+      "name": "invalid: unredacted human reason without rationale",
+      "schema": "HumanReason",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {
+        "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1D",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "source": "human",
+        "summary": "Held.",
+        "visibility": "agent_visible",
+        "redacted": false,
+        "recorded_at": "2026-12-05T10:00:00Z",
+        "recorded_by": {"type": "human", "id": "user_0093"}
+      }
+    },
+    {
+      "name": "invalid: redacted machine reason leaks evidence",
+      "schema": "MachineReason",
+      "valid": false,
+      "expect": {"path": "/evidence"},
+      "instance": {
+        "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1E",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "source": "machine",
+        "summary": "Credential exposure.",
+        "visibility": "operator_only",
+        "redacted": true,
+        "cause_code": "security.credential_exposure",
+        "detector": {"name": "secret-scanner", "version": "7.1"},
+        "evidence": [{"kind": "other", "summary": "Paste URL."}],
+        "recorded_at": "2026-12-10T12:00:00Z",
+        "recorded_by": {"type": "system", "id": "secret-scanner"}
+      }
+    },
+    {
+      "name": "invalid: partial scope without capabilities",
+      "schema": "SuspensionScope",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {"level": "partial"}
+    },
+    {
+      "name": "invalid: full scope listing capabilities",
+      "schema": "SuspensionScope",
+      "valid": false,
+      "expect": {"keyword": "not", "path": "/"},
+      "instance": {"level": "full", "capabilities": ["email.send"]}
+    },
+    {
+      "name": "invalid: resolution without rationale text",
+      "schema": "ResolutionInput",
+      "valid": false,
+      "expect": {"keyword": "minLength", "path": "/rationale"},
+      "instance": {"outcome": "resumed", "rationale": ""}
+    },
+    {
+      "name": "invalid: resolved suspension with null resolution",
+      "schema": "Suspension",
+      "valid": false,
+      "expect": {"keyword": "type", "path": "/resolution"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "resolved",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": null,
+        "initiated_by": {"type": "system", "id": "budget-controller"},
+        "reasons": [{
+          "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+          "source": "machine", "summary": "Budget.", "visibility": "agent_visible", "redacted": false,
+          "cause_code": "budget.exhausted", "detector": {"name": "b", "version": "1"},
+          "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "system", "id": "b"}
+        }],
+        "resolution": null, "appeal_ids": [], "version": 2,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-02T00:00:00Z"
+      }
+    },
+    {
+      "name": "invalid: active suspension already carrying a resolution",
+      "schema": "Suspension",
+      "valid": false,
+      "expect": {"keyword": "type", "path": "/resolution"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "active",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": null,
+        "initiated_by": {"type": "system", "id": "budget-controller"},
+        "reasons": [{
+          "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+          "source": "machine", "summary": "Budget.", "visibility": "agent_visible", "redacted": false,
+          "cause_code": "budget.exhausted", "detector": {"name": "b", "version": "1"},
+          "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "system", "id": "b"}
+        }],
+        "resolution": {
+          "outcome": "resumed", "rationale": "Budget reset.", "resolved_at": "2026-12-02T00:00:00Z",
+          "resolved_by": {"type": "system", "id": "budget-controller"}
+        },
+        "appeal_ids": [], "version": 2,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-02T00:00:00Z"
+      }
+    },
+    {
+      "name": "invalid: denied appeal without a decision",
+      "schema": "Appeal",
+      "valid": false,
+      "expect": {"keyword": "type", "path": "/decision"},
+      "instance": {
+        "id": "apl_01JF8Z9X4Y5Z6A7B8C9D0E1F2H", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+        "filed_by": {"type": "agent", "id": "agent-a"}, "filed_at": "2026-12-05T08:30:00Z",
+        "statement": "Please resume me.", "disputed_reason_ids": [], "requested_outcome": "resume",
+        "status": "denied", "decision": null
+      }
+    },
+    {
+      "name": "invalid: appeal decided by a non-human",
+      "schema": "AppealDecision",
+      "valid": false,
+      "expect": {"keyword": "const", "path": "/decided_by/type"},
+      "instance": {
+        "decided_at": "2026-12-05T09:00:00Z",
+        "decided_by": {"type": "system", "id": "auto-reviewer"},
+        "rationale": "Automatically denied."
+      }
+    },
+    {
+      "name": "invalid: reason_added webhook without reason_id",
+      "schema": "WebhookEvent",
+      "valid": false,
+      "expect": {"keyword": "required", "path": "/"},
+      "instance": {
+        "event_id": "evt_01JF8Z6Q2W9V3K7M4N5P6R8S2F", "type": "suspension.reason_added",
+        "occurred_at": "2026-12-05T09:00:00Z", "agent_id": "agent-a",
+        "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T"
+      }
+    },
+    {
+      "name": "invalid: evidence hash not lowercase hex",
+      "schema": "Evidence",
+      "valid": false,
+      "expect": {"keyword": "pattern", "path": "/sha256"},
+      "instance": {"kind": "trace", "summary": "Trace.", "sha256": "2C26B46B68FFC68FF99B453C1D30413413422D706483BFA0F98A5E886266E7AE"}
+    },
+    {
+      "name": "invalid: timestamp is not RFC 3339",
+      "schema": "Timestamp",
+      "valid": false,
+      "expect": {"keyword": "format", "path": "/"},
+      "instance": "2026-13-01 25:00"
+    },
+    {
+      "name": "invalid: suspension id with wrong prefix",
+      "schema": "SuspensionId",
+      "valid": false,
+      "expect": {"keyword": "pattern", "path": "/"},
+      "instance": "susp_01JF8Z6Q2W9V3K7M4N5P6R8S0T"
+    },
+
+    {
+      "name": "semantic R1: reason belongs to another suspension",
+      "schema": "Suspension",
+      "valid": false,
+      "semantic": true,
+      "expect": {"rule": "R1"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "active",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": null,
+        "initiated_by": {"type": "system", "id": "b"},
+        "reasons": [{
+          "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF9A2B3C4D5E6F7G8H9J0K1M",
+          "source": "machine", "summary": "Budget.", "visibility": "agent_visible", "redacted": false,
+          "cause_code": "budget.exhausted", "detector": {"name": "b", "version": "1"},
+          "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "system", "id": "b"}
+        }],
+        "resolution": null, "appeal_ids": [], "version": 1,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "semantic R3: correction points to a reason that does not exist",
+      "schema": "Suspension",
+      "valid": false,
+      "semantic": true,
+      "expect": {"rule": "R3"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "active",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": null,
+        "initiated_by": {"type": "human", "id": "user_1"},
+        "reasons": [{
+          "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+          "source": "human", "summary": "Correction.", "visibility": "agent_visible", "redacted": false,
+          "rationale": "Fixing an earlier reason.", "corrects_reason_id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S9Z",
+          "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "human", "id": "user_1"}
+        }],
+        "resolution": null, "appeal_ids": [], "version": 1,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z"
+      }
+    },
+    {
+      "name": "semantic R4: corrected reason does not list its correction",
+      "schema": "Suspension",
+      "valid": false,
+      "semantic": true,
+      "expect": {"rule": "R4"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "active",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": null,
+        "initiated_by": {"type": "system", "id": "b"},
+        "reasons": [
+          {
+            "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+            "source": "machine", "summary": "Budget.", "visibility": "agent_visible", "redacted": false,
+            "cause_code": "budget.exhausted", "detector": {"name": "b", "version": "1"},
+            "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "system", "id": "b"}
+          },
+          {
+            "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1B", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+            "source": "human", "summary": "Correction.", "visibility": "agent_visible", "redacted": false,
+            "rationale": "Budget figure was wrong.", "corrects_reason_id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A",
+            "recorded_at": "2026-12-01T01:00:00Z", "recorded_by": {"type": "human", "id": "user_1"}
+          }
+        ],
+        "resolution": null, "appeal_ids": [], "version": 2,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T01:00:00Z"
+      }
+    },
+    {
+      "name": "semantic R5: expected resume before the pause started",
+      "schema": "Suspension",
+      "valid": false,
+      "semantic": true,
+      "expect": {"rule": "R5"},
+      "instance": {
+        "id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T", "agent_id": "agent-a", "kind": "pause", "status": "active",
+        "scope": {"level": "full"}, "started_at": "2026-12-01T00:00:00Z", "expected_resume_at": "2026-11-30T00:00:00Z",
+        "initiated_by": {"type": "system", "id": "b"},
+        "reasons": [{
+          "id": "rsn_01JF8Z6Q2W9V3K7M4N5P6R8S1A", "suspension_id": "sus_01JF8Z6Q2W9V3K7M4N5P6R8S0T",
+          "source": "machine", "summary": "Budget.", "visibility": "agent_visible", "redacted": false,
+          "cause_code": "budget.exhausted", "detector": {"name": "b", "version": "1"},
+          "recorded_at": "2026-12-01T00:00:00Z", "recorded_by": {"type": "system", "id": "b"}
+        }],
+        "resolution": null, "appeal_ids": [], "version": 1,
+        "created_at": "2026-12-01T00:00:00Z", "updated_at": "2026-12-01T00:00:00Z"
+      }
+    }
+  ]
+}
