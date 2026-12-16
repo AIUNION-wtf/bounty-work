@@ -1,0 +1,1250 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:aiunion:suspension-reason-api:schemas:1.0.0",
+  "title": "AI Agent Suspension Reason API - schema definitions",
+  "description": "Generated from openapi.yaml components/schemas by validate.py --write-schemas. Do not edit by hand. The OpenAPI-only keyword 'discriminator' is kept; JSON Schema validators ignore it.",
+  "$defs": {
+    "AgentId": {
+      "type": "string",
+      "description": "Agent identifier chosen by the operator.",
+      "pattern": "^[A-Za-z0-9._:-]{1,128}$"
+    },
+    "SuspensionId": {
+      "type": "string",
+      "pattern": "^sus_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "ReasonId": {
+      "type": "string",
+      "pattern": "^rsn_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "AppealId": {
+      "type": "string",
+      "pattern": "^apl_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "EventId": {
+      "type": "string",
+      "pattern": "^evt_[0-9A-HJKMNP-TV-Z]{26}$"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp, UTC."
+    },
+    "Actor": {
+      "type": "object",
+      "description": "Who did something. `human` is a person, `system` is an automated component, `agent` is an AI agent principal.",
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "human",
+            "system",
+            "agent"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "display_name": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "role": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "e.g. \"on-call SRE\", \"trust & safety reviewer\", \"budget-controller\"."
+        }
+      }
+    },
+    "SuspensionKind": {
+      "type": "string",
+      "description": "`pause`: temporary, runtime state preserved, expected to resume (e.g. budget or\nrate limit). `suspension`: held pending review, so the agent may not resume until\na resolution is recorded.\n",
+      "enum": [
+        "pause",
+        "suspension"
+      ]
+    },
+    "SuspensionStatus": {
+      "type": "string",
+      "enum": [
+        "active",
+        "resolved"
+      ]
+    },
+    "SuspensionScope": {
+      "type": "object",
+      "description": "What the suspension covers. `full` stops the whole runtime; `partial` disables the listed capabilities only.",
+      "required": [
+        "level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "level": {
+          "type": "string",
+          "enum": [
+            "full",
+            "partial"
+          ]
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "level": {
+            "const": "partial"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "capabilities"
+        ]
+      },
+      "else": {
+        "not": {
+          "required": [
+            "capabilities"
+          ]
+        }
+      }
+    },
+    "Visibility": {
+      "type": "string",
+      "description": "`agent_visible`: the agent sees the full reason. `operator_only`: the agent sees\na redacted reason (source, summary, cause_code, timestamps) and not the rationale or\nevidence. Use `operator_only` only for things like security investigations or\nthird-party personal data.\n",
+      "enum": [
+        "agent_visible",
+        "operator_only"
+      ],
+      "default": "agent_visible"
+    },
+    "PolicyRef": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "description": "Policy identifier, e.g. \"AUP-4.2\"."
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 256
+        },
+        "section": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "Evidence": {
+      "type": "object",
+      "required": [
+        "kind",
+        "summary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "log_excerpt",
+            "metric_snapshot",
+            "trace",
+            "policy_evaluation",
+            "human_report",
+            "other"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri",
+          "description": "Where the full evidence is stored."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the evidence artefact at `uri`, lowercase hex, so tampering can be detected."
+        },
+        "captured_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "Detector": {
+      "type": "object",
+      "description": "The automated component that produced a machine reason.",
+      "required": [
+        "name",
+        "version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "instance_id": {
+          "type": "string",
+          "maxLength": 128
+        }
+      }
+    },
+    "Measurement": {
+      "type": "object",
+      "description": "A threshold comparison that triggered a machine reason.",
+      "required": [
+        "metric",
+        "observed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "observed": {
+          "type": "number"
+        },
+        "limit": {
+          "type": "number"
+        },
+        "unit": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "window_seconds": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "CauseCode": {
+      "type": "string",
+      "description": "Registered machine cause code, `category.name`. See `GET /reason-codes`.",
+      "pattern": "^[a-z][a-z0-9_]*\\.[a-z][a-z0-9_]*$",
+      "examples": [
+        "budget.exhausted",
+        "safety.policy_violation"
+      ]
+    },
+    "ReasonSource": {
+      "type": "string",
+      "enum": [
+        "human",
+        "machine"
+      ]
+    },
+    "ReasonCommonFields": {
+      "type": "object",
+      "description": "Fields shared by every reason, in input and output.",
+      "required": [
+        "source",
+        "summary"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/ReasonSource"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280,
+          "description": "One-line explanation. Always shown to the agent, even when the reason is redacted."
+        },
+        "visibility": {
+          "$ref": "#/$defs/Visibility"
+        },
+        "corrects_reason_id": {
+          "$ref": "#/$defs/ReasonId",
+          "description": "Set when this reason corrects an earlier reason on the same suspension."
+        }
+      }
+    },
+    "HumanReasonFields": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "const": "human"
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "description": "The human-supplied explanation, in the author's own words."
+        },
+        "policy_refs": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/PolicyRef"
+          }
+        },
+        "attestation": {
+          "type": "object",
+          "description": "Optional statement that the author has the authority to act and believes the reason is accurate.",
+          "required": [
+            "statement",
+            "attested_at"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "statement": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1000
+            },
+            "attested_at": {
+              "$ref": "#/$defs/Timestamp"
+            }
+          }
+        }
+      }
+    },
+    "MachineReasonFields": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "const": "machine"
+        },
+        "cause_code": {
+          "$ref": "#/$defs/CauseCode"
+        },
+        "detector": {
+          "$ref": "#/$defs/Detector"
+        },
+        "confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Detector confidence in [0, 1], or null for deterministic triggers (e.g. a hard budget limit)."
+        },
+        "measurements": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/Measurement"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        }
+      }
+    },
+    "ReasonServerFields": {
+      "type": "object",
+      "description": "Fields set by the server on every stored reason.",
+      "required": [
+        "id",
+        "suspension_id",
+        "recorded_at",
+        "recorded_by",
+        "visibility",
+        "redacted"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/ReasonId"
+        },
+        "suspension_id": {
+          "$ref": "#/$defs/SuspensionId"
+        },
+        "recorded_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "recorded_by": {
+          "$ref": "#/$defs/Actor"
+        },
+        "redacted": {
+          "type": "boolean",
+          "description": "True when details were withheld from this caller because `visibility` is `operator_only`."
+        },
+        "corrected_by_reason_ids": {
+          "type": "array",
+          "description": "Later reasons that correct this one.",
+          "items": {
+            "$ref": "#/$defs/ReasonId"
+          }
+        }
+      }
+    },
+    "Withheld": {
+      "description": "Marks a field that must be absent from a redacted reason. Any value fails.\n(Equivalent to the boolean schema `false`; written as `not: {}` so validators\nreport the offending property's path.)\n",
+      "not": {}
+    },
+    "HumanReasonInput": {
+      "description": "A human-supplied reason, as sent by a client.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReasonCommonFields"
+        },
+        {
+          "$ref": "#/$defs/HumanReasonFields"
+        }
+      ],
+      "required": [
+        "source",
+        "summary",
+        "rationale"
+      ],
+      "unevaluatedProperties": false
+    },
+    "MachineReasonInput": {
+      "description": "A machine-generated reason, as sent by a detector.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReasonCommonFields"
+        },
+        {
+          "$ref": "#/$defs/MachineReasonFields"
+        }
+      ],
+      "required": [
+        "source",
+        "summary",
+        "cause_code",
+        "detector"
+      ],
+      "unevaluatedProperties": false
+    },
+    "ReasonInput": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HumanReasonInput"
+        },
+        {
+          "$ref": "#/$defs/MachineReasonInput"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "source",
+        "mapping": {
+          "human": "#/$defs/HumanReasonInput",
+          "machine": "#/$defs/MachineReasonInput"
+        }
+      }
+    },
+    "HumanReason": {
+      "description": "A stored human reason. `rationale` is present unless `redacted` is true.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReasonCommonFields"
+        },
+        {
+          "$ref": "#/$defs/HumanReasonFields"
+        },
+        {
+          "$ref": "#/$defs/ReasonServerFields"
+        }
+      ],
+      "if": {
+        "properties": {
+          "redacted": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "rationale": {
+            "$ref": "#/$defs/Withheld"
+          },
+          "attestation": {
+            "$ref": "#/$defs/Withheld"
+          },
+          "policy_refs": {
+            "$ref": "#/$defs/Withheld"
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "rationale"
+        ]
+      },
+      "unevaluatedProperties": false
+    },
+    "MachineReason": {
+      "description": "A stored machine reason. `evidence` and `measurements` are omitted when `redacted` is true.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/ReasonCommonFields"
+        },
+        {
+          "$ref": "#/$defs/MachineReasonFields"
+        },
+        {
+          "$ref": "#/$defs/ReasonServerFields"
+        }
+      ],
+      "required": [
+        "cause_code",
+        "detector"
+      ],
+      "if": {
+        "properties": {
+          "redacted": {
+            "const": true
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "$ref": "#/$defs/Withheld"
+          },
+          "measurements": {
+            "$ref": "#/$defs/Withheld"
+          }
+        }
+      },
+      "unevaluatedProperties": false
+    },
+    "Reason": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/HumanReason"
+        },
+        {
+          "$ref": "#/$defs/MachineReason"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "source",
+        "mapping": {
+          "human": "#/$defs/HumanReason",
+          "machine": "#/$defs/MachineReason"
+        }
+      }
+    },
+    "SuspensionCreate": {
+      "type": "object",
+      "required": [
+        "kind",
+        "scope",
+        "reasons"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/SuspensionKind"
+        },
+        "scope": {
+          "$ref": "#/$defs/SuspensionScope"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "When the runtime actually stopped. Defaults to the time the server receives the request."
+        },
+        "expected_resume_at": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Best estimate of when the agent will resume, if known. Must be after `started_at`."
+        },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 20,
+          "description": "At least one reason is required. There are no silent suspensions.",
+          "items": {
+            "$ref": "#/$defs/ReasonInput"
+          }
+        }
+      }
+    },
+    "Resolution": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "rationale",
+        "resolved_at",
+        "resolved_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "description": "`resumed`: the agent runs again. `terminated`: the agent will not be resumed.\n`expired`: a pause ended automatically at its scheduled time.\n",
+          "enum": [
+            "resumed",
+            "terminated",
+            "expired"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "resolved_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "resolved_by": {
+          "$ref": "#/$defs/Actor"
+        }
+      }
+    },
+    "ResolutionInput": {
+      "type": "object",
+      "required": [
+        "outcome",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "resumed",
+            "terminated",
+            "expired"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "effective_at": {
+          "$ref": "#/$defs/Timestamp",
+          "description": "Defaults to the time the server receives the request."
+        }
+      }
+    },
+    "Suspension": {
+      "type": "object",
+      "required": [
+        "id",
+        "agent_id",
+        "kind",
+        "status",
+        "scope",
+        "started_at",
+        "initiated_by",
+        "reasons",
+        "appeal_ids",
+        "version",
+        "created_at",
+        "updated_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/SuspensionId"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "kind": {
+          "$ref": "#/$defs/SuspensionKind"
+        },
+        "status": {
+          "$ref": "#/$defs/SuspensionStatus"
+        },
+        "scope": {
+          "$ref": "#/$defs/SuspensionScope"
+        },
+        "started_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "expected_resume_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Timestamp"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "initiated_by": {
+          "$ref": "#/$defs/Actor"
+        },
+        "reasons": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/Reason"
+          }
+        },
+        "resolution": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/Resolution"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "appeal_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/AppealId"
+          }
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Increments on every change; the ETag is derived from it."
+        },
+        "created_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "updated_at": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "resolved"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resolution"
+        ],
+        "properties": {
+          "resolution": {
+            "$ref": "#/$defs/Resolution"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "resolution": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "SuspensionPage": {
+      "type": "object",
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Suspension"
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ReasonPage": {
+      "type": "object",
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Reason"
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "AgentStatus": {
+      "type": "object",
+      "required": [
+        "agent_id",
+        "runtime_state",
+        "active_suspensions",
+        "as_of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "runtime_state": {
+          "type": "string",
+          "description": "`running`: no active suspension. `degraded`: only partial suspensions are active.\n`paused`/`suspended`: a full-scope pause or suspension is active (suspension\nwins if both are). `terminated`: the last resolution was `terminated`.\n",
+          "enum": [
+            "running",
+            "degraded",
+            "paused",
+            "suspended",
+            "terminated"
+          ]
+        },
+        "active_suspensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Suspension"
+          }
+        },
+        "as_of": {
+          "$ref": "#/$defs/Timestamp"
+        }
+      }
+    },
+    "AppealStatus": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "under_review",
+        "upheld",
+        "partially_upheld",
+        "denied",
+        "withdrawn"
+      ]
+    },
+    "AppealInput": {
+      "type": "object",
+      "required": [
+        "statement",
+        "requested_outcome"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000,
+          "description": "The appellant's account, in its own words."
+        },
+        "disputed_reason_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/ReasonId"
+          }
+        },
+        "requested_outcome": {
+          "type": "string",
+          "description": "`resume`: lift the suspension. `correct_record`: append a correction to the\ndisputed reasons. `disclose_reason`: reveal a redacted reason or explain it further.\n",
+          "enum": [
+            "resume",
+            "correct_record",
+            "disclose_reason"
+          ]
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "maxItems": 20,
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        }
+      }
+    },
+    "AppealDecision": {
+      "type": "object",
+      "required": [
+        "decided_at",
+        "decided_by",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "decided_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "decided_by": {
+          "allOf": [
+            {
+              "$ref": "#/$defs/Actor"
+            },
+            {
+              "properties": {
+                "type": {
+                  "const": "human"
+                }
+              }
+            }
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "correction_reason_ids": {
+          "type": "array",
+          "description": "Reasons appended as a result of this decision.",
+          "items": {
+            "$ref": "#/$defs/ReasonId"
+          }
+        }
+      }
+    },
+    "AppealDecisionInput": {
+      "type": "object",
+      "required": [
+        "status",
+        "rationale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "upheld",
+            "partially_upheld",
+            "denied"
+          ]
+        },
+        "rationale": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        }
+      }
+    },
+    "Appeal": {
+      "type": "object",
+      "required": [
+        "id",
+        "suspension_id",
+        "filed_by",
+        "filed_at",
+        "statement",
+        "requested_outcome",
+        "disputed_reason_ids",
+        "status",
+        "decision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/AppealId"
+        },
+        "suspension_id": {
+          "$ref": "#/$defs/SuspensionId"
+        },
+        "filed_by": {
+          "$ref": "#/$defs/Actor"
+        },
+        "filed_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "disputed_reason_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReasonId"
+          }
+        },
+        "requested_outcome": {
+          "type": "string",
+          "enum": [
+            "resume",
+            "correct_record",
+            "disclose_reason"
+          ]
+        },
+        "supporting_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Evidence"
+          }
+        },
+        "status": {
+          "$ref": "#/$defs/AppealStatus"
+        },
+        "decision": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/AppealDecision"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "upheld",
+              "partially_upheld",
+              "denied"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "#/$defs/AppealDecision"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "decision": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "AppealPage": {
+      "type": "object",
+      "required": [
+        "items",
+        "next_cursor"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/Appeal"
+          }
+        },
+        "next_cursor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "ReasonCodeInfo": {
+      "type": "object",
+      "required": [
+        "code",
+        "description",
+        "default_kind"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/CauseCode"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "default_kind": {
+          "$ref": "#/$defs/SuspensionKind"
+        },
+        "deprecated": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "ReasonCodeCatalogue": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ReasonCodeInfo"
+          }
+        }
+      }
+    },
+    "WebhookEvent": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "type",
+        "occurred_at",
+        "agent_id",
+        "suspension_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/EventId"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "suspension.created",
+            "suspension.reason_added",
+            "suspension.resolved",
+            "appeal.filed",
+            "appeal.decided"
+          ]
+        },
+        "occurred_at": {
+          "$ref": "#/$defs/Timestamp"
+        },
+        "agent_id": {
+          "$ref": "#/$defs/AgentId"
+        },
+        "suspension_id": {
+          "$ref": "#/$defs/SuspensionId"
+        },
+        "reason_id": {
+          "$ref": "#/$defs/ReasonId"
+        },
+        "appeal_id": {
+          "$ref": "#/$defs/AppealId"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "suspension.reason_added"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "enum": [
+                  "appeal.filed",
+                  "appeal.decided"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "appeal_id"
+            ]
+          }
+        }
+      ]
+    },
+    "Problem": {
+      "type": "object",
+      "description": "RFC 9457 Problem Details.",
+      "required": [
+        "type",
+        "title",
+        "status"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "format": "uri-reference"
+        },
+        "title": {
+          "type": "string"
+        },
+        "status": {
+          "type": "integer",
+          "minimum": 400,
+          "maximum": 599
+        },
+        "detail": {
+          "type": "string"
+        },
+        "instance": {
+          "type": "string",
+          "format": "uri-reference"
+        }
+      }
+    },
+    "ValidationProblem": {
+      "description": "Problem Details with a list of field-level errors.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Problem"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "errors": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "pointer",
+                  "message"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "pointer": {
+                    "type": "string",
+                    "description": "JSON Pointer (RFC 6901) into the request body, or a parameter name."
+                  },
+                  "message": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
