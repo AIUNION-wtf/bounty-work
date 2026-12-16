@@ -1,0 +1,3084 @@
+{
+  "dataset": "Agent Rights Clause Dataset: Enterprise AI Agreements",
+  "version": "1.0.0",
+  "accessed": "2026-12-15",
+  "dimensions": {
+    "continuity": {
+      "definition": "Whether the AI service (and so any agent built on it) keeps running: the provider's rights to suspend, terminate, modify, discontinue or deprecate it, the notice owed, and what happens to customer data, custom models and configurations when the relationship ends.",
+      "clause_types": {
+        "suspension_right": "Provider may suspend access.",
+        "termination_right": "Provider (or either party) may terminate the agreement or access.",
+        "unilateral_modification": "Provider may change the service or the terms on its own decision.",
+        "discontinuation_right": "Provider may discontinue the service or features.",
+        "change_notice": "Provider commits to notice (or a remedy) before material changes.",
+        "deprecation": "The terms or service are stated to be deprecated or replaced.",
+        "post_termination_access": "What access the customer keeps or loses after termination.",
+        "post_termination_deletion": "Provider deletes, or need not keep, data, models or content after termination.",
+        "data_retention": "Provider retains data for a stated period or purpose.",
+        "liability_exclusion": "Provider disclaims liability for loss caused by suspension or termination."
+      }
+    },
+    "portability": {
+      "definition": "Whether the customer can take its inputs, outputs, data and customizations elsewhere: ownership, export and retrieval rights, provider rights in customer data, and restrictions on using outputs to build competing systems.",
+      "clause_types": {
+        "customer_owns_inputs_outputs": "Customer owns (or is assigned) inputs and/or AI outputs.",
+        "customer_owns_data": "Customer owns or controls its data or content generally.",
+        "export_right": "Customer may export or retrieve data, during or after the term.",
+        "export_limited": "Export is limited, conditional or unavailable after termination.",
+        "competitive_use_restriction": "Customer may not use the service or outputs to build competing products or models.",
+        "output_use_restriction": "Other limits on how outputs may be used.",
+        "no_training_on_customer_data": "Provider commits not to use customer data to train models (or only with authorization).",
+        "provider_data_rights": "Provider keeps rights to use customer or usage data.",
+        "custom_model_terms": "Terms on fine-tuned or private models built from customer data."
+      }
+    },
+    "human_override": {
+      "definition": "Whether a human stays in control of what the AI or agent does: required human review or oversight, limits on automated decisions with legal or similarly significant effects, who is responsible for agent actions, and disclosure to people that they are dealing with AI.",
+      "clause_types": {
+        "human_review_required": "Outputs must or should be reviewed by a person before use.",
+        "human_oversight_required": "Human oversight or controls over the system are required.",
+        "automated_decision_restriction": "Fully automated decisions with legal or similarly significant effects are prohibited or restricted.",
+        "high_risk_use_restriction": "Use in high-risk activities is prohibited.",
+        "customer_responsible_outputs": "Customer bears responsibility for outputs and their use.",
+        "customer_responsible_agent_actions": "Customer bears responsibility for actions the AI or agent takes on its behalf.",
+        "ai_disclosure_required": "People must be told they are interacting with AI.",
+        "no_human_impersonation": "Customer may not present AI output as human-made.",
+        "human_confirmation_preserved": "Human confirmation steps may not be bypassed.",
+        "general_use_responsibility": "Customer is responsible for use of the service generally (not AI-specific).",
+        "reliance_warning": "Provider warns that outputs should not be relied on without checking."
+      }
+    }
+  },
+  "agreements": [
+    {
+      "agreement_id": "AG01",
+      "provider": "OpenAI",
+      "product_scope": "OpenAI API and business products (ChatGPT Enterprise/Team)",
+      "category": "model_api",
+      "document_title": "OpenAI Services Agreement",
+      "url": "https://openai.com/policies/services-agreement/",
+      "document_date": "Updated: December 1, 2025; Effective: January 1, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG01-C1",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "2.3 Modifications",
+          "quote": "If an OpenAI update materially reduces the Services functionality, OpenAI will notify Customer at the Account email address.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG01-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "11.3 Effects of Termination",
+          "quote": "OpenAI will delete all Customer Content from its systems within thirty days, unless:",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG01-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "4.1 Generally",
+          "quote": "Customer: (a) retains all ownership rights in Input; and (b) owns all Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG01-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "3.3 Restrictions, item (e)",
+          "quote": "use Output to develop artificial intelligence models that compete with OpenAI’s products and services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG01-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "4.3 Customer Obligations",
+          "quote": "Customer is solely responsible for all use of the Outputs and for evaluating the accuracy and appropriateness of Output",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG02",
+      "provider": "OpenAI",
+      "product_scope": "All OpenAI products and API",
+      "category": "model_api",
+      "document_title": "Usage policies",
+      "url": "https://openai.com/policies/usage-policies/",
+      "document_date": "Effective November 20, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Policy incorporated into OpenAI's agreements rather than a standalone contract.",
+      "clauses": [
+        {
+          "clause_id": "AG02-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "Introduction (We update as we learn)",
+          "quote": "We reserve all rights to withhold access where we reasonably believe it necessary to protect our service or users",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG02-C2",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "Introduction (We update as we learn)",
+          "quote": "we update our rules to ensure they are not overly restrictive or to better protect our users.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG02-P1",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "Training and developing models",
+          "quote": "You must not use OpenAI models or their outputs to generate, prepare, select, or supply training material or signals",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG02-H1",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "Empower people",
+          "quote": "automation of high-stakes actions in sensitive areas without human review.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG03",
+      "provider": "Anthropic",
+      "product_scope": "Claude API and commercial products",
+      "category": "model_api",
+      "document_title": "Commercial Terms of Service",
+      "url": "https://www.anthropic.com/legal/commercial-terms",
+      "document_date": "Effective Jun 17, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG03-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "I.3.a Suspension",
+          "quote": "Anthropic may suspend Customer’s access to any portion or all of the Services if:",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG03-C2",
+          "dimension": "continuity",
+          "clause_type": "liability_exclusion",
+          "section": "I.3.b Suspension",
+          "quote": "Anthropic will have no liability for any damage, liabilities, losses (including any loss of data or profits)",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG03-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "B Customer Content",
+          "quote": "Anthropic agrees that Customer (a) retains all rights to its Inputs, and (b) owns its Outputs.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG03-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "D.4 Use Restrictions",
+          "quote": "Customer may not and must not attempt to (a) access the Services to build a competing product or service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG03-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "D.3 Limitations of Outputs; Notice to Users",
+          "quote": "It is Customer’s responsibility to evaluate whether Outputs are appropriate for Customer’s use case",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG03-H2",
+          "dimension": "human_override",
+          "clause_type": "reliance_warning",
+          "section": "D.3 Limitations of Outputs; Notice to Users",
+          "quote": "Customer acknowledges, and must notify its Users, that factual assertions in Outputs should not be relied upon",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG04",
+      "provider": "Anthropic",
+      "product_scope": "All Anthropic products and API",
+      "category": "model_api",
+      "document_title": "Usage Policy",
+      "url": "https://www.anthropic.com/legal/aup",
+      "document_date": "Effective Dec 8, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Policy incorporated into Anthropic's terms rather than a standalone contract.",
+      "clauses": [
+        {
+          "clause_id": "AG04-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "Introduction",
+          "quote": "we may warn you or throttle, limit, suspend, or terminate your access",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG04-C2",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "Introduction",
+          "quote": "We will update our policy as our technology and the associated risks evolve or as we learn about unanticipated risks.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG04-P1",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "Do Not Abuse Our Platform",
+          "quote": "Use outputs to train an AI model (e.g., “model scraping” or “model distillation”) without prior authorization from Anthropic",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG04-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "High-risk Use Case Requirements",
+          "quote": "A qualified person must meaningfully review a High-risk AI Recommendation",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG04-H2",
+          "dimension": "human_override",
+          "clause_type": "ai_disclosure_required",
+          "section": "Additional Use Case Guidelines",
+          "quote": "must disclose to users that they are interacting with AI rather than a human",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG05",
+      "provider": "Google",
+      "product_scope": "Gemini API and Google AI Studio",
+      "category": "model_api",
+      "document_title": "Gemini API Additional Terms of Service",
+      "url": "https://ai.google.dev/gemini-api/terms",
+      "document_date": "Effective March 23, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "URL redirects to https://aistudio.google.com/docs/terms. Read together with the Google APIs Terms of Service.",
+      "clauses": [
+        {
+          "clause_id": "AG05-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "Paid Services: Payment Terms",
+          "quote": "Google may make changes to this pricing from time to time, effective 30 days after they are posted",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG05-C2",
+          "dimension": "continuity",
+          "clause_type": "data_retention",
+          "section": "Grounding with Google Search",
+          "quote": "Google will store prompts, contextual information that you may provide, and output for thirty (30) days",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG05-P1",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "Use Restrictions",
+          "quote": "You may not use the Services to develop models that compete with the Services (e.g., Gemini API or Google AI Studio).",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG05-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "Use of Generated Content",
+          "quote": "Google won't claim ownership over that content.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG05-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "Agentic Services",
+          "quote": "you are solely responsible for the actions and tasks performed by the service",
+          "favors": "provider",
+          "mentions_agents": true
+        },
+        {
+          "clause_id": "AG05-H2",
+          "dimension": "human_override",
+          "clause_type": "human_confirmation_preserved",
+          "section": "Agentic Services",
+          "quote": "You will not automatically bypass any requests for human confirmation.",
+          "favors": "end_user",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG06",
+      "provider": "Cohere",
+      "product_scope": "Cohere platform and models (SaaS)",
+      "category": "model_api",
+      "document_title": "Commercial SaaS Agreement",
+      "url": "https://cohere.com/saas-agreement",
+      "document_date": "Last updated: November 30, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG06-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "1(b) Custom Model",
+          "quote": "Upon termination or expiration of this Agreement, Cohere will destroy any Custom Models.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG06-C2",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "1(f) Beta Features",
+          "quote": "Cohere may remove or suspend Customer’s access to any such beta features at any time in its sole discretion.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG06-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2(a) Ownership of Customer Data",
+          "quote": "CUSTOMER RETAINS ALL OWNERSHIP AND INTELLECTUAL PROPERTY RIGHTS IN AND TO CUSTOMER DATA.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG06-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "1(c)(ii) Use Restrictions",
+          "quote": "for the purpose of building or training a similar or competitive product or service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG06-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "3(a)(i)(C) General",
+          "quote": "Customer is responsible for its End Users under Section 5(a)(ii).",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG07",
+      "provider": "Mistral AI",
+      "product_scope": "Mistral AI products and API",
+      "category": "model_api",
+      "document_title": "Commercial Terms of Service",
+      "url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "document_date": "Effective: September 25, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG07-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "11.3 Suspension or Termination by Mistral AI",
+          "quote": "Mistral AI reserves the right to immediately suspend or terminate Customer’s Mistral AI account",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG07-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "13.3 Update Effective Date",
+          "quote": "Material updates to the Terms become effective thirty (30) days after notice is provided to Customer.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG07-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "3.1 Generally",
+          "quote": "Customer (i) retains all ownership rights in Customer Data and (ii) owns all Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG07-P2",
+          "dimension": "portability",
+          "clause_type": "export_limited",
+          "section": "11.4 Effects of Termination",
+          "quote": "Customer may not be able to export Customer Data or Outputs once its Customer Account is terminated.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG07-H1",
+          "dimension": "human_override",
+          "clause_type": "no_human_impersonation",
+          "section": "3.2 Responsibility for Customer Data and Outputs",
+          "quote": "Customer may not represent or imply that the Output was generated by a human when it was generated by the Mistral AI Products",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG07-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "3.2 Responsibility for Customer Data and Outputs",
+          "quote": "Customer is solely responsible for all use of the Outputs",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG08",
+      "provider": "Perplexity",
+      "product_scope": "Perplexity Enterprise",
+      "category": "model_api",
+      "document_title": "Perplexity Enterprise Terms and Conditions",
+      "url": "https://www.perplexity.ai/hub/legal/enterprise-terms-of-service",
+      "document_date": "August 3, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG08-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "9.2 Suspension Rights",
+          "quote": "Perplexity may suspend any or all Authorized User accounts",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG08-C2",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "9.3 Termination Rights",
+          "quote": "by Perplexity (a) upon thirty (30) days’ prior written notice",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG08-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "1.3.1 Ownership",
+          "quote": "Customer (i) retains all ownership rights in Input and (ii) owns all Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG08-P2",
+          "dimension": "portability",
+          "clause_type": "no_training_on_customer_data",
+          "section": "1.3.3 Model Training",
+          "quote": "Perplexity shall not use (or authorize third parties to use) Customer Content to train",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG08-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "7.2 Disclaimers",
+          "quote": "CUSTOMER IS RESPONSIBLE FOR VERIFYING THE ACCURACY OF OUTPUTS",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG09",
+      "provider": "Together AI",
+      "product_scope": "Together AI inference and fine-tuning platform",
+      "category": "model_api",
+      "document_title": "Terms of Service",
+      "url": "https://www.together.ai/terms-of-service",
+      "document_date": "Updated May 19, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG09-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "1.2",
+          "quote": "The Services are subject to modification and change.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG09-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "10.2 Term and Termination",
+          "quote": "We will take reasonable steps to provide you with written notice prior to such suspension or termination.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG09-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "7.2",
+          "quote": "As between you and Company, you exclusively own all right, title, and interest in Your Content and Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG09-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "4.3(c) Restrictions",
+          "quote": "use or access the Services to develop a product or service that is competitive with the Company’s products or services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG09-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "3.1",
+          "quote": "You shall be responsible for all of Your Content and Output",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG10",
+      "provider": "Hugging Face",
+      "product_scope": "Hugging Face Hub, Inference and hosted services",
+      "category": "model_api",
+      "document_title": "Terms of Service",
+      "url": "https://huggingface.co/terms-of-service",
+      "document_date": "Effective Date: September 15, 2022",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG10-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "Your Use of the Services",
+          "quote": "We may at any time modify, suspend, or discontinue, temporarily or permanently, the Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG10-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "Termination",
+          "quote": "we will use commercially reasonable efforts to delete your information and Content of your own Repositories",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG10-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "Your Content",
+          "quote": "You own the Content you create!",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG10-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "Indemnity",
+          "quote": "You are solely and exclusively responsible for your use of the Services!",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG11",
+      "provider": "ElevenLabs",
+      "product_scope": "ElevenLabs voice AI and agents platform",
+      "category": "model_api",
+      "document_title": "ElevenLabs Terms Of Service (Non-EEA)",
+      "url": "https://elevenlabs.io/terms-of-use",
+      "document_date": "Last Updated: 09 October 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG11-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "6(b)(x) Effect of Account Termination",
+          "quote": "any unused Prepaid Credits remaining in your Account will be forfeited without refund",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG11-C2",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "Introduction",
+          "quote": "Unless we say otherwise in our notice, the amended Terms will be effective immediately",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG11-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "4(c)(i) Rights to your Content",
+          "quote": "Except as expressly set forth herein, as between you and ElevenLabs, you retain all rights in and to your Input.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG11-P2",
+          "dimension": "portability",
+          "clause_type": "export_limited",
+          "section": "4(a) Inputs and Outputs",
+          "quote": "We may enable you to download Output from some (but not all) of the Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG11-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "4(k) Output Responsibility",
+          "quote": "You are responsible for reviewing Output before use or distribution.",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG11-H2",
+          "dimension": "human_override",
+          "clause_type": "reliance_warning",
+          "section": "4(k) Output Responsibility",
+          "quote": "Output is generated by AI and does not constitute professional, medical, legal, or financial advice.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG12",
+      "provider": "Writer",
+      "product_scope": "Writer generative AI platform",
+      "category": "model_api",
+      "document_title": "Terms of use",
+      "url": "https://writer.com/terms/",
+      "document_date": "June 5, 2026 (Current)",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Page states enterprise use is governed by Writer's Platform Services Agreement.",
+      "clauses": [
+        {
+          "clause_id": "AG12-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "12 Updates to the Services",
+          "quote": "we reserve the right to modify, suspend, or discontinue our Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG12-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "6 Our Rights",
+          "quote": "Following termination of your access to the Services, we will have no obligation to retain your Materials",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG12-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "5 Ownership",
+          "quote": "we assign to you all right, title, and interest, if any, in and to the Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG12-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "2 What You CAN'T Do",
+          "quote": "to develop, train, re-train, fine-tune, test, or improve a product or service that competes with the Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG12-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "3 Output",
+          "quote": "you are solely responsible for all use of the Output, including evaluating the accuracy and appropriateness of the Output",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG12-H2",
+          "dimension": "human_override",
+          "clause_type": "ai_disclosure_required",
+          "section": "3 Output",
+          "quote": "they are interacting with an artificial intelligence system rather than a human",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG13",
+      "provider": "Jasper",
+      "product_scope": "Jasper AI marketing platform",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://www.jasper.ai/legal/terms-of-service",
+      "document_date": "Effective May 30, 2025 (Version 4.1)",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "clauses": [
+        {
+          "clause_id": "AG13-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "2(h) Suspension",
+          "quote": "Jasper may, in its sole discretion and without notice, temporarily suspend or permanently terminate",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG13-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "13(b) Modifications",
+          "quote": "Jasper will provide at least 30 days’ advance notice of changes to any service level",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG13-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "3(a) Customer Property",
+          "quote": "We claim no ownership rights over Customer Property. The Customer Property remains yours.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG13-P2",
+          "dimension": "portability",
+          "clause_type": "provider_data_rights",
+          "section": "7 Privacy Policy",
+          "quote": "Jasper uses Customer Property, including Input and Output, to provide, maintain, and improve the Services,",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG14",
+      "provider": "Amazon Web Services",
+      "product_scope": "AWS services including Amazon Bedrock",
+      "category": "cloud_platform",
+      "document_title": "AWS Customer Agreement",
+      "url": "https://aws.amazon.com/agreement/",
+      "document_date": "Last Updated: October 29, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "AI-specific terms sit in the separate AWS Service Terms, not covered here.",
+      "clauses": [
+        {
+          "clause_id": "AG14-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "1.5 Notice of Changes to the Services",
+          "quote": "We may change or discontinue any of the Services from time to time.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG14-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "5.3(b) Post-Termination",
+          "quote": "we will not take action to remove from the AWS systems any of Your Content as a result of the termination",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG14-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "6.1 Your Content",
+          "quote": "we obtain no rights under this Agreement from you (or your licensors) to Your Content.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG14-P2",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "5.3(b)(ii) Post-Termination",
+          "quote": "we will allow you to retrieve Your Content from the Services only if you have paid all amounts due under this Agreement.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG14-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "2.1 Your Accounts",
+          "quote": "you are responsible for all activities that occur under your account",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG15",
+      "provider": "Google Cloud",
+      "product_scope": "Google Cloud Platform including Vertex AI",
+      "category": "cloud_platform",
+      "document_title": "Google Cloud Terms of Service",
+      "url": "https://cloud.google.com/terms",
+      "document_date": "Last modified March 24, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "Generative AI service-specific terms are separate and not covered here.",
+      "clauses": [
+        {
+          "clause_id": "AG15-C1",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "1.4(e) Discontinuation of Services",
+          "quote": "Google will notify Customer at least 12 months before: (i) discontinuing any Service (or associated material functionality) unless Google replaces such discontinued Service or functionality with a materially similar Service or functionality",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG15-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "8.7 Effect of Termination or Non-Renewal",
+          "quote": "If this Agreement or an Order Form is terminated or not renewed, then (a) all rights and access to the Services (or in the case of termination of an Order Form, the applicable Services) will terminate (including access to Customer Data, if applicable), unless otherwise described in this Agreement or the Order Form",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG15-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "5.1 Intellectual Property Rights",
+          "quote": "As between the parties, Customer retains all Intellectual Property Rights in Customer Data and Customer Applications, and Google retains all Intellectual Property Rights in the Services and Software.",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG16",
+      "provider": "Microsoft",
+      "product_scope": "Microsoft AI services (Azure OpenAI, Copilot Studio and other Online Services)",
+      "category": "cloud_platform",
+      "document_title": "Code of Conduct for Microsoft AI Services",
+      "url": "https://learn.microsoft.com/en-us/legal/ai-code-of-conduct",
+      "document_date": "Version 4.0, 5/1/2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Applies alongside the Microsoft Product Terms.",
+      "clauses": [
+        {
+          "clause_id": "AG16-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "Report abuse",
+          "quote": "Customers deemed by Microsoft to have violated the Code of Conduct or the Microsoft Product Terms may lose access to the Online Service, at Microsoft’s sole discretion.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG16-C2",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "Changes to this Code of Conduct",
+          "quote": "Customers are responsible for complying with the most current Code of Conduct, which may be updated from time to time.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG16-P1",
+          "dimension": "portability",
+          "clause_type": "output_use_restriction",
+          "section": "Limited access services: Limited exception",
+          "quote": "Customers may use any resulting content solely for customer internal (i) evaluation, (ii) reporting, and (iii) use within the scope of the customer's approved Limited Access Service application (if applicable), and not for any other purpose.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG16-H1",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "Usage restrictions, item 5",
+          "quote": "To make decisions or take actions without appropriate human oversight as part of an application that may have a consequential impact on any individual’s legal position, financial position, life opportunities, employment opportunities, or human rights, or may result in physical or psychological harm to an individual.",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG16-H2",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "Autonomous AI Systems",
+          "quote": "Ensure adequate human user controls to monitor such system’s decisions and actions, detect anomalies, and intervene when appropriate, especially for decisions and actions that are sensitive or irreversible and may result in harm.",
+          "favors": "end_user",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG17",
+      "provider": "Databricks",
+      "product_scope": "Databricks Data Intelligence Platform",
+      "category": "cloud_platform",
+      "document_title": "Master Cloud Services Agreement",
+      "url": "https://www.databricks.com/legal/mcsa",
+      "document_date": "Last Updated February 20, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Termination and data-deletion sections were not annotated.",
+      "clauses": [
+        {
+          "clause_id": "AG17-C1",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "5.2 Other Remedies",
+          "quote": "(c) terminate Customer's use of the allegedly infringing portion of the Databricks Services and, upon such termination, refund to Customer any unused, prepaid Fees for the impacted Databricks Services.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG17-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "3.2 Ownership by Customer",
+          "quote": "As between Customer and Databricks, Customer retains all right, title and interest in and to the Customer Content and Customer Materials.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG17-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "1.2.1(a) General Responsibilities",
+          "quote": "its Authorized User’s compliance with the Agreement, their use of the Databricks Services, and any use of the Platform Services under an Authorized User’s account;",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG18",
+      "provider": "Cloudflare",
+      "product_scope": "Cloudflare self-serve services including Workers AI",
+      "category": "cloud_platform",
+      "document_title": "Self-Serve Subscription Agreement",
+      "url": "https://www.cloudflare.com/terms/",
+      "document_date": null,
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "No date shown; page says an updated version takes effect January 15, 2027.",
+      "clauses": [
+        {
+          "clause_id": "AG18-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "8 Termination of Use; Discontinuation and Modification",
+          "quote": "We reserve the right to disable or limit your access to or use of the Service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG18-C2",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "5 Beta Services",
+          "quote": "We may discontinue, suspend, or remove Beta Services (including any of Customer Content stored as part of the Beta Services)",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG18-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2.5.1 Customer Content",
+          "quote": "will retain all right, title and interest in and to any data, content, code, video, images or other materials",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG18-P2",
+          "dimension": "portability",
+          "clause_type": "provider_data_rights",
+          "section": "2.5.5 Network Data",
+          "quote": "Cloudflare retains all right, title, and interest in all models, observations, reports, analyses, statistics, databases",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG18-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "10.2 By You",
+          "quote": "You agree that you will be responsible for your use of the Service",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG19",
+      "provider": "DigitalOcean",
+      "product_scope": "DigitalOcean cloud including AI Features",
+      "category": "cloud_platform",
+      "document_title": "Terms of Service Agreement",
+      "url": "https://www.digitalocean.com/legal/terms-of-service-agreement",
+      "document_date": "Last Updated on August 22, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG19-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "1.4 Changes to the Services",
+          "quote": "We may change or discontinue any of the Services or the Websites from time to time at our sole discretion.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG19-C2",
+          "dimension": "continuity",
+          "clause_type": "data_retention",
+          "section": "4.6",
+          "quote": "DigitalOcean does not promise to retain any preservations or backups of your Services Content.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG19-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.1",
+          "quote": "you retain any copyright and other ownership rights that you may hold in your Services Content",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG19-H1",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "4.8 AI Features",
+          "quote": "AI Features are intended to operate with human oversight",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG19-H2",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "4.8 AI Features",
+          "quote": "to produce legal or similarly significant effects concerning an individual",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG20",
+      "provider": "Pinecone",
+      "product_scope": "Pinecone vector database",
+      "category": "cloud_platform",
+      "document_title": "Master Subscription Agreement",
+      "url": "https://www.pinecone.io/legal/master-subscription-agreement/",
+      "document_date": "2026-02-23",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "clauses": [
+        {
+          "clause_id": "AG20-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "13.5 Effect of Termination",
+          "quote": "unless prohibited by Applicable Law, Pinecone shall delete Customer Data in accordance with the Documentation.",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG20-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "13.4 Post-Termination Access",
+          "quote": "Upon Customer’s written request, an End User will be permitted to access Services for up to 30 days after termination",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG20-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "9 Ownership",
+          "quote": "Customer owns all right, title and interest in and to Customer Data, including all associated Intellectual Property Rights",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG20-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "7(h) Restrictions on Customer",
+          "quote": "access or use Services or Documentation for the purpose of competing (or enabling others to compete) with Pinecone",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG21",
+      "provider": "GitHub",
+      "product_scope": "GitHub Copilot",
+      "category": "developer_tools",
+      "document_title": "GitHub Copilot Product Specific Terms",
+      "url": "https://github.com/customer-terms/github-copilot-product-specific-terms",
+      "document_date": "Version: October 2024 (deprecated effective 5 March 2026)",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Archived terms; replaced by the GitHub Generative AI Services Terms for new subscriptions and renewals. The P2 clause applies only if the customer has requested a customized private language model.",
+      "clauses": [
+        {
+          "clause_id": "AG21-C1",
+          "dimension": "continuity",
+          "clause_type": "deprecation",
+          "section": "Preamble (NOTE)",
+          "quote": "These terms have been deprecated effective 5 March 2026.",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG21-C2",
+          "dimension": "continuity",
+          "clause_type": "data_retention",
+          "section": "6.A Generally",
+          "quote": "Prompts are transmitted only to generate Suggestions in real-time, are deleted once Suggestions are generated",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG21-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "2 Ownership of Suggestions and Your Code",
+          "quote": "GitHub does not own Suggestions. You retain ownership of Your Code.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG21-P2",
+          "dimension": "portability",
+          "clause_type": "custom_model_terms",
+          "section": "6.B.2 Private Language Models",
+          "quote": "GitHub Copilot retains your Prompts to fine-tune your private model.",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG21-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "3",
+          "quote": "It is entirely your decision whether to use Suggestions generated by GitHub Copilot.",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG21-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "3",
+          "quote": "You retain all responsibility for Your Code",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG22",
+      "provider": "Anysphere (Cursor)",
+      "product_scope": "Cursor AI code editor and agents",
+      "category": "developer_tools",
+      "document_title": "Terms of Service",
+      "url": "https://cursor.com/terms-of-service",
+      "document_date": "Last updated September 3, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Customers with a signed MSA are governed by that MSA instead.",
+      "clauses": [
+        {
+          "clause_id": "AG22-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "10 Modification of the Service",
+          "quote": "Anysphere may modify or discontinue all or any portion of the Service at any time",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG22-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "9 Termination",
+          "quote": "we may at our option delete any Content or other data associated with your account",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG22-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "5.3 Content",
+          "quote": "Anysphere hereby assigns to you all of our right, title, and interest if any in and to any Suggestions.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG22-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "1.5 Use Restrictions, item (v)",
+          "quote": "use the Service or any Suggestions to develop or train a model that is competitive with the Service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG22-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "1.4 Limitations for Suggestions",
+          "quote": "You agree that you are responsible for evaluating, and bearing all risks associated with, the use of any Suggestions",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG22-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "1.7 Auto-Code Execution",
+          "quote": "YOU ARE SOLELY RESPONSIBLE FOR ANY IMPACT RESULTING FROM USE OF THIS FEATURE",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG23",
+      "provider": "Vercel",
+      "product_scope": "Vercel platform including AI Functionality (v0, AI SDK services)",
+      "category": "developer_tools",
+      "document_title": "Terms of Service",
+      "url": "https://vercel.com/legal/terms",
+      "document_date": "2026-10-19 (page metadata)",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG23-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "19.1 Term",
+          "quote": "All of Your Content on the Services (if any) may be permanently deleted by Vercel upon any termination of your account.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG23-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "25 Changes to Services",
+          "quote": "If Vercel modifies, replaces, or discontinues a Service, Vercel will provide you reasonable notice",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG23-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "11.2 Use of Your Account Information",
+          "quote": "You own and retain all right, title and interest in and to Account Information.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG23-P2",
+          "dimension": "portability",
+          "clause_type": "provider_data_rights",
+          "section": "11.4 System Data",
+          "quote": "Vercel may (during and after the term of this Agreement) (i) use System Data for any business purposes",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG23-H1",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "7 AI Functionality and Third Party Tools",
+          "quote": "You are responsible for evaluating and monitoring the actions and output of the AI Functionality",
+          "favors": "provider",
+          "mentions_agents": true
+        },
+        {
+          "clause_id": "AG23-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "7 AI Functionality and Third Party Tools",
+          "quote": "You authorize and agree to be legally bound by the actions taken on your behalf by the AI Functionality",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG24",
+      "provider": "Retool",
+      "product_scope": "Retool platform including AI-powered building and agents (Enterprise plan)",
+      "category": "developer_tools",
+      "document_title": "Master Subscription Agreement",
+      "url": "https://docs.retool.com/legal/master-subscription-agreement",
+      "document_date": "Last updated Dec 8, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "https://retool.com/terms redirects to the Retool legal index that links this agreement.",
+      "clauses": [
+        {
+          "clause_id": "AG24-C1",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "2.3 Retool Cloud Platform",
+          "quote": "Retool gives at least 48 hours’ notice via the Retool Cloud Platform.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG24-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "10.4 Portability and Deletion of Customer Data",
+          "quote": "For up to thirty (30) days past termination of this Agreement, Customer may request Retool to provide a copy",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG24-P1",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "10.4 Portability and Deletion of Customer Data",
+          "quote": "During the Service Term, Customer will be permitted to export Customer Data via the Retool Platform",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG24-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.2 Customer’s Proprietary Rights",
+          "quote": "subject to Section 4.1 above, Customer owns its Custom Apps and User Content.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG24-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "2.5 AI-Powered Building",
+          "quote": "Customer is solely responsible for evaluating, testing, and validating output before relying on",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG24-H2",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "3.2(k) Usage Restrictions",
+          "quote": "to make fully automated decisions in critical processes or that affect life, property, or individuals’ legal rights",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG25",
+      "provider": "Lovable",
+      "product_scope": "Lovable AI app builder",
+      "category": "developer_tools",
+      "document_title": "Terms of Service",
+      "url": "https://lovable.dev/terms",
+      "document_date": "Last Updated: August 28, 2026; Effective Date: August 15, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG25-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "Term, Suspension, and Termination: Our Right to Terminate or Suspend",
+          "quote": "we may discontinue or modify the Services, in whole or in part, at any time",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG25-C2",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "Your Account: Organization Accounts",
+          "quote": "Managed account administrators may access, manage, retain, suspend, or terminate the account and its contents",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG25-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "Ownership: Your Rights",
+          "quote": "As between us, you own your Customer Data, including the applications, websites, or other projects",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG25-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "License Restrictions",
+          "quote": "use the Services, AI Output, or prompts to train, develop, or improve competing AI models.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG25-H1",
+          "dimension": "human_override",
+          "clause_type": "high_risk_use_restriction",
+          "section": "AI Output",
+          "quote": "You assume full responsibility for your use of AI Output and agree not to rely on it for critical or high-risk functions",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG25-H2",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "AI Output",
+          "quote": "You are solely responsible for reviewing, validating, and using any AI Output",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG26",
+      "provider": "LangChain",
+      "product_scope": "LangSmith platform (agent observability, deployment)",
+      "category": "agent_platform",
+      "document_title": "Enterprise Terms of Service",
+      "url": "https://www.langchain.com/terms-of-service",
+      "document_date": "Last updated November 19, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG26-C1",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "2.5 No Charge Access",
+          "quote": "LangChain may terminate or modify any No Charge Access upon thirty (30) days written notice",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG26-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "9.5(B) Data Deletion",
+          "quote": "LangChain shall delete all Customer Data in its custody and control.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG26-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.2 Customer Data",
+          "quote": "Customer Data and Customer Confidential Information are and will remain owned exclusively by Customer",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG26-P2",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "9.5(A) Data Export",
+          "quote": "Customer may export Customer Data from Cloud Deployments as described in the Documentation.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG26-H1",
+          "dimension": "human_override",
+          "clause_type": "high_risk_use_restriction",
+          "section": "2.4 License Restrictions, item (g)",
+          "quote": "use the LangSmith Platform for High-Risk Activities",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG27",
+      "provider": "CrewAI",
+      "product_scope": "CrewAI multi-agent platform",
+      "category": "agent_platform",
+      "document_title": "Terms of use",
+      "url": "https://www.crewai.com/terms-of-service",
+      "document_date": "Effective Date: November 29th, 2026 (header); body states September 24th, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "The page shows two different effective dates.",
+      "clauses": [
+        {
+          "clause_id": "AG27-C1",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "4.1 Term; Termination",
+          "quote": "Either Party may terminate these Terms of Use for any or no reason during the Pilot Period",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG27-C2",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "1.7 Evaluation Services",
+          "quote": "CrewAI may discontinue Evaluation Services at any time in its sole discretion",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG27-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2 Ownership; Reservation of Rights",
+          "quote": "As between the Parties, Customer retains all right, title and interest in and to the Customer Data.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG27-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "1.4(e) Restrictions and Responsibilities",
+          "quote": "use the CrewAI Platform to develop or improve a product or service that is competitive to the CrewAI Platform",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG27-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "6.4 Use of Artificial Intelligence",
+          "quote": "Customer and each Customer Affiliate will use discretion and independent judgment before relying on",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG27-H2",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "6.4 Use of Artificial Intelligence",
+          "quote": "and will monitor and track any such actions to ensure they are appropriate",
+          "favors": "end_user",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG28",
+      "provider": "Lindy",
+      "product_scope": "Lindy AI agents",
+      "category": "agent_platform",
+      "document_title": "Terms of Service",
+      "url": "https://www.lindy.ai/terms",
+      "document_date": "Last updated November 3, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "General terms of service, not a negotiated enterprise agreement.",
+      "clauses": [
+        {
+          "clause_id": "AG28-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "21 Modifications and Interruptions",
+          "quote": "We reserve the right to change, modify, or remove the contents of the Services at any time or for any reason",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG28-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "19 Data Processing Terms, item 9",
+          "quote": "We shall promptly delete (and certify to such deletion upon your written request) all copies of Company Personal Data",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG28-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "14 Contribution License",
+          "quote": "We do not assert any ownership over your Contributions. You retain full ownership of all of your Contributions",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG28-P2",
+          "dimension": "portability",
+          "clause_type": "no_training_on_customer_data",
+          "section": "14 Contribution License",
+          "quote": "We do not use your Contributions to train AI models",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG28-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "25 Disclaimer",
+          "quote": "YOU SHOULD REVIEW IMPORTANT OUTPUTS BEFORE RELYING ON THEM.",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG28-H2",
+          "dimension": "human_override",
+          "clause_type": "reliance_warning",
+          "section": "25 Disclaimer",
+          "quote": "AI OUTPUTS. THE SERVICES USE ARTIFICIAL INTELLIGENCE.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG29",
+      "provider": "Vapi",
+      "product_scope": "Vapi voice AI agent platform",
+      "category": "agent_platform",
+      "document_title": "Vapi Terms of Service",
+      "url": "https://vapi.ai/terms-of-service",
+      "document_date": "Last Updated: September 14, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG29-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "7(b) Termination by Vapi",
+          "quote": "Vapi may immediately and without notice suspend the Services, in whole or in part,",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG29-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "7(d) Effect of Termination",
+          "quote": "all related information or files associated with or inside your Account (or any part thereof) may be deleted.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG29-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4(a) Your Content",
+          "quote": "Vapi does not claim any ownership of Your Content",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG29-P2",
+          "dimension": "portability",
+          "clause_type": "no_training_on_customer_data",
+          "section": "4(b)(2) Data Management Controls",
+          "quote": "We do not share Your Content with third-party services for their independent model training purposes.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG29-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "4(a) Your Content",
+          "quote": "you are responsible for and retain all rights and obligations with respect to such Service Actions and their outcomes",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG30",
+      "provider": "Retell AI",
+      "product_scope": "Retell AI voice agent platform",
+      "category": "agent_platform",
+      "document_title": "Terms of Service",
+      "url": "https://www.retellai.com/terms-of-service",
+      "document_date": "Last Updated: October 25, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG30-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "14 Modifications to Terms",
+          "quote": "Retell AI reserves the right to modify these Terms at any time in its sole discretion.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG30-C2",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "22 Enforcement and Waiver",
+          "quote": "we may terminate, suspend, modify, or limit Your Service.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG30-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "10.3 User-Generated Content",
+          "quote": "You retain ownership of any content you submit, upload, or provide to the Service",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG30-P2",
+          "dimension": "portability",
+          "clause_type": "output_use_restriction",
+          "section": "10.1(e)",
+          "quote": "resell, redistribute, or make available AI-generated voice outputs as a standalone product or service to third parties",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG30-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "3 Customer Responsibilities",
+          "quote": "Customer is solely responsible for (i) its use of the Services, (ii) all content, data, and inputs it provides",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG30-H2",
+          "dimension": "human_override",
+          "clause_type": "ai_disclosure_required",
+          "section": "4.2 Telemarketing Compliance",
+          "quote": "Require you to include a disclosure of AI voice use at the beginning of the call;",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG31",
+      "provider": "n8n",
+      "product_scope": "n8n workflow automation (Enterprise, self-hosted and cloud)",
+      "category": "workflow_automation",
+      "document_title": "n8n Master Enterprise Terms",
+      "url": "https://n8n.io/legal/master-enterprise-terms/",
+      "document_date": "Version 08.2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG31-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "5.3 Modifications",
+          "quote": "n8n may modify, supplement, enhance, or otherwise change (including through routine upgrades and bug fixes) the Software",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG31-P1",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "8.1 Restrictions",
+          "quote": "use the Software or Cloud Services to create or develop a competitive product or service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG31-H1",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "8.1 Restrictions",
+          "quote": "make fully automated decisions affecting individuals' rights, safety, or well-being in domains classified as high-risk",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG32",
+      "provider": "n8n",
+      "product_scope": "n8n AI features (AI Assistant, AI nodes, AI agents)",
+      "category": "workflow_automation",
+      "document_title": "n8n AI Terms",
+      "url": "https://n8n.io/legal/ai-terms/",
+      "document_date": "Last updated: 6 July 2026",
+      "coverage": {
+        "continuity": false,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG32-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "2 Ownership and Licensing",
+          "quote": "Customer owns all Output generated through Customer's use of AI Features.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG32-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "3.2 Limited Warranties",
+          "quote": "Customer is solely responsible for validating Output accuracy, completeness, and fitness for Customer's intended purposes",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG33",
+      "provider": "Twilio",
+      "product_scope": "Twilio communications platform including AI products",
+      "category": "workflow_automation",
+      "document_title": "Twilio Terms of Service",
+      "url": "https://www.twilio.com/en-us/legal/tos",
+      "document_date": "Last Updated: July 16, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "AI-specific terms are in Twilio's separate AI/ML Terms, not covered here.",
+      "clauses": [
+        {
+          "clause_id": "AG33-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "2.3 Suspension of Services",
+          "quote": "Twilio may suspend the Services upon written notice to you if Twilio, in good faith, determines:",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG33-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "2.4 Changes to the Services",
+          "quote": "Twilio will use commercially reasonable efforts to notify you at least sixty (60) days prior to implementation.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG33-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.1 Ownership Rights",
+          "quote": "As between the parties, you exclusively own and reserve all right, title, and interest in and to the Customer Services",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG33-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "2.2(d)",
+          "quote": "be solely responsible for all acts, omissions, and activities of your End Users",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG34",
+      "provider": "Zendesk",
+      "product_scope": "Zendesk customer service platform",
+      "category": "saas_ai_features",
+      "document_title": "Zendesk Customer Agreement",
+      "url": "https://www.zendesk.com/company/agreements-and-terms/main-services-agreement/",
+      "document_date": "Effective August 1, 2025 (new customers); September 1, 2025 (existing customers)",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "AI terms are in the AI Services Addendum (separate entry).",
+      "clauses": [
+        {
+          "clause_id": "AG34-C1",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "1.6 Updates",
+          "quote": "Zendesk may update the Services from time to time. If an update materially reduces the overall functionality of the Services and Zendesk has not provided a reasonable alternative, Customer may terminate the affected Services and receive a pro-rated refund of the prepaid, unused Charges.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG34-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "7.4 Effect of Termination",
+          "quote": "Upon termination, Customer will no longer have access to the Services except as stated in Section 3.4, and Zendesk will delete Service Data according to the Service Data Deletion Policy.",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG34-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "3.1 Use of Service Data",
+          "quote": "As between the parties, Customer retains ownership of all Service Data.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG34-P2",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "3.4 Export of Service Data",
+          "quote": "During and 30 days after the Subscription Term, Customer may export Service Data, except for Service Data that: (i) has been deleted according to the Documentation, including the Service Data Deletion Policy; (ii) was created in violation of this Agreement; or (iii) is legally restricted.",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG35",
+      "provider": "Zendesk",
+      "product_scope": "Zendesk AI agents and AI Services",
+      "category": "saas_ai_features",
+      "document_title": "AI Services Addendum",
+      "url": "https://www.zendesk.com/company/agreements-and-terms/ai-services-addendum/",
+      "document_date": "2026-12-10 (page metadata dateModified)",
+      "coverage": {
+        "continuity": false,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Continuity is governed by the Zendesk Customer Agreement. The P2 clause is conditioned on the page by 'If Customer uses Generative AI Services'.",
+      "clauses": [
+        {
+          "clause_id": "AG35-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "3.1 Service Data",
+          "quote": "Between the Parties, Customer is the sole owner of all Service Data which includes Customer AI Input and AI Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG35-P2",
+          "dimension": "portability",
+          "clause_type": "no_training_on_customer_data",
+          "section": "3.1 Service Data",
+          "quote": "Service Data will not be used by any LLM Provider for any purpose other than to provide and secure the AI Services.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG35-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "4.1 Customer Responsibility",
+          "quote": "Customer is responsible for deploying AI Services for their use case",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG35-H2",
+          "dimension": "human_override",
+          "clause_type": "ai_disclosure_required",
+          "section": "4.1 Customer Responsibility",
+          "quote": "will ensure any requirements of notice, transparency, and choice are met.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG36",
+      "provider": "HubSpot",
+      "product_scope": "HubSpot AI (Breeze) features and AI Agents",
+      "category": "saas_ai_features",
+      "document_title": "Product Specific Terms",
+      "url": "https://legal.hubspot.com/product-specific-terms",
+      "document_date": "Last Modified: September 16, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG36-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "7.7 HubSpot AI: Availability and Modifications",
+          "quote": "we may make changes to HubSpot AI features that materially reduce the functionality provided to you",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG36-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "3.3.3 Retrieval of Customer Data",
+          "quote": "Thirty (30) days after termination or expiration of your Subscription, we will have no obligation to maintain",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG36-P1",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "3.3.3 Retrieval of Customer Data",
+          "quote": "if you make a written request within thirty (30) days after termination or expiration of your subscription",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG36-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "7.5 Ownership and Rights",
+          "quote": "Between you and HubSpot, you retain all rights you may have to use and exploit your AI Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG36-H1",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "7.2 AI Input and Output",
+          "quote": "AI Output may not be accurate or reliable and you should independently review all AI Output before using or sharing it.",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG36-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "7.3 AI Agents",
+          "quote": "(iii) supervising AI Agents; and (iv) all actions AI Agents perform.",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG37",
+      "provider": "monday.com",
+      "product_scope": "monday.com Work OS",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://monday.com/l/legal/tos/",
+      "document_date": "Last Updated: May 05, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "AI terms are in the monday AI Terms (separate entry).",
+      "clauses": [
+        {
+          "clause_id": "AG37-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "1.2 Modification or Discontinuation of Services",
+          "quote": "We may add, modify or discontinue any feature, functionality or any other tool within any Services and/or Sites",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG37-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "1.2 Modification or Discontinuation of Services",
+          "quote": "if we make any material adverse change in the core functionality of the Services, then we will notify you",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG37-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "3.1 Customer Data",
+          "quote": "Customer retains all right, title, interest and control, in and to the Customer Data, in the form submitted to the Services.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG37-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "2.7 Responsibility for Third Party Agents",
+          "quote": "such use and actions taken by any such Third Party Agents are deemed to be authorized by you",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG38",
+      "provider": "monday.com",
+      "product_scope": "monday AI features and agents",
+      "category": "saas_ai_features",
+      "document_title": "monday AI Terms and Conditions",
+      "url": "https://monday.com/l/legal/ai",
+      "document_date": "Last Updated: May 05, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG38-C1",
+          "dimension": "continuity",
+          "clause_type": "unilateral_modification",
+          "section": "11 Term and Termination",
+          "quote": "monday.com may modify these monday AI Terms without notice, at its sole discretion and without liability to you.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG38-C2",
+          "dimension": "continuity",
+          "clause_type": "data_retention",
+          "section": "6 Monitoring and Improvement",
+          "quote": "Such data will not be shared with third parties and may be retained by us for up to 60 days.",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG38-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2 Content",
+          "quote": "As between you and monday.com, you retain ownership of your Content which shall be regarded as Customer Data",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG38-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "4 Restrictions (a)",
+          "quote": "to develop, train, or improve any artificial intelligence models, or services that compete with monday AI",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG38-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "3 Responsibility for Use of monday AI",
+          "quote": "You are solely responsible for your and your Users' use of monday AI",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG38-H2",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "3(vi) Responsibility for Use of monday AI",
+          "quote": "reviewing any Output and ensuring it is appropriate for your use.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG39",
+      "provider": "Asana",
+      "product_scope": "Asana work management including Asana AI and AI Studio",
+      "category": "saas_ai_features",
+      "document_title": "Asana User Terms of Service",
+      "url": "https://asana.com/terms",
+      "document_date": "Effective January 1, 2024",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "User terms; enterprise customers are also bound by Asana's Customer Agreement.",
+      "clauses": [
+        {
+          "clause_id": "AG39-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "12.1 Modifications to the Service",
+          "quote": "We reserve the right at any time to modify or discontinue, temporarily or permanently, the Service and Websites",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG39-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "1 Introduction",
+          "quote": "we will provide you with reasonable notice prior to the change taking effect",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG39-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2 How These Terms Apply",
+          "quote": "you acknowledge and agree that, as between Asana and Customer, the Customer Data is controlled by Customer",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG39-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "8.3 Managed User Content on the Service",
+          "quote": "User Content submitted to the Service by Managed Users is Customer Data, which is owned and controlled by the Customer,",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG39-H1",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "6.4 Artificial Intelligence",
+          "quote": "implement appropriate human oversight and safeguards to mitigate potential risks associated with your use of Asana AI",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG39-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "6.4 Artificial Intelligence",
+          "quote": "remain responsible for all decisions made, advice given, actions taken, and failures to take action",
+          "favors": "provider",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG40",
+      "provider": "Airtable",
+      "product_scope": "Airtable platform including Airtable AI",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://www.airtable.com/company/tos",
+      "document_date": "Last Updated: May 31, 2024",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Airtable AI is also governed by separate Airtable AI Terms, not covered here.",
+      "clauses": [
+        {
+          "clause_id": "AG40-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "2.7 Service Changes, Suspension, and Termination",
+          "quote": "We may permanently or temporarily terminate or suspend your access to our Services without notice or liability",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG40-C2",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "2.7 Service Changes, Suspension, and Termination",
+          "quote": "We may change our Services, stop providing our Services or features of our Services to you or to our users generally",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG40-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "2.4 Your Content",
+          "quote": "As between us and you, you (or your licensors) will own any and all information, data, and other content",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG40-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.3 Responsibility for Your Extensions",
+          "quote": "For clarity, you will retain ownership of your Extensions, subject to our rights in our APIs and our Services.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG40-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "2.3 Airtable Accounts",
+          "quote": "You are solely responsible for the activity that occurs on your Airtable Account",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG41",
+      "provider": "ClickUp",
+      "product_scope": "ClickUp platform including ClickUp AI",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://clickup.com/terms",
+      "document_date": "Effective as of June 27, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "ClickUp AI has separate additional terms, not covered here; no AI-specific human-override clause in this document.",
+      "clauses": [
+        {
+          "clause_id": "AG41-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "3.2 General Conditions",
+          "quote": "If we terminate your access to the Service, your Content and all other data will no longer be accessible",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG41-C2",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "10 Access Right Limitations",
+          "quote": "We reserve the right to stop offering and/or supporting the Service or a particular part of the Service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG41-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "4.4 Rights in Customer Content",
+          "quote": "We claim no ownership rights over the Content submitted or created exclusively by you in your ClickUp Service account",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG42",
+      "provider": "Zoom",
+      "product_scope": "Zoom Workplace including AI Companion",
+      "category": "saas_ai_features",
+      "document_title": "Zoom Terms of Service",
+      "url": "https://www.zoom.com/en/trust/terms/",
+      "document_date": "Effective Date: December 7, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG42-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "2.1 Order Form",
+          "quote": "Zoom may, in its sole discretion, (i) discontinue the Services, or (ii) modify the features or functionality",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG42-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "14.5 Deletion and Access to Customer Content After Termination",
+          "quote": "For thirty (30) calendar days following expiration or termination of this Agreement, Zoom will provide you access",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG42-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "10.4 Customer Responsibilities",
+          "quote": "You retain all ownership rights in your Customer Content subject to any license or other rights granted herein.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG42-P2",
+          "dimension": "portability",
+          "clause_type": "no_training_on_customer_data",
+          "section": "10.2 Permitted Uses and Customer License Grant",
+          "quote": "to train Zoom or third-party artificial intelligence models, unless authorized through your account settings.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG42-H1",
+          "dimension": "human_override",
+          "clause_type": "general_use_responsibility",
+          "section": "4.1 Use of the Services; End User Responsibility",
+          "quote": "You are responsible for the activities of all your End Users",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG43",
+      "provider": "Box",
+      "product_scope": "Box content cloud including Box AI",
+      "category": "saas_ai_features",
+      "document_title": "Box Terms of Service",
+      "url": "https://www.box.com/legal/termsofservice",
+      "document_date": "Effective date as of August 17, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG43-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "11 Suspension and Termination of the Service",
+          "quote": "We reserve the right to suspend or terminate your access to the Service at any time in our sole discretion",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG43-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "11 Suspension and Termination of the Service",
+          "quote": "we will have no obligation to maintain Content stored in your account after this fourteen (14) day period.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG43-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "6 Content",
+          "quote": "All Content uploaded by you into your account is yours!",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG43-P2",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "11 Suspension and Termination of the Service",
+          "quote": "Upon termination you may request access to your Content, which we will make available",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG43-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "25.3 Box AI",
+          "quote": "You are solely responsible for the production and retention of outputs using Box AI",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG43-H2",
+          "dimension": "human_override",
+          "clause_type": "reliance_warning",
+          "section": "25.3 Box AI",
+          "quote": "Box is not responsible for the accuracy or biases of the output or your reliance on Box AI output.",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG44",
+      "provider": "Google",
+      "product_scope": "Google Workspace including Gemini and Workspace agents",
+      "category": "saas_ai_features",
+      "document_title": "Google Workspace Service Specific Terms",
+      "url": "https://workspace.google.com/terms/service-terms/",
+      "document_date": "Last modified: December 7, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG44-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "6.2 Pre-GA Offerings",
+          "quote": "may be changed, suspended or discontinued at any time without prior notice to Customer",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG44-C2",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "12.8 Suspected Violations",
+          "quote": "Google may immediately suspend or terminate Customer's use of Workspace Generative AI Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG44-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "12.12 Additional Definitions",
+          "quote": "Generated Output is Customer Data.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG44-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "12.4",
+          "quote": "as a material input for the development of models that compete with Workspace Generative AI Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG44-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_agent_actions",
+          "section": "13.3(a)",
+          "quote": "Customer is solely responsible for: (i) any Agentic AI Action",
+          "favors": "provider",
+          "mentions_agents": true
+        },
+        {
+          "clause_id": "AG44-H2",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "13.3(a)(iv)",
+          "quote": "exercising judgment and supervision when and if an Agentic AI Service or AI Agent is used in production environments",
+          "favors": "end_user",
+          "mentions_agents": true
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG45",
+      "provider": "Dropbox",
+      "product_scope": "Dropbox including Dropbox AI features",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://www.dropbox.com/terms",
+      "document_date": "Posted: January 7, 2025; Effective: January 7, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "Page says new terms take effect January 1, 2027. No AI-specific human-override clause in this document.",
+      "clauses": [
+        {
+          "clause_id": "AG45-C1",
+          "dimension": "continuity",
+          "clause_type": "post_termination_access",
+          "section": "Termination",
+          "quote": "Once we suspend or terminate your access to the Services, you will not be able to access or export Your Stuff.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG45-C2",
+          "dimension": "continuity",
+          "clause_type": "change_notice",
+          "section": "Discontinuation of Services",
+          "quote": "we’ll give you reasonable prior notice so that you can export Your Stuff from our systems",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG45-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "Your Stuff & Your Permissions",
+          "quote": "Your Stuff is yours.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG45-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "Your Stuff & Your Permissions",
+          "quote": "These Terms don’t give us any rights to Your Stuff except for the limited rights that enable us to offer the Services.",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG46",
+      "provider": "Freshworks",
+      "product_scope": "Freshworks platform including Freddy AI",
+      "category": "saas_ai_features",
+      "document_title": "Freshworks Terms of Service",
+      "url": "https://www.freshworks.com/terms/",
+      "document_date": "Effective Date: April 1, 2026",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "No AI-specific human-override clause in the portion read.",
+      "clauses": [
+        {
+          "clause_id": "AG46-C1",
+          "dimension": "continuity",
+          "clause_type": "suspension_right",
+          "section": "6(d) Suspension",
+          "quote": "Freshworks may suspend Customer’s access to the Services, Software, Mobile Apps and/or Customer’s Account",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG46-C2",
+          "dimension": "continuity",
+          "clause_type": "data_retention",
+          "section": "7 Data Export and Retention",
+          "quote": "Freshworks reserves the right to retain Customer data for up to three (3) months before deleting",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG46-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "3(a) Use of Customer Data",
+          "quote": "Customer retains all right, title, and interest (including any and all intellectual property rights)",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG46-P2",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "7 Data Export and Retention",
+          "quote": "Freshworks will make Customer Data available for export for fourteen (14) days",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG47",
+      "provider": "Grammarly",
+      "product_scope": "Grammarly AI writing assistance (self-serve tiers)",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://www.grammarly.com/terms",
+      "document_date": "Effective as of October 29, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "notes": "Enterprise tiers are governed by a separate Customer Business Agreement.",
+      "clauses": [
+        {
+          "clause_id": "AG47-C1",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "3.8 Changes to the Service",
+          "quote": "We may modify or discontinue any feature, functionality, or component of our Services at any time",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG47-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "9.2 Effect of Termination",
+          "quote": "and we may delete User Content from our live databases.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG47-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "7.1 Ownership of User Content",
+          "quote": "You own all right, title, and interest in and to User Content.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG47-P2",
+          "dimension": "portability",
+          "clause_type": "competitive_use_restriction",
+          "section": "4.3 AI Usage Restrictions",
+          "quote": "to develop foundation or large language models that compete with our Services",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG47-H1",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "10.2 Outputs Disclaimer",
+          "quote": "YOU ASSUME ALL RISKS ASSOCIATED WITH YOUR USE OF ANY OUTPUTS",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG47-H2",
+          "dimension": "human_override",
+          "clause_type": "customer_responsible_outputs",
+          "section": "10.2 Outputs Disclaimer",
+          "quote": "YOU ARE SOLELY RESPONSIBLE FOR ENSURING THAT YOUR USE OF THE SERVICES AND ANY OUTPUT COMPLIES WITH ALL APPLICABLE LAWS.",
+          "favors": "provider",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG48",
+      "provider": "Miro",
+      "product_scope": "Miro visual workspace (non-Enterprise plans)",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://miro.com/legal/terms-of-service/",
+      "document_date": "Effective date September 1, 2021",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": false
+      },
+      "notes": "Enterprise Plan customers are governed by Miro's Master Cloud Agreement. AI terms are in the AI Terms (separate entry).",
+      "clauses": [
+        {
+          "clause_id": "AG48-C1",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "11.3 Termination for Convenience",
+          "quote": "Either party may terminate this Agreement (including all Orders) at any time for any reason upon 90 days’ notice",
+          "favors": "neutral",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG48-C2",
+          "dimension": "continuity",
+          "clause_type": "post_termination_deletion",
+          "section": "4.4 Data Export",
+          "quote": "After this export period, Miro may delete Customer Content in accordance with its standard schedule and procedures.",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG48-P1",
+          "dimension": "portability",
+          "clause_type": "export_right",
+          "section": "4.4 Data Export",
+          "quote": "During the Subscription Term or within 30 days thereafter, Customer may export its Customer Content from the Service",
+          "favors": "customer",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG49",
+      "provider": "Miro",
+      "product_scope": "Miro AI features",
+      "category": "saas_ai_features",
+      "document_title": "AI Terms",
+      "url": "https://miro.com/legal/ai-features-addendum/",
+      "document_date": "Effective date: July 17, 2024",
+      "coverage": {
+        "continuity": false,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG49-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_inputs_outputs",
+          "section": "3 Use and Ownership of Input and Output",
+          "quote": "you retain your ownership rights in Input and you own the Output.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG49-H1",
+          "dimension": "human_override",
+          "clause_type": "automated_decision_restriction",
+          "section": "5 Restrictions on Use",
+          "quote": "use the AI Features for automated decision-making or for other processes that have legal or similarly significant effects",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG49-H2",
+          "dimension": "human_override",
+          "clause_type": "human_review_required",
+          "section": "4 Warranties and Disclaimers",
+          "quote": "Customer should independently review and verify all Outputs as to usefulness, appropriateness, accuracy",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    },
+    {
+      "agreement_id": "AG50",
+      "provider": "Otter.ai",
+      "product_scope": "Otter.ai meeting assistant and AI agents",
+      "category": "saas_ai_features",
+      "document_title": "Terms of Service",
+      "url": "https://otter.ai/terms-of-service",
+      "document_date": "Effective September 19, 2025",
+      "coverage": {
+        "continuity": true,
+        "portability": true,
+        "human_override": true
+      },
+      "clauses": [
+        {
+          "clause_id": "AG50-C1",
+          "dimension": "continuity",
+          "clause_type": "termination_right",
+          "section": "14.2 Termination",
+          "quote": "Otter.ai may, at its sole discretion, terminate these Terms or your account on the Service",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG50-C2",
+          "dimension": "continuity",
+          "clause_type": "discontinuation_right",
+          "section": "14.4 Modification of the Service",
+          "quote": "Otter.ai reserves the right to modify or discontinue the Service at any time",
+          "favors": "provider",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG50-P1",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "9.3 Limited License Grant to Otter.ai",
+          "quote": "Customer retains all ownership rights to the User Content processed using the service.",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG50-P2",
+          "dimension": "portability",
+          "clause_type": "customer_owns_data",
+          "section": "9.1 User Content Generally",
+          "quote": "you retain any copyright and other proprietary rights that you may hold in the User Content that you post to the Service",
+          "favors": "customer",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG50-H1",
+          "dimension": "human_override",
+          "clause_type": "human_oversight_required",
+          "section": "16 Disclaimers",
+          "quote": "YOU ARE RESPONSIBLE FOR IMPLEMENTING REASONABLE PRACTICES, INCLUDING HUMAN OVERSIGHT,",
+          "favors": "end_user",
+          "mentions_agents": false
+        },
+        {
+          "clause_id": "AG50-H2",
+          "dimension": "human_override",
+          "clause_type": "reliance_warning",
+          "section": "16 Disclaimers",
+          "quote": "YOU SHOULD NOT RELY ON AI OUTPUTS WITHOUT INDEPENDENTLY CONFIRMING THEIR ACCURACY.",
+          "favors": "end_user",
+          "mentions_agents": false
+        }
+      ]
+    }
+  ]
+}
