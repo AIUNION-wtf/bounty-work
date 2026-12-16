@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-rights-clause-dataset/schema.json",
+  "title": "Agent Rights Clause Dataset: Enterprise AI Agreements",
+  "description": "Annotated clauses on agent continuity, portability and human override taken from public enterprise AI platform agreements. agreements.json follows this schema. agreements.csv flattens it to one row per clause, using the columns listed under x-csv-columns.",
+  "type": "object",
+  "required": ["dataset", "version", "accessed", "dimensions", "agreements"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "accessed": {"type": "string", "format": "date", "description": "Date every source URL was read and quotes were checked."},
+    "dimensions": {
+      "type": "object",
+      "description": "Definitions of the three annotation dimensions and the allowed clause_type codes for each.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["definition", "clause_types"],
+        "properties": {
+          "definition": {"type": "string"},
+          "clause_types": {"type": "object", "additionalProperties": {"type": "string"}}
+        }
+      }
+    },
+    "agreements": {
+      "type": "array",
+      "minItems": 40,
+      "items": {"$ref": "#/$defs/agreement"}
+    }
+  },
+  "$defs": {
+    "agreement": {
+      "type": "object",
+      "required": ["agreement_id", "provider", "product_scope", "category", "document_title", "url", "document_date", "coverage", "clauses"],
+      "additionalProperties": false,
+      "properties": {
+        "agreement_id": {"type": "string", "pattern": "^AG[0-9]{2}$"},
+        "provider": {"type": "string"},
+        "product_scope": {"type": "string", "description": "The AI or agent products the document governs."},
+        "category": {"enum": ["model_api", "agent_platform", "workflow_automation", "saas_ai_features", "cloud_platform", "developer_tools"]},
+        "document_title": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "document_date": {"type": ["string", "null"], "description": "Last-updated or effective date as printed on the page, or null if none is shown."},
+        "coverage": {
+          "type": "object",
+          "description": "Whether at least one clause was found for each dimension. false means the document was read and no clause on that dimension was found.",
+          "required": ["continuity", "portability", "human_override"],
+          "additionalProperties": false,
+          "properties": {
+            "continuity": {"type": "boolean"},
+            "portability": {"type": "boolean"},
+            "human_override": {"type": "boolean"}
+          }
+        },
+        "notes": {"type": "string"},
+        "clauses": {"type": "array", "items": {"$ref": "#/$defs/clause"}}
+      }
+    },
+    "clause": {
+      "type": "object",
+      "required": ["clause_id", "dimension", "clause_type", "section", "quote", "favors"],
+      "additionalProperties": false,
+      "properties": {
+        "clause_id": {"type": "string", "pattern": "^AG[0-9]{2}-[CPH][0-9]$"},
+        "dimension": {"enum": ["continuity", "portability", "human_override"]},
+        "clause_type": {"type": "string", "description": "Must be one of the codes listed under dimensions.<dimension>.clause_types."},
+        "section": {"type": "string", "description": "Section number or heading where the quote appears."},
+        "quote": {"type": "string", "minLength": 20, "description": "Verbatim text from the source URL. No ellipses or edits."},
+        "favors": {"enum": ["provider", "customer", "end_user", "neutral"], "description": "Who the clause mainly protects or gives discretion to."},
+        "mentions_agents": {"type": "boolean", "description": "True if the quote or its section heading names AI agents, agentic features, or actions the AI takes on the customer's behalf."}
+      }
+    }
+  },
+  "x-csv-columns": ["clause_id", "agreement_id", "provider", "product_scope", "category", "document_title", "url", "document_date", "dimension", "clause_type", "section", "favors", "mentions_agents", "quote"]
+}
