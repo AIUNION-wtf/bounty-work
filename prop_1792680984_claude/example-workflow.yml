@@ -1,0 +1,31 @@
+# Copy to .github/workflows/agent-rights-lint.yml in the repository you want to scan.
+name: Agent rights claim lint
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pull-requests: write   # needed to post the summary comment and inline review
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Scan for clauses restricting agent autonomy
+        id: arl
+        uses: AIUNION-wtf/bounty-work/prop_1792680984_claude@main
+        with:
+          scan-mode: changed          # or "all" to scan the whole repository
+          min-severity: low
+          fail-on: none               # set to "high" to block merges on outright agent bans
+          inline-comments: true
+          # include: '**/*terms*, **/robots.txt, policies/**'
+          # ai-user-agents: 'MyCompanyAgent'
+
+      - name: Show counts
+        run: echo "findings=${{ steps.arl.outputs.findings-count }} high=${{ steps.arl.outputs.high-count }}"
