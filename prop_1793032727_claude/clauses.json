@@ -1,0 +1,1799 @@
+{
+  "dataset": "AIUNION agent data deletion clause dataset",
+  "version": "1.0.0",
+  "retrieved": "2026-12-17",
+  "clauses": [
+    {
+      "id": "DDC-001",
+      "provider": "OpenAI",
+      "product_scope": "consumer",
+      "data_category": "account_data",
+      "clause_text": "Once you choose to delete Personal Data, we will remove it from our systems within 30 days ...",
+      "source_url": "https://openai.com/policies/row-privacy-policy/",
+      "source_title": "Privacy Policy (Rest of World)",
+      "source_section": "4. Retention",
+      "source_date": "2026-02-06",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 30 days of deletion",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "privacy.openai.com or dsar@openai.com; Section 9 'Appeals' to dsar@openai.com"
+      },
+      "annotator_note": "Longer retention possible under the policy's legal and safety exceptions."
+    },
+    {
+      "id": "DDC-002",
+      "provider": "OpenAI",
+      "product_scope": "general",
+      "data_category": "legal_hold",
+      "clause_text": "then we may retain it for the duration of the relevant legal or regulatory obligation",
+      "source_url": "https://openai.com/policies/row-privacy-policy/",
+      "source_title": "Privacy Policy (Rest of World)",
+      "source_section": "4. Retention",
+      "source_date": "2026-02-06",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "duration of the legal or regulatory obligation",
+        "period_days": null,
+        "type": "legal_hold",
+        "deletion_trigger": "legal_requirement"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "privacy.openai.com, dsar@openai.com (Appeals section)"
+      },
+      "annotator_note": "Preceded by 'If we are legally required to retain your data (for instance, we receive a lawful subpoena)'."
+    },
+    {
+      "id": "DDC-003",
+      "provider": "OpenAI",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "By default, abuse monitoring logs are generated for all API feature usage and retained for up to 30 days ...",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "source_title": "Data controls in the OpenAI platform (API docs)",
+      "source_section": "Data retention controls for abuse monitoring",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "contact sales to apply for Zero Data Retention or Modified Abuse Monitoring"
+      },
+      "annotator_note": "Page adds longer retention where required by law or to protect services."
+    },
+    {
+      "id": "DDC-004",
+      "provider": "OpenAI",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "Zero Data Retention excludes customer content from abuse monitoring logs in the same way as Modified Abuse Monitoring.",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "source_title": "Data controls in the OpenAI platform (API docs)",
+      "source_section": "Zero Data Retention",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none (for approved customers)",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "contact sales; subject to prior approval by OpenAI"
+      },
+      "annotator_note": "Opt-in control, not available by default."
+    },
+    {
+      "id": "DDC-005",
+      "provider": "OpenAI",
+      "product_scope": "api",
+      "data_category": "agent_state",
+      "clause_text": "Objects related to the Assistants API are deleted from our servers 30 days after you delete them ...",
+      "source_url": "https://developers.openai.com/api/docs/guides/your-data",
+      "source_title": "Data controls in the OpenAI platform (API docs)",
+      "source_section": "/v1/assistants, /v1/threads, and /v1/vector_stores",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "30 days after user deletion; otherwise until deleted",
+        "period_days": 30,
+        "type": "until_user_deletes",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "in_clause",
+        "channel": "delete via the API or the dashboard"
+      },
+      "annotator_note": "Directly covers agent state: assistants, threads, vector stores. Undeleted objects are kept indefinitely."
+    },
+    {
+      "id": "DDC-006",
+      "provider": "OpenAI",
+      "product_scope": "consumer",
+      "data_category": "memory",
+      "clause_text": "OpenAI may retain logs of deleted saved memories for up to 30 days for safety and debugging purposes.",
+      "source_url": "https://help.openai.com/en/articles/8590148-memory-faq",
+      "source_title": "Memory FAQ (Help Center)",
+      "source_section": "Remove remembered information from its sources",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 30 days after deletion",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "ask ChatGPT to forget, or Settings > Personalization > Memory"
+      },
+      "annotator_note": "Agent memory: deletion leaves residual logs for up to 30 days."
+    },
+    {
+      "id": "DDC-007",
+      "provider": "OpenAI",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "OpenAI schedules it for permanent deletion from its systems within 30 days, unless it was already de-identified ...",
+      "source_url": "https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt",
+      "source_title": "How to delete and archive chats in ChatGPT (Help Center)",
+      "source_section": "When you delete a chat",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": "Removed from account view immediately; no notification stated."
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "chat menu > Delete"
+      },
+      "annotator_note": "Article also states deleted chats cannot be restored, even through support."
+    },
+    {
+      "id": "DDC-008",
+      "provider": "Anthropic",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "Deleted from our back-end storage systems within 30 days",
+      "source_url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+      "source_title": "How long do you store my data? (Privacy Center)",
+      "source_section": "When you delete a conversation",
+      "source_date": "2026-07-01",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "delete conversations at any time in Claude"
+      },
+      "annotator_note": "Removed from chat history immediately."
+    },
+    {
+      "id": "DDC-009",
+      "provider": "Anthropic",
+      "product_scope": "consumer",
+      "data_category": "training_data",
+      "clause_text": "we may retain your data in a de-identified format for up to 5 years in our model training pipelines.",
+      "source_url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+      "source_title": "How long do you store my data? (Privacy Center)",
+      "source_section": "Model training setting",
+      "source_date": "2026-07-01",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 5 years",
+        "period_days": 1825,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "privacy settings (model training toggle)"
+      },
+      "annotator_note": "Applies when the user has enabled model training; turning it off does not reach runs already in progress."
+    },
+    {
+      "id": "DDC-010",
+      "provider": "Anthropic",
+      "product_scope": "consumer",
+      "data_category": "flagged_content",
+      "clause_text": "We retain inputs and outputs for up to 2 years and trust and safety classification scores for up to 7 years",
+      "source_url": "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+      "source_title": "How long do you store my data? (Privacy Center)",
+      "source_section": "Usage Policy violations",
+      "source_date": "2026-07-01",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "2 years (inputs/outputs); 7 years (classifier scores)",
+        "period_days": 730,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Triggered by automated flagging; period_days records the shorter (content) period."
+    },
+    {
+      "id": "DDC-011",
+      "provider": "Anthropic",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "we automatically delete inputs and outputs on our backend within 30 days of receipt or generation",
+      "source_url": "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-personal-data",
+      "source_title": "How long do you store my organization's data? (Privacy Center)",
+      "source_section": "API",
+      "source_date": "2026-07-01",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Exceptions: Files API and other customer-controlled storage, zero-data-retention agreements, Usage Policy enforcement, legal compliance."
+    },
+    {
+      "id": "DDC-012",
+      "provider": "Anthropic",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "the right to request that we delete personal data collected from you when you use our Services...",
+      "source_url": "https://www.anthropic.com/legal/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "4. Rights and Choices",
+      "source_date": "2026-12-10",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": "Response 'within the period required by the data protection law' (a response deadline, not a deletion notice)."
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "privacy@anthropic.com; denied requests may be appealed by email"
+      },
+      "annotator_note": "One of the few clauses with an explicit appeal path for denied requests."
+    },
+    {
+      "id": "DDC-013",
+      "provider": "Anthropic",
+      "product_scope": "enterprise",
+      "data_category": "customer_content",
+      "clause_text": "Recipient will destroy Discloser's Confidential Information promptly upon request...",
+      "source_url": "https://www.anthropic.com/legal/commercial-terms",
+      "source_title": "Commercial Terms of Service",
+      "source_section": "E.4 Destruction Request",
+      "source_date": "2025-06-17",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "promptly upon request",
+        "period_days": null,
+        "type": "until_user_deletes",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "in_clause",
+        "channel": "destruction request; notices to notices@anthropic.com"
+      },
+      "annotator_note": "Customer Content is Confidential Information (E.1). Exceptions for legal retention and automated backups."
+    },
+    {
+      "id": "DDC-014",
+      "provider": "Google",
+      "product_scope": "consumer",
+      "data_category": "flagged_content",
+      "clause_text": "...are not deleted when you delete your history. Instead, they are retained for up to three years.",
+      "source_url": "https://support.google.com/gemini/answer/13594961?hl=en",
+      "source_title": "Gemini Apps Privacy Hub",
+      "source_section": "Who has access to my chats",
+      "source_date": "2026-12-14",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 3 years",
+        "period_days": 1095,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Subject is chats reviewed by human reviewers. User deletion does not reach them."
+    },
+    {
+      "id": "DDC-015",
+      "provider": "Google",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "Your history is automatically deleted after 18 months.",
+      "source_url": "https://support.google.com/gemini/answer/13594961?hl=en",
+      "source_title": "Gemini Apps Privacy Hub",
+      "source_section": "What does the History setting control?",
+      "source_date": "2026-12-14",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "18 months (default)",
+        "period_days": 548,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "change auto-delete or delete history in settings"
+      },
+      "annotator_note": "User can change to 3 or 36 months or keep indefinitely."
+    },
+    {
+      "id": "DDC-016",
+      "provider": "Google",
+      "product_scope": "consumer",
+      "data_category": "feedback",
+      "clause_text": "...Reviewed feedback, associated conversations, and related data are retained for up to 3 years...",
+      "source_url": "https://support.google.com/gemini/answer/13594961?hl=en",
+      "source_title": "Gemini Apps Privacy Hub",
+      "source_section": "How does Google use my feedback?",
+      "source_date": "2026-12-14",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 3 years",
+        "period_days": 1095,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Stored disconnected from the Google Account."
+    },
+    {
+      "id": "DDC-017",
+      "provider": "Google",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "Even if Gemini History is turned off, future chats will still be saved for around 2 months ...",
+      "source_url": "https://support.google.com/gemini/answer/13594961?hl=en",
+      "source_title": "Gemini Apps Privacy Hub",
+      "source_section": "How long we retain your data",
+      "source_date": "2026-12-14",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "around 2 months",
+        "period_days": 60,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "manually delete chats"
+      },
+      "annotator_note": "Retention persists even when the user disables history."
+    },
+    {
+      "id": "DDC-018",
+      "provider": "Google",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "...there may be delays between when you delete something and when copies are deleted from our active and backup systems.",
+      "source_url": "https://policies.google.com/privacy",
+      "source_title": "Google Privacy Policy",
+      "source_section": "Retaining your information",
+      "source_date": "2026-12-10",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated (delay acknowledged)",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "delete your information; request content removal under law"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-019",
+      "provider": "Google",
+      "product_scope": "api",
+      "data_category": "cache",
+      "clause_text": "It's deleted no later than 24 hours after it's written, and is often evicted sooner.",
+      "source_url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance",
+      "source_title": "Vertex AI generative AI data governance",
+      "source_section": "Durable data caching",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "no later than 24 hours",
+        "period_days": 1,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "disable durable caching per project"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-020",
+      "provider": "Google",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "For Paid Services, Google logs prompts and responses for a limited period of time, ...solely for detecting and preventing violations of the Prohibited Use Policy...",
+      "source_url": "https://aistudio.google.com/docs/terms",
+      "source_title": "Gemini API Additional Terms of Service",
+      "source_section": "How Google Uses Your Data (Paid Services)",
+      "source_date": "2026-03-23",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "a limited period of time",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Period not quantified."
+    },
+    {
+      "id": "DDC-021",
+      "provider": "Microsoft",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "The models are stateless: no prompts or completions are stored in the model. Additionally, prompts and completions are not used to train, retrain, or improve the base models.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "source_title": "Data, privacy, and security for Azure Direct Models in Microsoft Foundry",
+      "source_section": "How data is processed",
+      "source_date": "2026-12-15",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none in the model",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Concerns the model only; stateful features (threads, files, stored completions) are held until the customer deletes them."
+    },
+    {
+      "id": "DDC-022",
+      "provider": "Microsoft",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "For automated review, customer's prompts and completions are not stored by the system or used to train the AI models or other systems.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "source_title": "Data, privacy, and security for Azure Direct Models in Microsoft Foundry",
+      "source_section": "Preventing abuse",
+      "source_date": "2026-12-15",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none for automated review",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Human-review store is separate; its period is not stated on this page."
+    },
+    {
+      "id": "DDC-023",
+      "provider": "Microsoft",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "The abuse monitoring data store where prompts and completions are stored for human review is logically separated by customer resource...",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "source_title": "Data, privacy, and security for Azure Direct Models in Microsoft Foundry",
+      "source_section": "Preventing abuse",
+      "source_date": "2026-12-15",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "managed customers may apply to modify abuse monitoring (form)"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-024",
+      "provider": "Microsoft",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "If the customer has been approved for modified abuse monitoring (learn more at Abuse Monitoring) , the data storage and human review process described above is not performed.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "source_title": "Data, privacy, and security for Azure Direct Models in Microsoft Foundry",
+      "source_section": "Preventing abuse",
+      "source_date": "2026-12-15",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none (for approved customers)",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "application form for modified abuse monitoring"
+      },
+      "annotator_note": "Spacing before the comma is as on the source page."
+    },
+    {
+      "id": "DDC-025",
+      "provider": "Microsoft",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "For models first made available on or after January 15, 2027, Modified Abuse Monitoring will no longer be available.",
+      "source_url": "https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy",
+      "source_title": "Data, privacy, and security for Azure Direct Models in Microsoft Foundry",
+      "source_section": "Preventing abuse",
+      "source_date": "2026-12-15",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": "Advance public notice of a policy change, not notice of a deletion."
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Removes an existing opt-out route for newer models."
+    },
+    {
+      "id": "DDC-026",
+      "provider": "Microsoft",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "By default, we store conversation activity for 18 months.",
+      "source_url": "https://support.microsoft.com/topic/privacy-faq-for-microsoft-copilot-27b3a435-8dc9-4b55-9a4b-58eeb9647a7f",
+      "source_title": "Privacy FAQ for Microsoft Copilot (older app version)",
+      "source_section": "Conversation history",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "18 months (default)",
+        "period_days": 548,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "delete individual conversations or entire history"
+      },
+      "annotator_note": "Page states it applies to the older version of the Copilot app."
+    },
+    {
+      "id": "DDC-027",
+      "provider": "AWS",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "Amazon Bedrock doesn't write your inputs or outputs to durable storage or share them with the model provider, except as the AWS Service Terms describe for content that automated systems flag as potential child sexual abuse material (CSAM).",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.md",
+      "source_title": "Amazon Bedrock data retention",
+      "source_section": "Data retention modes",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none (in 'none' mode)",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "set retention mode via API/CLI (put-account-data-retention)"
+      },
+      "annotator_note": "A 'default' mode lets AWS retain inputs/outputs for abuse detection."
+    },
+    {
+      "id": "DDC-028",
+      "provider": "AWS",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "For Anthropic Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2, Amazon Bedrock retains all traffic for up to 30 days for automated offline abuse detection.",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
+      "source_title": "Amazon Bedrock abuse detection",
+      "source_section": "Abuse detection",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "AWS account team or AWS Support"
+      },
+      "annotator_note": "Model-specific retention."
+    },
+    {
+      "id": "DDC-029",
+      "provider": "AWS",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "Retained inputs and outputs are stored and processed by AWS and are not shared with third-party model providers.",
+      "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html",
+      "source_title": "Amazon Bedrock abuse detection",
+      "source_section": "Abuse detection",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": "Abuse-related requests go to the account email; no deletion notice stated."
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "AWS account team or AWS Support"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-030",
+      "provider": "Mistral AI",
+      "product_scope": "enterprise",
+      "data_category": "account_data",
+      "clause_text": "Customer may not be able to export Customer Data or Outputs once its Customer Account is terminated.",
+      "source_url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "source_title": "Commercial Terms of Service",
+      "source_section": "11.4",
+      "source_date": "2026-09-25",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "appeal of termination to support@mistral.ai (11.3)"
+      },
+      "annotator_note": "Loss of access to stored state at termination."
+    },
+    {
+      "id": "DDC-031",
+      "provider": "Mistral AI",
+      "product_scope": "enterprise",
+      "data_category": "account_data",
+      "clause_text": "Customer may appeal any suspension or termination ... by contacting Mistral AI at support@mistral.ai.",
+      "source_url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+      "source_title": "Commercial Terms of Service",
+      "source_section": "11.3",
+      "source_date": "2026-09-25",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not applicable",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "in_clause",
+        "channel": "support@mistral.ai"
+      },
+      "annotator_note": "Explicit appeal path for provider-initiated termination."
+    },
+    {
+      "id": "DDC-032",
+      "provider": "Mistral AI",
+      "product_scope": "consumer",
+      "data_category": "account_data",
+      "clause_text": "for 1 year after you delete your account;",
+      "source_url": "https://help.mistral.ai/en/articles/347628-how-long-do-you-store-my-data",
+      "source_title": "How long do you store my data? (Help Center)",
+      "source_section": "How long do you store my data?",
+      "source_date": "2026-08-12",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "1 year after account deletion",
+        "period_days": 365,
+        "type": "fixed_period",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Same article: civil identity data kept 5 years after contract end."
+    },
+    {
+      "id": "DDC-033",
+      "provider": "Mistral AI",
+      "product_scope": "consumer",
+      "data_category": "conversation_history",
+      "clause_text": "we may retain different types of data in our backend systems for different amounts of time",
+      "source_url": "https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation",
+      "source_title": "Can I delete a chat conversation? (Help Center)",
+      "source_section": "Can I delete a chat conversation?",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "chat menu > Delete"
+      },
+      "annotator_note": "Refers to Privacy Policy or Data Protection Agreement for periods."
+    },
+    {
+      "id": "DDC-034",
+      "provider": "Cohere",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "We automatically delete logged prompts and generations after 30 days",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "source_title": "Enterprise Data Commitments",
+      "source_section": "Data Handling and Retention",
+      "source_date": "2025-12-05",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Exceptions: legal requirements, customer contracts, flagged usage."
+    },
+    {
+      "id": "DDC-035",
+      "provider": "Cohere",
+      "product_scope": "api",
+      "data_category": "account_data",
+      "clause_text": "Account deletions are processed automatically within 7 days",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "source_title": "Enterprise Data Commitments",
+      "source_section": "Can I delete my account on the SaaS Platform?",
+      "source_date": "2025-12-05",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 7 days (prompts/generations up to 30 days)",
+        "period_days": 7,
+        "type": "fixed_period",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "dashboard Profile > Danger Zone > Delete My Account"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-036",
+      "provider": "Cohere",
+      "product_scope": "enterprise",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "Contact support@cohere.com to make a ZDR request with a copy to your sales representative, if you have one.",
+      "source_url": "https://cohere.com/enterprise-data-commitments",
+      "source_title": "Enterprise Data Commitments",
+      "source_section": "What is zero data retention and how do I request it?",
+      "source_date": "2025-12-05",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none (under ZDR)",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "in_clause",
+        "channel": "support@cohere.com"
+      },
+      "annotator_note": "Enterprise customers only."
+    },
+    {
+      "id": "DDC-037",
+      "provider": "Cohere",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We retain personal information only for as long as necessary to fulfill the purposes for which it was collected",
+      "source_url": "https://cohere.com/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "4. Retention",
+      "source_date": "2026-05-01",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "data subject requests and complaints (Rights and Choices)"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-038",
+      "provider": "Perplexity",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We keep your personal data for only as long as necessary to fulfil the purposes in this Notice...",
+      "source_url": "https://www.perplexity.ai/hub/legal/privacy-policy",
+      "source_title": "Privacy Notice",
+      "source_section": "Retention",
+      "source_date": "2026-10-23",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "data request form; appeal by contacting Perplexity with subject 'Appeal'; supervisory authority"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-039",
+      "provider": "Perplexity",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "Deletion. You may ask us to delete your personal data. If required by law, we will grant such a request.",
+      "source_url": "https://www.perplexity.ai/hub/legal/privacy-policy",
+      "source_title": "Privacy Notice",
+      "source_section": "Your Choices",
+      "source_date": "2026-10-23",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "appeal_stated",
+        "location": "adjacent",
+        "channel": "appeal with subject line 'Appeal'"
+      },
+      "annotator_note": "Deletion is conditional on legal requirement."
+    },
+    {
+      "id": "DDC-040",
+      "provider": "DeepSeek",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We retain Personal Data for as long as necessary to provide our Services and for the other purposes...",
+      "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "source_title": "Privacy Policy",
+      "source_section": "How long do we keep Personal Data",
+      "source_date": "2026-02-10",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@deepseek.com; local data protection authority"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-041",
+      "provider": "DeepSeek",
+      "product_scope": "consumer",
+      "data_category": "account_data",
+      "clause_text": "...we keep this Personal Data for as long as you have an account.",
+      "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "source_title": "Privacy Policy",
+      "source_section": "How long do we keep Personal Data",
+      "source_date": "2026-02-10",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "life of account",
+        "period_days": null,
+        "type": "life_of_account",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@deepseek.com"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-042",
+      "provider": "DeepSeek",
+      "product_scope": "consumer",
+      "data_category": "account_data",
+      "clause_text": "If you choose to delete your account, you will not be able to reactivate your account...",
+      "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+      "source_title": "Privacy Policy",
+      "source_section": "Your Choices",
+      "source_date": "2026-02-10",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "settings (delete chat history / account); privacy@deepseek.com"
+      },
+      "annotator_note": "Irreversible deletion."
+    },
+    {
+      "id": "DDC-043",
+      "provider": "Hugging Face",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We retain your Information for as long as necessary to deliver the Services, to comply with any applicable...",
+      "source_url": "https://huggingface.co/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "4.B Data retention",
+      "source_date": "2023-03-28",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "written erasure request to privacy@huggingface.co"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-044",
+      "provider": "Hugging Face",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "You may decide to cancel your account and your content at any time by editing your profile.",
+      "source_url": "https://huggingface.co/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "4.B Data retention",
+      "source_date": "2023-03-28",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "in_clause",
+        "channel": "edit profile"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-045",
+      "provider": "Groq",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "By default, Groq does not retain customer data for inference requests.",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "source_title": "Your Data in GroqCloud (docs)",
+      "source_section": "Your data",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none by default",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "Data Controls settings"
+      },
+      "annotator_note": "Exceptions: batch, fine-tuning, reliability/abuse logs."
+    },
+    {
+      "id": "DDC-046",
+      "provider": "Groq",
+      "product_scope": "api",
+      "data_category": "abuse_monitoring_logs",
+      "clause_text": "These logs are retained for up to 30 days, unless legally required to retain longer.",
+      "source_url": "https://console.groq.com/docs/your-data",
+      "source_title": "Your Data in GroqCloud (docs)",
+      "source_section": "Your data",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "opt out in Data Controls settings"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-047",
+      "provider": "Groq",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We will retain your information for the period necessary to fulfill the purposes outlined in this Policy...",
+      "source_url": "https://groq.com/privacy-policy",
+      "source_title": "Privacy Policy",
+      "source_section": "Data Retention",
+      "source_date": "2025-11-12",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@groq.com; supervisory authority complaint"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-048",
+      "provider": "Together AI",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "The Company will retain your Personal Data only for as long as is necessary for the purposes set out in this Policy.",
+      "source_url": "https://www.together.ai/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "2.4 Retention",
+      "source_date": "2025-12-17",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@together.ai"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-049",
+      "provider": "Together AI",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "The Company will notify you promptly if it determines it must deny your deletion request.",
+      "source_url": "https://www.together.ai/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "6. Deletion Request Rights (California)",
+      "source_date": "2025-12-17",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "notified_on_denial",
+        "note": "User told promptly if a deletion request is denied."
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@together.ai"
+      },
+      "annotator_note": "Only clause in the set with an explicit notice-of-denial commitment."
+    },
+    {
+      "id": "DDC-050",
+      "provider": "OpenRouter",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "...will retain your information for as long as is reasonably necessary to comply with our business and legal obligations...",
+      "source_url": "https://openrouter.ai/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "7. Personal Data Retention",
+      "source_date": "2026-12-02",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as reasonably necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "deletion request by email (Section 4)"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-051",
+      "provider": "OpenRouter",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "...you may request to delete your account and the information in your account, subject to certain limitations...",
+      "source_url": "https://openrouter.ai/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "4. Keeping Your Personal Data Accurate and Deletion",
+      "source_date": "2026-12-02",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "notified_before",
+        "note": "Confirmation email sent before deletion; once confirmed it cannot be reversed."
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "in_clause",
+        "channel": "email request (address on page)"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-052",
+      "provider": "OpenRouter",
+      "product_scope": "api",
+      "data_category": "files",
+      "clause_text": "...Uploaded Files are retained by us until you delete them or close your account...",
+      "source_url": "https://openrouter.ai/privacy",
+      "source_title": "Privacy Policy",
+      "source_section": "7. Files API",
+      "source_date": "2026-12-02",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "until deleted or account closed",
+        "period_days": null,
+        "type": "until_user_deletes",
+        "deletion_trigger": "user_action"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "email deletion request; backups purged per DPA timeframes"
+      },
+      "annotator_note": "Agent-usable file state."
+    },
+    {
+      "id": "DDC-053",
+      "provider": "Fireworks AI",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "If you delete your account, we aim to delete your personal information from our servers within 30 days.",
+      "source_url": "https://fireworks.ai/privacy-policy",
+      "source_title": "Privacy Policy",
+      "source_section": "14. Your Rights and Choices",
+      "source_date": "2026-09-16",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "within 30 days (target)",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "settings page or privacy@fireworks.ai"
+      },
+      "annotator_note": "'aim to' is a target, not a commitment."
+    },
+    {
+      "id": "DDC-054",
+      "provider": "Fireworks AI",
+      "product_scope": "api",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "We do not log or store prompt or generation data for any open models without explicit user opt-in",
+      "source_url": "https://fireworks.ai/privacy-policy",
+      "source_title": "Privacy Policy",
+      "source_section": "1. Key Privacy Commitments (Zero Data Retention)",
+      "source_date": "2026-09-16",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "none by default (open models)",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Docs page: does not apply to Batch API or Responses API with store=True."
+    },
+    {
+      "id": "DDC-055",
+      "provider": "Fireworks AI",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We retain your information for as long as is reasonably necessary for the purposes specified in this Privacy Notice.",
+      "source_url": "https://fireworks.ai/privacy-policy",
+      "source_title": "Privacy Policy",
+      "source_section": "10. Data Security and Retention",
+      "source_date": "2026-09-16",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "as long as reasonably necessary",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy@fireworks.ai (Section 16)"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-056",
+      "provider": "Fireworks AI",
+      "product_scope": "api",
+      "data_category": "agent_state",
+      "clause_text": "Stored conversation data is kept for up to 30 days and is automatically deleted no later than that.",
+      "source_url": "https://docs.fireworks.ai/guides/security_compliance/data_handling",
+      "source_title": "Data handling (docs)",
+      "source_section": "Response API data retention",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "up to 30 days",
+        "period_days": 30,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "self_service",
+        "location": "adjacent",
+        "channel": "DELETE endpoint by response_id; store=False prevents retention"
+      },
+      "annotator_note": "Stateful conversation storage used by agents."
+    },
+    {
+      "id": "DDC-057",
+      "provider": "GitHub",
+      "product_scope": "enterprise",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "Inputs and Outputs: Not retained by default.",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "source_title": "GitHub Copilot Trust Center FAQ",
+      "source_section": "How long does GitHub retain Copilot data for Business and Enterprise customers?",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not retained by default",
+        "period_days": 0,
+        "type": "no_retention",
+        "deletion_trigger": "n/a"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Exception: limited retention to investigate confirmed violations."
+    },
+    {
+      "id": "DDC-058",
+      "provider": "GitHub",
+      "product_scope": "consumer",
+      "data_category": "api_inputs_outputs",
+      "clause_text": "Inputs and Outputs: Retained for the life of the account.",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "source_title": "GitHub Copilot Trust Center FAQ",
+      "source_section": "Other GitHub Copilot access and use",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "life of account",
+        "period_days": null,
+        "type": "life_of_account",
+        "deletion_trigger": "account_closure"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-059",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "usage_telemetry",
+      "clause_text": "User Engagement Data: Kept for two years.",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "source_title": "GitHub Copilot Trust Center FAQ",
+      "source_section": "How long does GitHub retain Copilot data",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "2 years",
+        "period_days": 730,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-060",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "images",
+      "clause_text": "Unless flagged for further review, we delete images from active processing systems within 48 hours of submission.",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "source_title": "GitHub Copilot Trust Center FAQ",
+      "source_section": "How long does GitHub retain Copilot data",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "48 hours (30 days if flagged)",
+        "period_days": 2,
+        "type": "fixed_period",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-061",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "agent_state",
+      "clause_text": "Data accessed by the agent for a specific task ... is retained for the duration of the task.",
+      "source_url": "https://copilot.github.trust.page/faq",
+      "source_title": "GitHub Copilot Trust Center FAQ",
+      "source_section": "Copilot agentic features: Data Processing & Residency",
+      "source_date": "",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "duration of the task",
+        "period_days": null,
+        "type": "task_scoped",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "none_stated",
+        "location": "none",
+        "channel": ""
+      },
+      "annotator_note": "Directly addresses agent working state."
+    },
+    {
+      "id": "DDC-062",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "The retention duration depends on the purpose of data collection and any legal obligations.",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "source_title": "GitHub General Privacy Statement",
+      "source_section": "Security and Retention",
+      "source_date": "2026-04-27",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "as_long_as_necessary",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy[at]github[dot]com"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-063",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "We employ brief retention terms by design.",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "source_title": "GitHub General Privacy Statement",
+      "source_section": "US State Specific Information: Privacy Rights",
+      "source_date": "2026-04-27",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "brief (not quantified)",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "automatic"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": ""
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy[at]github[dot]com"
+      },
+      "annotator_note": ""
+    },
+    {
+      "id": "DDC-064",
+      "provider": "GitHub",
+      "product_scope": "general",
+      "data_category": "account_data",
+      "clause_text": "Right to request Deletion: You reserve the right to request the deletion of your data, barring a few exceptions.",
+      "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+      "source_title": "GitHub General Privacy Statement",
+      "source_section": "US State Specific Information: Privacy Rights",
+      "source_date": "2026-04-27",
+      "retrieved": "2026-12-17",
+      "retention": {
+        "period_text": "not stated",
+        "period_days": null,
+        "type": "not_stated",
+        "deletion_trigger": "request"
+      },
+      "agent_notice": {
+        "value": "none_stated",
+        "note": "Deletes 'promptly' on verified request; 45-day response window; no deletion notice stated."
+      },
+      "appeal_path": {
+        "type": "request_channel",
+        "location": "adjacent",
+        "channel": "privacy[at]github[dot]com; local Data Protection Authority complaint"
+      },
+      "annotator_note": ""
+    }
+  ]
+}
