@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Agent data deletion clause dataset",
+  "type": "object",
+  "required": [
+    "dataset",
+    "version",
+    "retrieved",
+    "clauses"
+  ],
+  "properties": {
+    "dataset": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string"
+    },
+    "retrieved": {
+      "type": "string",
+      "format": "date"
+    },
+    "clauses": {
+      "type": "array",
+      "minItems": 40,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "provider",
+          "product_scope",
+          "data_category",
+          "clause_text",
+          "source_url",
+          "source_title",
+          "source_section",
+          "source_date",
+          "retrieved",
+          "retention",
+          "agent_notice",
+          "appeal_path",
+          "annotator_note"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^DDC-[0-9]{3}$",
+            "description": "Stable clause id"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "product_scope": {
+            "enum": [
+              "consumer",
+              "api",
+              "enterprise",
+              "general"
+            ],
+            "description": "Which offering the clause governs"
+          },
+          "data_category": {
+            "enum": [
+              "agent_state",
+              "memory",
+              "conversation_history",
+              "api_inputs_outputs",
+              "abuse_monitoring_logs",
+              "flagged_content",
+              "files",
+              "cache",
+              "feedback",
+              "training_data",
+              "images",
+              "usage_telemetry",
+              "account_data",
+              "customer_content",
+              "legal_hold"
+            ],
+            "description": "What kind of agent/user data the clause covers"
+          },
+          "clause_text": {
+            "type": "string",
+            "minLength": 10,
+            "description": "Verbatim excerpt; '...' marks curator trimming"
+          },
+          "source_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_title": {
+            "type": "string"
+          },
+          "source_section": {
+            "type": "string"
+          },
+          "source_date": {
+            "type": "string",
+            "description": "Last-updated/effective date shown on the page (YYYY-MM-DD), or empty if none shown"
+          },
+          "retrieved": {
+            "type": "string",
+            "format": "date"
+          },
+          "retention": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "period_text",
+              "period_days",
+              "type",
+              "deletion_trigger"
+            ],
+            "properties": {
+              "period_text": {
+                "type": "string"
+              },
+              "period_days": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "description": "Upper bound in days where a number is stated; null otherwise"
+              },
+              "type": {
+                "enum": [
+                  "fixed_period",
+                  "until_user_deletes",
+                  "life_of_account",
+                  "task_scoped",
+                  "as_long_as_necessary",
+                  "no_retention",
+                  "legal_hold",
+                  "not_stated"
+                ]
+              },
+              "deletion_trigger": {
+                "enum": [
+                  "user_action",
+                  "automatic",
+                  "account_closure",
+                  "request",
+                  "legal_requirement",
+                  "n/a"
+                ]
+              }
+            }
+          },
+          "agent_notice": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value",
+              "note"
+            ],
+            "properties": {
+              "value": {
+                "enum": [
+                  "notified_before",
+                  "notified_after",
+                  "notified_on_denial",
+                  "none_stated"
+                ],
+                "description": "Whether the user/operator whose agent data is affected is told before or after deletion/retention"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "appeal_path": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "type",
+              "location",
+              "channel"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "appeal_stated",
+                  "request_channel",
+                  "self_service",
+                  "none_stated"
+                ]
+              },
+              "location": {
+                "enum": [
+                  "in_clause",
+                  "adjacent",
+                  "none"
+                ]
+              },
+              "channel": {
+                "type": "string"
+              }
+            }
+          },
+          "annotator_note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
