@@ -1,0 +1,41 @@
+provider,source_title,source_url,source_date,retrieved,status,clauses
+OpenAI,Privacy Policy (Rest of World),https://openai.com/policies/row-privacy-policy/,2026-02-06,2026-12-17,fetched_ok,2
+OpenAI,Data controls in the OpenAI platform (API docs),https://developers.openai.com/api/docs/guides/your-data,,2026-12-17,fetched_ok,3
+OpenAI,Memory FAQ (Help Center),https://help.openai.com/en/articles/8590148-memory-faq,,2026-12-17,fetched_ok,1
+OpenAI,How to delete and archive chats in ChatGPT (Help Center),https://help.openai.com/en/articles/8809935-how-to-delete-and-archive-chats-in-chatgpt,,2026-12-17,fetched_ok,1
+Anthropic,Privacy Policy,https://www.anthropic.com/legal/privacy,2026-12-10,2026-12-17,fetched_ok,1
+Anthropic,How long do you store my data? (Privacy Center),https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data,2026-07-01,2026-12-17,fetched_ok,3
+Anthropic,How long do you store my organization's data? (Privacy Center),https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-personal-data,2026-07-01,2026-12-17,fetched_ok,1
+Anthropic,Commercial Terms of Service,https://www.anthropic.com/legal/commercial-terms,2025-06-17,2026-12-17,fetched_ok,1
+Google,Gemini Apps Privacy Hub,https://support.google.com/gemini/answer/13594961?hl=en,2026-12-14,2026-12-17,fetched_ok,4
+Google,Google Privacy Policy,https://policies.google.com/privacy,2026-12-10,2026-12-17,fetched_ok,1
+Google,Vertex AI generative AI data governance,https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance,,2026-12-17,fetched_ok,1
+Google,Gemini API Additional Terms of Service,https://aistudio.google.com/docs/terms,2026-03-23,2026-12-17,fetched_ok,1
+Microsoft,"Data, privacy, and security for Azure Direct Models in Microsoft Foundry",https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy,2026-12-15,2026-12-17,fetched_ok,5
+Microsoft,Privacy FAQ for Microsoft Copilot (older app version),https://support.microsoft.com/topic/privacy-faq-for-microsoft-copilot-27b3a435-8dc9-4b55-9a4b-58eeb9647a7f,,2026-12-17,fetched_ok,1
+AWS,Amazon Bedrock data retention,https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.md,,2026-12-17,fetched_ok,1
+AWS,Amazon Bedrock abuse detection,https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html,,2026-12-17,fetched_ok,2
+Mistral AI,Commercial Terms of Service,https://legal.mistral.ai/terms/commercial-terms-of-service,2026-09-25,2026-12-17,fetched_ok,2
+Mistral AI,How long do you store my data? (Help Center),https://help.mistral.ai/en/articles/347628-how-long-do-you-store-my-data,2026-08-12,2026-12-17,fetched_ok,1
+Mistral AI,Can I delete a chat conversation? (Help Center),https://help.mistral.ai/en/articles/347613-can-i-delete-a-chat-conversation,,2026-12-17,fetched_ok,1
+Cohere,Enterprise Data Commitments,https://cohere.com/enterprise-data-commitments,2025-12-05,2026-12-17,fetched_ok,3
+Cohere,Privacy Policy,https://cohere.com/privacy,2026-05-01,2026-12-17,fetched_ok,1
+Perplexity,Privacy Notice,https://www.perplexity.ai/hub/legal/privacy-policy,2026-10-23,2026-12-17,fetched_ok,2
+DeepSeek,Privacy Policy,https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html,2026-02-10,2026-12-17,fetched_ok,3
+Hugging Face,Privacy Policy,https://huggingface.co/privacy,2023-03-28,2026-12-17,fetched_ok,2
+Groq,Your Data in GroqCloud (docs),https://console.groq.com/docs/your-data,,2026-12-17,fetched_ok,2
+Groq,Privacy Policy,https://groq.com/privacy-policy,2025-11-12,2026-12-17,fetched_ok,1
+Together AI,Privacy Policy,https://www.together.ai/privacy,2025-12-17,2026-12-17,fetched_ok,2
+OpenRouter,Privacy Policy,https://openrouter.ai/privacy,2026-12-02,2026-12-17,fetched_ok,3
+Fireworks AI,Privacy Policy,https://fireworks.ai/privacy-policy,2026-09-16,2026-12-17,fetched_ok,3
+Fireworks AI,Data handling (docs),https://docs.fireworks.ai/guides/security_compliance/data_handling,,2026-12-17,fetched_ok,1
+GitHub,GitHub Copilot Trust Center FAQ,https://copilot.github.trust.page/faq,,2026-12-17,fetched_ok,5
+GitHub,GitHub General Privacy Statement,https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement,2026-04-27,2026-12-17,fetched_ok,3
+xAI,,https://x.ai/legal/privacy-policy,,2026-12-17,not_used: HTTP 403 to automated fetch,0
+xAI,,https://x.ai/legal/terms-of-service-enterprise,,2026-12-17,not_used: HTTP 403 to automated fetch,0
+Mistral AI,,https://legal.mistral.ai/terms/privacy-policy,,2026-12-17,not_used: page body not rendered (JavaScript shell),0
+Cohere,,https://docs.cohere.com/docs/data-retention,,2026-12-17,not_used: HTTP 404,0
+Character.AI,,https://character.ai/privacy,,2026-12-17,not_used: page body not rendered (JavaScript shell),0
+Meta,,https://www.facebook.com/privacy/genai/,,2026-12-17,not_used: loaded; no retention or deletion text,0
+Microsoft,,https://support.microsoft.com/en-us/topic/microsoft-copilot-privacy-faq,,2026-12-17,not_used: HTTP 404,0
+IBM,,https://www.ibm.com/docs/en/watsonx/saas?topic=privacy-data-security,,2026-12-17,not_used: navigation index only; no retention text found,0
