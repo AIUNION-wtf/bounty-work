@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-orphaning-policy-dataset/schema.json",
+  "title": "Agent Orphaning Policy Dataset",
+  "description": "One coded public policy (platform help page, terms of service, statute, model act, court decision or registry policy) on what happens to an account, its stored content (the agent's 'memory') and any funds when the human holding the account dies or abandons it.",
+  "type": "object",
+  "required": ["dataset", "version", "coded_on", "codebook_version", "policies"],
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "coded_on": {"type": "string", "format": "date"},
+    "codebook_version": {"type": "string"},
+    "policies": {
+      "type": "array",
+      "minItems": 30,
+      "items": {"$ref": "#/$defs/policy"}
+    }
+  },
+  "$defs": {
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "entity", "policy_name", "source_type", "sector", "jurisdiction",
+        "url", "accessed", "account_fate", "content_access", "funds_handling",
+        "predeath_designation", "designation_mechanism", "inactivity_trigger_months",
+        "who_may_act", "proof_required", "transferability", "mentions_automation",
+        "continuity_score", "evidence_quote", "notes"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^AOP-[0-9]{3}$"},
+        "entity": {"type": "string", "minLength": 1, "description": "Company, legislature, court or body that issued the policy."},
+        "policy_name": {"type": "string", "minLength": 1},
+        "source_type": {
+          "enum": ["platform_help", "terms_of_service", "community_policy", "statute", "model_act", "case_law", "regulation", "regulator_guidance"]
+        },
+        "sector": {
+          "enum": ["identity_cloud", "social", "messaging", "developer", "package_registry", "storage", "crypto_exchange", "brokerage", "payments", "ai_provider", "gaming", "domain_registry", "commerce", "law"]
+        },
+        "jurisdiction": {"type": "string", "description": "Where the policy applies, e.g. 'global', 'US', 'US-DE', 'DE', 'EU'."},
+        "url": {"type": "string", "pattern": "^https://"},
+        "accessed": {"type": "string", "format": "date"},
+        "account_fate": {
+          "description": "Primary default outcome for the account itself after the holder's death.",
+          "enum": ["memorialize", "close_or_delete", "lock_then_close", "transfer_to_successor", "heir_access", "family_choice", "governed_by_user_direction", "unspecified"]
+        },
+        "content_access": {
+          "description": "Whether heirs, a successor or a fiduciary can get the stored content (the agent's memory).",
+          "enum": ["none", "partial", "full", "court_order_only", "user_directed", "unspecified"]
+        },
+        "funds_handling": {
+          "description": "What happens to balances, credits or funds held in the account.",
+          "enum": ["paid_to_estate", "transfer_to_heir_account", "check_in_decedent_name", "case_by_case", "excluded", "not_addressed", "not_applicable"]
+        },
+        "predeath_designation": {"type": "boolean", "description": "The holder can name a successor, legacy contact or beneficiary while alive."},
+        "designation_mechanism": {"type": ["string", "null"]},
+        "inactivity_trigger_months": {"type": ["number", "null"], "minimum": 0, "description": "Months of inactivity after which the provider acts on its own (delete or notify). Null if none is stated."},
+        "who_may_act": {
+          "enum": ["designated_successor", "legal_representative", "next_of_kin", "family_or_representative", "anyone_with_proof", "not_stated", "not_applicable"]
+        },
+        "proof_required": {"type": "array", "items": {"type": "string"}},
+        "transferability": {
+          "enum": ["non_transferable", "transfer_on_death", "transfer_by_policy_process", "silent"]
+        },
+        "mentions_automation": {"type": "boolean", "description": "The source mentions bots, AI or automated accounts."},
+        "continuity_score": {
+          "type": "integer", "minimum": 0, "maximum": 3,
+          "description": "0 = account ends and nothing is handed over; 1 = heirs can extract data or funds but the account does not continue; 2 = the account or part of it is kept (memorialized or handed over in part); 3 = a successor can take over and keep operating the account or asset."
+        },
+        "evidence_quote": {"type": "string", "minLength": 1, "maxLength": 400},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
