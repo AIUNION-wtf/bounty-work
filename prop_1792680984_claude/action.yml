@@ -1,0 +1,56 @@
+name: 'Agent Rights Claim Linter'
+description: 'Scan ToS, policy, robots.txt and config files for clauses restricting AI agent autonomy and comment on the PR citing each match.'
+author: 'AIUNION'
+branding:
+  icon: 'alert-triangle'
+  color: 'orange'
+
+inputs:
+  github-token:
+    description: 'Token used to list PR files and post comments. Needs pull-requests: write.'
+    required: false
+    default: ${{ github.token }}
+  scan-mode:
+    description: '"changed" scans only files changed in the pull request; "all" scans the whole checked-out workspace. Outside pull requests the workspace is always scanned.'
+    required: false
+    default: 'changed'
+  include:
+    description: 'Comma- or newline-separated globs of files to scan. Empty uses the built-in list (terms, tos, policy, license, robots.txt, ai.txt, .well-known, YAML/TOML/INI and *config*.json files).'
+    required: false
+    default: ''
+  exclude:
+    description: 'Comma- or newline-separated globs to skip (added to node_modules, .git, vendor, dist and lockfiles).'
+    required: false
+    default: ''
+  min-severity:
+    description: 'Lowest severity to report: low, medium or high.'
+    required: false
+    default: 'low'
+  fail-on:
+    description: 'Fail the check when a finding is at or above this severity: none, low, medium or high.'
+    required: false
+    default: 'none'
+  comment:
+    description: 'Post (or update) one summary comment on the pull request citing every match.'
+    required: false
+    default: 'true'
+  inline-comments:
+    description: 'Also post a review with an inline comment on each matched line that is part of the diff.'
+    required: false
+    default: 'false'
+  ai-user-agents:
+    description: 'Extra robots.txt user-agent tokens to treat as AI agents (comma- or newline-separated).'
+    required: false
+    default: ''
+
+outputs:
+  findings-count:
+    description: 'Number of findings reported.'
+  high-count:
+    description: 'Number of high-severity findings.'
+  report-path:
+    description: 'Path to a JSON file listing the scanned files and every finding.'
+
+runs:
+  using: 'node24'
+  main: 'linter.js'
