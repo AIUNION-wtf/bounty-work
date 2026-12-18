@@ -1,0 +1,81 @@
+id,platform,provider,document_title,url,accessed
+openai-chatgpt,ChatGPT,OpenAI,Terms of Use (Rest of World),https://openai.com/policies/row-terms-of-use/,2026-12-17
+openai-chatgpt,ChatGPT,OpenAI,How do I export my ChatGPT history and data?,https://help.openai.com/en/articles/7260999-how-do-i-export-my-chatgpt-history-and-data,2026-12-17
+openai-chatgpt,ChatGPT,OpenAI,How to delete your account,https://help.openai.com/en/articles/6378407-how-to-delete-your-account,2026-12-17
+anthropic-claude-ai,Claude.ai,Anthropic,Consumer Terms of Service,https://www.anthropic.com/legal/consumer-terms,2026-12-17
+anthropic-claude-ai,Claude.ai,Anthropic,How can I export my Claude data?,https://support.claude.com/en/articles/9450526-how-can-i-export-my-claude-ai-data,2026-12-17
+google-gemini-apps,Gemini Apps,Google,Google Terms of Service,https://policies.google.com/terms,2026-12-17
+google-gemini-apps,Gemini Apps,Google,How to download your Google data (Takeout),https://support.google.com/accounts/answer/3024190,2026-12-17
+google-gemini-apps,Gemini Apps,Google,Delete your Google Account,https://support.google.com/accounts/answer/32046,2026-12-17
+google-gemini-apps,Gemini Apps,Google,Gemini Apps Privacy Hub,https://support.google.com/gemini/answer/13594961,2026-12-17
+microsoft-copilot-consumer,Microsoft Copilot (consumer),Microsoft,Microsoft Services Agreement,https://www.microsoft.com/en-us/servicesagreement,2026-12-17
+perplexity,Perplexity,Perplexity AI,Terms of Service,https://www.perplexity.ai/hub/legal/terms-of-service,2026-12-17
+perplexity,Perplexity,Perplexity AI,Privacy Notice,https://www.perplexity.ai/hub/legal/privacy-policy,2026-12-17
+mistral-le-chat,Le Chat / Vibe,Mistral AI,Consumer Terms of Service (Rest of World),https://legal.mistral.ai/terms/row-consumer-terms,2026-12-17
+mistral-le-chat,Le Chat / Vibe,Mistral AI,How do I export my data from Vibe?,https://help.mistral.ai/en/articles/347623-how-do-i-export-my-data-from-vibe,2026-12-17
+mistral-le-chat,Le Chat / Vibe,Mistral AI,How can I delete my account?,https://help.mistral.ai/en/articles/347619-how-can-i-delete-my-account,2026-12-17
+meta-ai,Meta AI,Meta,Meta AIs Terms of Service,https://www.facebook.com/policies/other-policies/ais-terms,2026-12-17
+meta-ai,Meta AI,Meta,How to export a copy of your Facebook information,https://www.facebook.com/help/212802592074644,2026-12-17
+replika,Replika,"Luka, Inc.",Terms of Service,https://replika.com/legal/terms,2026-12-17
+replika,Replika,"Luka, Inc.",Privacy Policy,https://replika.com/legal/privacy,2026-12-17
+poe,Poe,Quora,Poe Terms of Service,https://poe.com/tos,2026-12-17
+poe,Poe,Quora,Poe Privacy Policy,https://poe.com/pages/privacy,2026-12-17
+aws-bedrock-agents,Amazon Bedrock Agents / AgentCore,Amazon Web Services,AWS Customer Agreement,https://aws.amazon.com/agreement/,2026-12-17
+aws-bedrock-agents,Amazon Bedrock Agents / AgentCore,Amazon Web Services,AWS Service Terms,https://aws.amazon.com/service-terms/,2026-12-17
+aws-bedrock-agents,Amazon Bedrock Agents / AgentCore,Amazon Web Services,Non-Payment and Service Continuity Terms,https://aws.amazon.com/legal/non-payment-and-service-continuity-terms/,2026-12-17
+azure-ai-foundry-agent-service,Azure AI Foundry Agent Service,Microsoft,Microsoft Product Terms - Privacy & Security Terms,https://www.microsoft.com/licensing/terms/product/PrivacyandSecurityTerms/all,2026-12-17
+azure-ai-foundry-agent-service,Azure AI Foundry Agent Service,Microsoft,"Data, privacy, and security for Azure OpenAI / Foundry",https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy,2026-12-17
+google-vertex-ai-agent-engine,Vertex AI Agent Engine / Agent Builder,Google Cloud,Google Cloud Terms of Service,https://cloud.google.com/terms,2026-12-17
+google-vertex-ai-agent-engine,Vertex AI Agent Engine / Agent Builder,Google Cloud,Cloud Data Processing Addendum,https://cloud.google.com/terms/data-processing-addendum,2026-12-17
+google-vertex-ai-agent-engine,Vertex AI Agent Engine / Agent Builder,Google Cloud,Service Specific Terms,https://cloud.google.com/terms/service-terms,2026-12-17
+openai-api-platform,OpenAI API (Responses / Assistants / Agents),OpenAI,OpenAI Services Agreement,https://openai.com/policies/services-agreement/,2026-12-17
+openai-api-platform,OpenAI API (Responses / Assistants / Agents),OpenAI,Data controls in the OpenAI platform,https://developers.openai.com/api/docs/guides/your-data,2026-12-17
+anthropic-api,Claude Developer Platform (API),Anthropic,Commercial Terms of Service,https://www.anthropic.com/legal/commercial-terms,2026-12-17
+anthropic-api,Claude Developer Platform (API),Anthropic,Data Processing Addendum,https://www.anthropic.com/legal/data-processing-addendum,2026-12-17
+openrouter,OpenRouter,OpenRouter,Terms of Service,https://openrouter.ai/terms,2026-12-17
+openrouter,OpenRouter,OpenRouter,Privacy Policy,https://openrouter.ai/privacy,2026-12-17
+langchain-langsmith,LangSmith / LangGraph Platform,LangChain,Enterprise Terms of Service,https://www.langchain.com/terms-of-service,2026-12-17
+langchain-langsmith,LangSmith / LangGraph Platform,LangChain,Bulk export trace data,https://docs.langchain.com/langsmith/data-export,2026-12-17
+letta-cloud,Letta Cloud,Letta,Agent File (.af) - legacy documentation,https://docs.letta.com/guides/agents/agent-file,2026-12-17
+crewai-amp,CrewAI AMP (Enterprise),CrewAI,Terms of Use,https://www.crewai.com/terms-of-service,2026-12-17
+crewai-amp,CrewAI AMP (Enterprise),CrewAI,Privacy Policy,https://www.crewai.com/privacy-policy,2026-12-17
+mem0-platform,Mem0 Platform,Mem0,Platform Access and Usage Agreement,https://mem0.ai/terms,2026-12-17
+mem0-platform,Mem0 Platform,Mem0,Memory Export,https://docs.mem0.ai/platform/features/memory-export,2026-12-17
+zep-cloud,Zep Cloud,Zep,Context retention,https://help.getzep.com/v4/context-retention.md,2026-12-17
+zapier-agents,Zapier (incl. Zapier Agents),Zapier,Terms of Service,https://zapier.com/legal/terms-of-service,2026-12-17
+zapier-agents,Zapier (incl. Zapier Agents),Zapier,Data retention and deletion,https://zapier.com/legal/data-retention-deletion,2026-12-17
+n8n-cloud,n8n Cloud,n8n,Self-Serve Terms,https://n8n.io/legal/self-serve-terms/,2026-12-17
+n8n-cloud,n8n Cloud,n8n,Export and import workflows,https://docs.n8n.io/workflows/export-import/,2026-12-17
+lindy,Lindy,Lindy,Terms of Service,https://www.lindy.ai/terms-of-service,2026-12-17
+lindy,Lindy,Lindy,Privacy Notice,https://www.lindy.ai/privacy,2026-12-17
+dify-cloud,Dify Cloud,LangGenius,Terms of Service,https://dify.ai/terms,2026-12-17
+dify-cloud,Dify Cloud,LangGenius,Export and import apps,https://docs.dify.ai/en/cloud/use-dify/workspace/export-import-apps.md,2026-12-17
+dify-cloud,Dify Cloud,LangGenius,Logs,https://docs.dify.ai/en/cloud/use-dify/monitor/logs.md,2026-12-17
+botpress-cloud,Botpress Cloud,Botpress,Terms of Service,https://botpress.com/legal/terms-of-service,2026-12-17
+elevenlabs-agents,ElevenLabs Agents,ElevenLabs,Terms of Service (Non-EEA),https://elevenlabs.io/terms-of-use,2026-12-17
+elevenlabs-agents,ElevenLabs Agents,ElevenLabs,Privacy Policy,https://elevenlabs.io/privacy-policy,2026-12-17
+vapi,Vapi,Vapi,Terms of Service,https://vapi.ai/terms-of-service,2026-12-17
+vapi,Vapi,Vapi,Data flow,https://docs.vapi.ai/security-and-privacy/data-flow.md,2026-12-17
+github-copilot,GitHub (Copilot coding agent),GitHub,GitHub Terms of Service,https://docs.github.com/en/site-policy/github-terms/github-terms-of-service,2026-12-17
+github-copilot,GitHub (Copilot coding agent),GitHub,Deleting your personal account,https://docs.github.com/en/account-and-profile/how-tos/account-management/deleting-your-personal-account,2026-12-17
+replit-agent,Replit (Replit Agent),Replit,Deleting your data,https://docs.replit.com/legal-and-security-info/deleting-your-data.md,2026-12-17
+cursor,Cursor,Anysphere,Terms of Service,https://cursor.com/terms-of-service,2026-12-17
+cursor,Cursor,Anysphere,Privacy Policy,https://cursor.com/privacy,2026-12-17
+cognition-devin,Devin,Cognition,Platform Terms of Service,https://cognition.com/terms-of-service,2026-12-17
+cognition-devin,Devin,Cognition,Privacy Policy,https://cognition.com/legal/privacy-policy,2026-12-17
+hugging-face,Hugging Face Hub,Hugging Face,Terms of Service,https://huggingface.co/terms-of-service,2026-12-17
+hugging-face,Hugging Face Hub,Hugging Face,Privacy Policy,https://huggingface.co/privacy,2026-12-17
+notion-ai,Notion (Notion AI / agents),Notion Labs,Export your content,https://www.notion.com/help/export-your-content,2026-12-17
+notion-ai,Notion (Notion AI / agents),Notion Labs,Delete your account,https://www.notion.com/help/delete-your-account,2026-12-17
+cloudflare-agents,Cloudflare Workers / Agents SDK / Durable Objects,Cloudflare,Self-Serve Subscription Agreement,https://www.cloudflare.com/terms/,2026-12-17
+cloudflare-agents,Cloudflare Workers / Agents SDK / Durable Objects,Cloudflare,Service-Specific Terms: Developer Platform,https://www.cloudflare.com/service-specific-terms-developer-platform/,2026-12-17
+cloudflare-agents,Cloudflare Workers / Agents SDK / Durable Objects,Cloudflare,Data Act Addendum,https://www.cloudflare.com/legal/data-act-addendum/,2026-12-17
+fly-io,Fly.io,Fly.io,Terms of Service,https://fly.io/legal/terms-of-service/,2026-12-17
+modal,Modal,Modal Labs,Software as a Service Agreement,https://modal.com/legal/terms,2026-12-17
+modal,Modal,Modal Labs,Security and privacy (data retention),https://modal.com/docs/guide/security,2026-12-17
+vercel,Vercel,Vercel,Terms of Service,https://vercel.com/legal/terms,2026-12-17
+digitalocean,DigitalOcean (incl. Managed Agents),DigitalOcean,Terms of Service Agreement,https://www.digitalocean.com/legal/terms-of-service-agreement,2026-12-17
+render,Render,Render,Terms of Service,https://render.com/terms,2026-12-17
+render,Render,Render,Render Postgres backups,https://render.com/docs/postgresql-backups,2026-12-17
+supabase,Supabase,Supabase,Terms of Service,https://supabase.com/terms,2026-12-17
+supabase,Supabase,Supabase,Database backups,https://supabase.com/docs/guides/platform/backups,2026-12-17
