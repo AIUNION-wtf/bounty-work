@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1793378152_gemini/schema.json",
+  "title": "Agent State Snapshot Export Policy Entry",
+  "description": "One line of state_export_policies.jsonl: how one AI / agent platform lets a user or customer export conversations, memory, agent definitions and other state when an account is terminated or the user migrates away, coded by export format, notice period and fee structure. Every coded value other than 'not_stated' must be backed by an evidence quote from a listed policy document.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "platform",
+    "provider",
+    "category",
+    "policy_documents",
+    "export_scope",
+    "export_mechanism",
+    "export_formats",
+    "export_format_notes",
+    "termination_notice",
+    "post_termination_retrieval",
+    "fee_structure",
+    "evidence",
+    "accessed",
+    "coding_confidence"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Stable kebab-case identifier, unique within the dataset."
+    },
+    "platform": { "type": "string", "minLength": 1 },
+    "provider": { "type": "string", "minLength": 1 },
+    "category": {
+      "enum": [
+        "consumer_assistant",
+        "cloud_agent_platform",
+        "model_api",
+        "agent_framework_cloud",
+        "memory_service",
+        "workflow_automation",
+        "conversational_agent_builder",
+        "coding_agent",
+        "productivity_workspace",
+        "agent_hosting"
+      ]
+    },
+    "policy_documents": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "export_scope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "conversations",
+          "memory",
+          "agent_definitions",
+          "workflows",
+          "files",
+          "account_data",
+          "customer_content",
+          "logs_traces",
+          "code_repositories",
+          "knowledge_bases",
+          "not_stated"
+        ]
+      }
+    },
+    "export_mechanism": {
+      "enum": ["self_serve_ui", "api", "self_serve_ui_and_api", "on_request", "not_stated"]
+    },
+    "export_formats": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "json",
+          "jsonl",
+          "html",
+          "csv",
+          "zip",
+          "markdown",
+          "yaml",
+          "git",
+          "sql",
+          "pdf",
+          "parquet",
+          "sqlite",
+          "agent_file",
+          "platform_native_archive",
+          "provider_storage_formats",
+          "not_stated"
+        ]
+      }
+    },
+    "export_format_notes": { "type": "string" },
+    "termination_notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "days", "notes"],
+      "properties": {
+        "code": {
+          "description": "Advance notice the provider promises before IT ends the customer's access without customer fault (convenience termination, non-renewal, inactivity deletion, or service discontinuation). Fault-based termination (breach, non-payment, abuse) is recorded only in notes. fixed_days = a stated number of days (days = the shortest such period); reasonable_or_unspecified = notice promised without a number; discretionary = provider may end access without notice, or notice only 'where appropriate'; not_stated = no no-fault notice term found.",
+          "enum": ["fixed_days", "reasonable_or_unspecified", "discretionary", "not_stated"]
+        },
+        "days": { "type": ["integer", "null"], "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "post_termination_retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "days", "notes"],
+      "properties": {
+        "code": {
+          "description": "What happens to data after termination/closure. retrieval_window = customer may still retrieve or restore data for N days (days may be null if a window exists but its length is unstated); deletion_schedule = data deleted within/after N days with no stated retrieval right; immediate_or_none = no retrieval right after termination: access ends and the provider may delete data at or upon termination; not_stated = nothing found.",
+          "enum": ["retrieval_window", "deletion_schedule", "immediate_or_none", "not_stated"]
+        },
+        "days": { "type": ["integer", "null"], "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "fee_structure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "notes"],
+      "properties": {
+        "code": {
+          "description": "free = the policy explicitly says no charge applies to export/switching (a self-serve tool with no fee wording is coded not_stated); standard_usage_charges = normal usage/egress fees apply to retrieval; fee_for_assisted_export = a fee applies to provider-assisted export; not_stated = no fee information found.",
+          "enum": ["free", "standard_usage_charges", "fee_for_assisted_export", "not_stated"]
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "quote", "url"],
+        "properties": {
+          "field": {
+            "enum": [
+              "export_mechanism",
+              "export_formats",
+              "termination_notice",
+              "post_termination_retrieval",
+              "fee_structure"
+            ]
+          },
+          "quote": { "type": "string", "minLength": 10, "maxLength": 400 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    },
+    "accessed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "coding_confidence": { "enum": ["high", "medium", "low"] }
+  }
+}
