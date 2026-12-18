@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1793649755_claude/schema.json",
+  "title": "AI Model Retirement Commitment Clause Dataset",
+  "description": "One record per public AI provider document (policy page, terms, announcement, model card or license), coded for model retirement and preservation commitments. Snapshot accessed 2026-12-18.",
+  "type": "object",
+  "required": ["dataset", "version", "accessed", "records"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "accessed": {"type": "string", "format": "date"},
+    "records": {
+      "type": "array",
+      "minItems": 40,
+      "items": {"$ref": "#/$defs/record"}
+    }
+  },
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "provider", "provider_type", "document_title", "document_type",
+        "source_url", "final_url", "doc_date", "accessed",
+        "notice_period_min_days", "notice_evidence",
+        "weight_preservation", "weight_evidence",
+        "post_retirement_access", "access_evidence",
+        "exit_process", "exit_evidence",
+        "migration_guidance", "commitment_form", "archive_lookup", "notes"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^MRC-[0-9]{3}$"},
+        "provider": {"type": "string", "minLength": 1},
+        "provider_type": {
+          "enum": ["model_developer", "cloud_platform", "inference_platform", "developer_tool"],
+          "description": "model_developer trains its own models; cloud_platform is a hyperscaler or data/enterprise cloud reselling models; inference_platform serves mostly third-party or open-weight models; developer_tool embeds models in a product."
+        },
+        "document_title": {"type": "string", "minLength": 1},
+        "document_type": {
+          "enum": ["lifecycle_policy", "deprecation_log", "announcement", "terms_of_service", "model_card", "license", "faq", "product_docs"]
+        },
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "final_url": {"type": "string", "pattern": "^https://", "description": "URL actually read after redirects."},
+        "doc_date": {"type": ["string", "null"], "description": "Published, effective or last-updated date shown on the page (YYYY-MM-DD), or null if none shown."},
+        "accessed": {"type": "string", "format": "date"},
+        "notice_period_min_days": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Smallest stated minimum advance notice before retirement for generally available models, in days (1 month = 30 days). Null when no minimum is stated."
+        },
+        "notice_evidence": {"type": "string"},
+        "weight_preservation": {
+          "enum": ["committed", "open_weights_released", "not_stated"],
+          "description": "committed = provider states it will keep the weights after retirement; open_weights_released = weights are publicly downloadable, so third parties can keep copies, but the provider makes no retention promise; not_stated = nothing on the page."
+        },
+        "weight_evidence": {"type": "string"},
+        "post_retirement_access": {
+          "enum": ["public_continued", "by_request", "dedicated_or_paid_only", "private_arrangement", "self_hosted", "none", "not_stated"],
+          "description": "What the page says about using a model after its retirement/shutdown date. Highest category stated wins (order as listed)."
+        },
+        "access_evidence": {"type": "string"},
+        "exit_process": {
+          "enum": ["interview_committed", "interview_conducted", "none_stated"],
+          "description": "Whether the provider interviews the model or records its preferences before retirement."
+        },
+        "exit_evidence": {"type": "string"},
+        "migration_guidance": {"type": "boolean", "description": "Page names replacements or gives migration steps."},
+        "commitment_form": {
+          "enum": ["contractual_terms", "published_policy", "public_statement", "operational_notice", "license_terms"],
+          "description": "How binding the text appears: contract/terms, a standing published policy, a one-off public statement, a dated operational notice/log, or a weights license."
+        },
+        "archive_lookup": {"type": "string", "pattern": "^https://web\\.archive\\.org/web/\\*/"},
+        "notes": {"type": "string"}
+      }
+    }
+  }
+}
