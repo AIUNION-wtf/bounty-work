@@ -1,0 +1,2629 @@
+[
+  {
+    "clause_id": "openai-01",
+    "provider": "OpenAI",
+    "product_scope": "ChatGPT and consumer services (US)",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://openai.com/policies/privacy-policy/",
+    "document_date": "Updated: September 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3. Government Authorities or Other Third Parties",
+    "clause_text": "We may share your Personal Data, including information about your interaction with our Services, with government authorities [...] (i) if required to do so to comply with a legal obligation, or in the good faith belief that such action is necessary [...] (iii) if we determine, in our sole discretion, that there is a violation of our terms, policies, or the law",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Information about your interaction with our Services' reaches chat history. The policy also says it does not apply to content processed for business-offering customers. No notice, challenge or transparency text was found in the policy."
+  },
+  {
+    "clause_id": "openai-02",
+    "provider": "OpenAI",
+    "product_scope": "ChatGPT and consumer services (US)",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://openai.com/policies/privacy-policy/",
+    "document_date": "Updated: September 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "4. Retention",
+    "clause_text": "If we are legally required to retain your data (for instance, we receive a lawful subpoena) then we may retain it [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A legal demand can override normal deletion. This is a preservation/retention effect, not a disclosure rule."
+  },
+  {
+    "clause_id": "openai-03",
+    "provider": "OpenAI",
+    "product_scope": "ChatGPT and consumer services (outside US/EEA)",
+    "document_title": "Privacy Policy (Rest of World)",
+    "document_type": "privacy_policy",
+    "source_url": "https://openai.com/policies/row-privacy-policy/",
+    "document_date": "Updated: February 6, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3. Government Authorities or Other Third Parties",
+    "clause_text": "We may share your Personal Data, including information about your interaction with our Services, with government authorities [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher reported the rest of the clause matches openai-01 (legal obligation / good-faith / sole-discretion triggers); only the opening fragment is quoted here."
+  },
+  {
+    "clause_id": "openai-04",
+    "provider": "OpenAI",
+    "product_scope": "API and business offerings",
+    "document_title": "OpenAI Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://openai.com/policies/services-agreement/",
+    "document_date": "Updated: December 1, 2025; Effective: January 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "7.3 Permitted Disclosure",
+    "clause_text": "Recipient may disclose Confidential Information to the extent required by law [...] to the extent permitted, prior to doing so.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The middle of the sentence was not captured because of a quote-length limit. The closing words show the recipient must act (notify) before disclosing, to the extent permitted. Whether the notice duty is absolute or best-efforts, and whether the customer may contest, cannot be confirmed from the fragment."
+  },
+  {
+    "clause_id": "openai-05",
+    "provider": "OpenAI",
+    "product_scope": "API and business offerings",
+    "document_title": "OpenAI Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://openai.com/policies/services-agreement/",
+    "document_date": "Updated: December 1, 2025; Effective: January 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "4.2 OpenAI Obligations",
+    "clause_text": "OpenAI will only use Customer Content as necessary to provide Customer with the Services, comply with applicable law, [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Legal compliance is a permitted use of Customer Content."
+  },
+  {
+    "clause_id": "openai-06",
+    "provider": "OpenAI",
+    "product_scope": "API and business offerings",
+    "document_title": "OpenAI Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://openai.com/policies/services-agreement/",
+    "document_date": "Updated: December 1, 2025; Effective: January 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "11.3 Effects of Termination",
+    "clause_text": "unless: (i) OpenAI is legally required to retain it [...] Despite anything to the contrary in this Agreement, OpenAI may retain Abusive Customer Content [...] share information related to Abusive Customer Content, as required by law,",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Legal-retention and abuse carve-outs survive termination/deletion."
+  },
+  {
+    "clause_id": "openai-07",
+    "provider": "OpenAI",
+    "product_scope": "All OpenAI services",
+    "document_title": "Trust and Transparency",
+    "document_type": "transparency_page",
+    "source_url": "https://openai.com/trust-and-transparency/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Government requests for user data",
+    "clause_text": "We carefully evaluate all requests seeking user data to protect privacy and safety [...] Government agencies can submit legal process via the Kodex portal",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "emergency_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_review_only",
+    "scope_data": [
+      "conversation_content",
+      "usage_metadata"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "The page reports 620 non-content, 146 content and 28 emergency requests for January-June 2026. It links an 'OpenAI Law Enforcement Policy v.2025-12' PDF whose text could not be extracted, so that policy is not coded."
+  },
+  {
+    "clause_id": "anthropic-01",
+    "provider": "Anthropic",
+    "product_scope": "Claude consumer services",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.anthropic.com/legal/privacy",
+    "document_date": "Effective: Dec 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3. Recipients and Third-Party Data Sources",
+    "clause_text": "We may share personal data with government authorities, law enforcement, or other third parties [...] (i) comply with applicable law, regulation or legal process, including for legal, tax or accounting purposes [...] in response to an enforceable governmental request",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Enforceable governmental request' sets a legal-process threshold for government demands. The same section also lists 'safety, rights of others, and to enforce our rights or our terms' as sharing purposes. No notice or challenge text was found."
+  },
+  {
+    "clause_id": "anthropic-02",
+    "provider": "Anthropic",
+    "product_scope": "Claude consumer services",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.anthropic.com/legal/privacy",
+    "document_date": "Effective: Dec 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "10. Legal Bases for Processing",
+    "clause_text": "We also have a duty to cooperate with authorities.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "anthropic-03",
+    "provider": "Anthropic",
+    "product_scope": "Claude API / commercial customers",
+    "document_title": "Commercial Terms of Service",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://www.anthropic.com/legal/commercial-terms",
+    "document_date": "Effective: Jun 17, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "E. Confidentiality (E.1; E.3 Exclusions)",
+    "clause_text": "Customer Content is Customer’s Confidential Information. [...] Recipient may disclose Discloser’s Confidential Information to the extent it is required by law [...] will, except where expressly prohibited, notify Discloser of the required disclosure promptly",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic",
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Because Customer Content is defined as Confidential Information, the compelled-disclosure notice duty reaches it. No provider-challenge or protective-order cooperation language was found."
+  },
+  {
+    "clause_id": "anthropic-04",
+    "provider": "Anthropic",
+    "product_scope": "Claude consumer services",
+    "document_title": "Consumer Terms of Service",
+    "document_type": "terms_of_service",
+    "source_url": "https://www.anthropic.com/legal/consumer-terms",
+    "document_date": "Effective: Oct 8, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "12. Legal Compliance",
+    "clause_text": "We may comply with governmental, court, and law enforcement requests or requirements [...] We reserve the right, at our sole discretion, to report information from or about you [...] Inputs, Outputs, or Actions to law enforcement.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "court_order",
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "discretionary",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info",
+      "inputs_prompts",
+      "outputs"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "One of the few clauses that names agentic 'Actions' alongside Inputs and Outputs as reportable to law enforcement. Reporting is at Anthropic's sole discretion."
+  },
+  {
+    "clause_id": "anthropic-05",
+    "provider": "Anthropic",
+    "product_scope": "Claude API / commercial customers",
+    "document_title": "Data Processing Addendum",
+    "document_type": "data_processing_addendum",
+    "source_url": "https://www.anthropic.com/legal/data-processing-addendum",
+    "document_date": "Effective: Feb 24, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "B.2; H.1.b Deletion and Return",
+    "clause_text": "Unless required by applicable law to which Anthropic is subject, Anthropic will only process Customer Personal Data [...] except to the extent (i) Applicable Data Protection Laws or other applicable legal or regulatory requirements [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher found no government-request notice or challenge clause in the DPA."
+  },
+  {
+    "clause_id": "google-01",
+    "provider": "Google",
+    "product_scope": "Google Cloud (incl. Vertex AI)",
+    "document_title": "Google Cloud Platform Terms of Service",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://cloud.google.com/terms",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "7.2 Required Disclosure",
+    "clause_text": "Notwithstanding any provision to the contrary in this Agreement, the recipient or its Affiliate may also disclose Confidential Information to the extent required by applicable Legal Process; provided that the recipient or its Affiliate uses commercially reasonable efforts to (a) promptly notify the other party before any such disclosure of its Confidential Information, and (b) comply with the other party's reasonable requests regarding its efforts to oppose the disclosure. Notwithstanding the foregoing, subsections (a) and (b) above will not apply if the recipient determines that complying with (a) and (b) could (i) result in a violation of Legal Process; (ii) obstruct a governmental investigation; or (iii) lead to death or serious physical harm to an individual.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "investigation_integrity",
+      "emergency_or_harm"
+    ],
+    "contest_code": "customer_contest_assisted",
+    "scope_data": [
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Full clause. The best customer-contest wording in the set: Google will support the customer's own efforts to oppose disclosure. All exceptions are judged by the recipient. Document date was not in the verbatim text captured."
+  },
+  {
+    "clause_id": "google-02",
+    "provider": "Google",
+    "product_scope": "Google consumer services (incl. Gemini app)",
+    "document_title": "Google Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://policies.google.com/privacy",
+    "document_date": "Effective December 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "For legal reasons",
+    "clause_text": "We will share personal information outside of Google if we have a good-faith belief that disclosure [...] Respond to any applicable law, regulation,legal process, or enforceable governmental request. [...] We share information about the number and type of requests we receive from governments in our Transparency Report.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "The missing space in 'regulation,legal' is reproduced as captured."
+  },
+  {
+    "clause_id": "google-03",
+    "provider": "Google",
+    "product_scope": "Google Workspace / managed accounts",
+    "document_title": "Google Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://policies.google.com/privacy",
+    "document_date": "Effective December 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Sharing your information > With domain administrators",
+    "clause_text": "Receive your account information in order to satisfy applicable law, regulation, legal process [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "For managed accounts, the organisation's administrator (not Google) can receive the account data to answer legal process. Who holds the data, and so who answers the demand, depends on the account type."
+  },
+  {
+    "clause_id": "google-04",
+    "provider": "Google",
+    "product_scope": "All Google services",
+    "document_title": "How Google handles government requests for user information",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://policies.google.com/terms/information-requests",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Notifying users of requests for information",
+    "clause_text": "When we receive a request from a government agency, we send an email to the user account before disclosing information. [...] We won't give notice when legally prohibited under the terms of the request. [...] We might not give notice if the account has been disabled or hijacked.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "account_abuse_or_csam",
+      "emergency_or_harm"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher paraphrased an emergency exception on the same page (notice may follow once the emergency has passed). That is coded as emergency_or_harm but not quoted."
+  },
+  {
+    "clause_id": "google-05",
+    "provider": "Google",
+    "product_scope": "All Google services",
+    "document_title": "How Google handles government requests for user information",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://policies.google.com/terms/information-requests",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Introduction (review of requests)",
+    "clause_text": "in some cases we object to producing any information at all.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher paraphrased the surrounding text: Google reviews each request for legal compliance and narrows overly broad ones. Only the objection sentence is verbatim, so minimization_commitment is left false."
+  },
+  {
+    "clause_id": "google-06",
+    "provider": "Google",
+    "product_scope": "All Google services",
+    "document_title": "How Google handles government requests for user information",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://policies.google.com/terms/information-requests",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Requests from US government agencies in civil, administrative, and criminal cases",
+    "clause_text": "Issue a subpoena to compel disclosure of basic subscriber registration information and certain IP addresses [...] Get a court order to compel disclosure of non-content records [...] Get a search warrant to compel disclosure of the content of communications",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "court_order",
+      "search_warrant"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info",
+      "usage_metadata",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A tiered standard: content (where stored AI conversations would sit) needs a search warrant."
+  },
+  {
+    "clause_id": "google-07",
+    "provider": "Google",
+    "product_scope": "All Google services",
+    "document_title": "How Google handles government requests for user information",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://policies.google.com/terms/information-requests",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "National security requests",
+    "clause_text": "An NSL doesn’t require judicial authorization and can only be used to compel us to provide limited subscriber information.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "national_security"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "google-08",
+    "provider": "Google",
+    "product_scope": "Gemini API / Google AI Studio",
+    "document_title": "Gemini API Additional Terms of Service",
+    "document_type": "terms_of_service",
+    "source_url": "https://aistudio.google.com/docs/terms",
+    "document_date": "Effective March 23, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Paid Services > How Google Uses Your Data",
+    "clause_text": "For Paid Services, Google logs prompts and responses for a limited period of time, solely for [...] any required legal or regulatory disclosures.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "inputs_prompts",
+      "outputs"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Requested URL ai.google.dev/gemini-api/terms redirected here. API prompt/response logs are kept partly so they can be disclosed when legally required. This is the only legal-disclosure text in these terms."
+  },
+  {
+    "clause_id": "microsoft-01",
+    "provider": "Microsoft",
+    "product_scope": "Microsoft consumer services (incl. Copilot)",
+    "document_title": "Microsoft Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.microsoft.com/en-us/privacy/privacystatement",
+    "document_date": "Last Updated: November 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Reasons we disclose personal data",
+    "clause_text": "We also disclose personal data when required by law or to respond to legal process [...] we retain, access, transfer, disclose, and preserve personal data, including your content [...] Comply with applicable law or respond to valid legal process, including from law enforcement or other government agencies. [...] For more information about data we disclose in response to requests from law enforcement",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic",
+      "law_enforcement_request",
+      "government_request"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "The disclosure list is introduced by 'when we have a good faith belief that it is necessary to do any of the following'. It links the Law Enforcement Requests Report. Requested URL privacy.microsoft.com redirected here."
+  },
+  {
+    "clause_id": "microsoft-02",
+    "provider": "Microsoft",
+    "product_scope": "All Microsoft services",
+    "document_title": "Government Requests for Customer Data Report",
+    "document_type": "transparency_page",
+    "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Principles / overview",
+    "clause_text": "Microsoft discloses customer data only when legally compelled to do so. [...] A subpoena or its local equivalent is required to request non-content data [...] Microsoft does not provide any government with direct or unfettered access to customer data.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic",
+      "usage_metadata"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "Report covers January to June 2026; no 'last updated' date shown."
+  },
+  {
+    "clause_id": "microsoft-03",
+    "provider": "Microsoft",
+    "product_scope": "Enterprise and public-sector cloud (incl. Azure OpenAI, M365 Copilot)",
+    "document_title": "Government Requests for Customer Data Report",
+    "document_type": "transparency_page",
+    "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Enterprise FAQ",
+    "clause_text": "we always seek to redirect the requesting authority to seek the data from the enterprise itself [...] Microsoft gives prior notice to its enterprise customers of any third-party requests for their data [...] If appropriate, we may also file a formal legal challenge in court seeking to modify or quash a legal order.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "Also commits to redirecting authorities to the customer first. The verification pass confirmed the full notice sentence ends ', except where prohibited by law.' The fetcher paraphrased a related practice of challenging secrecy (non-disclosure) orders."
+  },
+  {
+    "clause_id": "microsoft-04",
+    "provider": "Microsoft",
+    "product_scope": "Microsoft consumer services (incl. Copilot)",
+    "document_title": "Government Requests for Customer Data Report",
+    "document_type": "transparency_page",
+    "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Consumer FAQ",
+    "clause_text": "Microsoft gives prior notice to users whose data is sought by a law enforcement agency [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "The sentence continues past the captured fragment; exceptions are not coded."
+  },
+  {
+    "clause_id": "microsoft-05",
+    "provider": "Microsoft",
+    "product_scope": "All Microsoft services",
+    "document_title": "Government Requests for Customer Data Report",
+    "document_type": "transparency_page",
+    "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Civil requests",
+    "clause_text": "Microsoft does not respond to private requests other than those received through a valid legal process.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "civil_litigation"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "microsoft-06",
+    "provider": "Microsoft",
+    "product_scope": "All Microsoft services",
+    "document_title": "Government Requests for Customer Data Report",
+    "document_type": "transparency_page",
+    "source_url": "https://www.microsoft.com/en-us/corporate-responsibility/reports/government-requests/customer-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Data-access agreements (e.g. US-UK)",
+    "clause_text": "the UK can seek emergency disclosures of data in situations where there is imminent harm to life or safety. [...] Technology providers are still able to challenge any government demand that may be unlawful",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "It says providers are able to challenge, but makes no commitment that Microsoft will. Coded none_stated."
+  },
+  {
+    "clause_id": "aws-01",
+    "provider": "Amazon Web Services",
+    "product_scope": "AWS (incl. Amazon Bedrock)",
+    "document_title": "AWS Customer Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://aws.amazon.com/agreement/",
+    "document_date": "Last Updated: October 29, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "1.4 Data Privacy",
+    "clause_text": "We will not (a) disclose Your Content to any government or third party [...] as necessary to comply with the law or a binding order of a governmental body [...] Unless it would violate the law or a binding order of a governmental body, we will give you notice [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Contractual default of no disclosure, with a carve-out for law or binding orders and a firm notice duty."
+  },
+  {
+    "clause_id": "aws-02",
+    "provider": "Amazon Web Services",
+    "product_scope": "AWS (incl. Amazon Bedrock)",
+    "document_title": "AWS Customer Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://aws.amazon.com/agreement/",
+    "document_date": "Last Updated: October 29, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "7.1 Indemnification",
+    "clause_text": "spent responding to any third party subpoena or other compulsory legal order or process [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "civil_litigation"
+    ],
+    "disclosure_standard": "not_stated",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Cost-shifting: within the indemnity, the customer reimburses AWS's time spent answering third-party subpoenas."
+  },
+  {
+    "clause_id": "aws-03",
+    "provider": "Amazon Web Services",
+    "product_scope": "AWS (incl. Amazon Bedrock)",
+    "document_title": "Data Privacy FAQ",
+    "document_type": "product_privacy_page",
+    "source_url": "https://aws.amazon.com/compliance/data-privacy-faq/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Disclosure of customer content",
+    "clause_text": "If compelled to disclose your customer content to a government body, we will give you reasonable notice [...] to allow you to seek a protective order or other appropriate remedy unless AWS is legally prohibited [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "customer_contest_assisted",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": true,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The same FAQ defines customer content as 'software (including machine images), data, text, audio, video, or images'. Uploaded or customised model artefacts would fall under this, but weights are not named. mentions_weights is set because of 'software (including machine images)'; reviewers may prefer to treat it as false."
+  },
+  {
+    "clause_id": "aws-04",
+    "provider": "Amazon Web Services",
+    "product_scope": "AWS (incl. Amazon Bedrock)",
+    "document_title": "Data Privacy FAQ",
+    "document_type": "product_privacy_page",
+    "source_url": "https://aws.amazon.com/compliance/data-privacy-faq/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "What happens when AWS receives a legal request for customer content?",
+    "clause_text": "we will attempt to redirect the governmental body to request that data directly from the customer [...] We review all orders and object to overbroad or otherwise inappropriate ones. [...] we regularly publish a report about the types and volume of information requests we receive",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": true,
+    "coder_notes": "Combines redirect-to-customer, an objection to overbroad orders, and a transparency report."
+  },
+  {
+    "clause_id": "meta-01",
+    "provider": "Meta",
+    "product_scope": "Meta services (incl. Meta AI)",
+    "document_title": "Law Enforcement Guidelines",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.meta.com/safety/communities/law/guidelines/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Notification",
+    "clause_text": "Our policy is to notify people who use our service of requests for their information prior to disclosure [...] unless we are prohibited by law from doing so [...] such as child exploitation cases, emergencies or when notice would be counterproductive. [...] We will also provide delayed notice upon expiration of a specific non-disclosure period in a court order",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "account_abuse_or_csam",
+      "emergency_or_harm",
+      "futile_or_ineffective"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Stated as a policy rather than a contractual duty. Promises delayed notice after a gag order expires. Requested URL about.meta.com redirected here."
+  },
+  {
+    "clause_id": "meta-02",
+    "provider": "Meta",
+    "product_scope": "Meta services (incl. Meta AI)",
+    "document_title": "Law Enforcement Guidelines",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.meta.com/safety/communities/law/guidelines/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "U.S. Legal Process Requirements",
+    "clause_text": "A valid subpoena issued in connection with an official criminal investigation is required [...] A court order issued under 18 U.S.C. Section 2703(d) is required to compel the disclosure of certain records [...] is required to compel the disclosure of the stored contents of any account",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "court_order",
+      "search_warrant"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info",
+      "usage_metadata",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "According to the fetcher, the subject of the third fragment is a search warrant. Stored account contents, which would include Meta AI chats kept in the account, need a warrant."
+  },
+  {
+    "clause_id": "meta-03",
+    "provider": "Meta",
+    "product_scope": "Meta services (incl. Meta AI)",
+    "document_title": "Law Enforcement Guidelines",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.meta.com/safety/communities/law/guidelines/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Specificity / acceptance of service / human-rights review",
+    "clause_text": "We will search for and disclose data that is specified with particularity in an appropriate form of legal process [...] does not waive any objections, including lack of jurisdiction or proper service. [...] we also conduct a careful review of each law enforcement request to disclose user data",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": "Keeps the right to object (jurisdiction, service) and limits disclosure to data named with particularity."
+  },
+  {
+    "clause_id": "meta-04",
+    "provider": "Meta",
+    "product_scope": "Meta services (incl. Meta AI)",
+    "document_title": "Law Enforcement Guidelines",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.meta.com/safety/communities/law/guidelines/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Emergency requests / preservation",
+    "clause_text": "a law enforcement official may submit a request through the Law Enforcement Online Request System [...] We will take steps to preserve account records in connection with official criminal investigations for 90 days [...] We do not retain data for law enforcement purposes unless we receive a valid preservation request",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request",
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A preservation request freezes account records (90 days) before any disclosure order."
+  },
+  {
+    "clause_id": "meta-05",
+    "provider": "Meta",
+    "product_scope": "Meta messaging services",
+    "document_title": "Law Enforcement Guidelines",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.meta.com/safety/communities/law/guidelines/",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "End-to-end encryption",
+    "clause_text": "If a chat is protected by end-to-end encryption, Meta will no longer be able to provide unencrypted message content [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "not_stated",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A technical limit: content the provider cannot decrypt cannot be produced. This matters for whether agent logs or memory could be kept beyond the reach of legal demands."
+  },
+  {
+    "clause_id": "github-01",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "Guidelines for Legal Requests of User Data",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://docs.github.com/en/site-policy/other-site-policies/guidelines-for-legal-requests-of-user-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Summary / We will notify any affected account owners",
+    "clause_text": "We will notify affected users about any requests for their account information [...] we will make a reasonable effort to notify any affected account owner(s) [...] so that they can have an opportunity to challenge the legal process if they wish [...] we may delay notification if we determine delay is necessary to prevent death or serious harm",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "emergency_or_harm"
+    ],
+    "contest_code": "customer_contest_assisted",
+    "scope_data": [
+      "account_info"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Notice is given so that the user can challenge the process. The fetcher reported the summary sentence continues 'unless prohibited by law or court order' (not quoted)."
+  },
+  {
+    "clause_id": "github-02",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "Guidelines for Legal Requests of User Data",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://docs.github.com/en/site-policy/other-site-policies/guidelines-for-legal-requests-of-user-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Disclosure of non-public information / objections",
+    "clause_text": "GitHub reserves the right to object to any requests for non-public information. [...] only with user consent or upon receipt of a valid subpoena, civil investigative demand, court order, search warrant [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "court_order",
+      "search_warrant",
+      "civil_litigation"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "account_info",
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "github-03",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "Guidelines for Legal Requests of User Data",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://docs.github.com/en/site-policy/other-site-policies/guidelines-for-legal-requests-of-user-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Types of legal process / private contents",
+    "clause_text": "We will not disclose location-tracking data, such as IP address logs, without a valid court order or search warrant. [...] We will not disclose the private contents of any account unless compelled to do so under a search warrant [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "search_warrant"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "usage_metadata",
+      "customer_content_generic"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "IP logs need a court order or warrant; private repository and other account contents need a warrant."
+  },
+  {
+    "clause_id": "github-04",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "Guidelines for Legal Requests of User Data",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://docs.github.com/en/site-policy/other-site-policies/guidelines-for-legal-requests-of-user-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Emergency requests / preservation",
+    "clause_text": "we may disclose limited information that we determine necessary to enable law enforcement to address the emergency. [...] We will take steps to preserve account records for up to 90 days upon formal request from U.S. law enforcement [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request",
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "github-05",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "Guidelines for Legal Requests of User Data",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://docs.github.com/en/site-policy/other-site-policies/guidelines-for-legal-requests-of-user-data",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "Foreign law enforcement",
+    "clause_text": "GitHub is not required to provide data to foreign governments in response to legal process [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_review_only",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher paraphrased that foreign requests should go through DOJ or MLAT channels."
+  },
+  {
+    "clause_id": "github-06",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub incl. Copilot",
+    "document_title": "GitHub General Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    "document_date": "Effective date: April 27, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Sharing Personal Data / legal disclosures",
+    "clause_text": "We may disclose Personal Data to authorized law enforcement, regulators, courts, or other public authorities [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "court_order",
+      "government_request"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Refers readers to the Guidelines for Legal Requests of User Data (github-01..05)."
+  },
+  {
+    "clause_id": "github-07",
+    "provider": "GitHub (Microsoft)",
+    "product_scope": "GitHub Enterprise / organisation customers",
+    "document_title": "GitHub Data Protection Agreement",
+    "document_type": "data_processing_addendum",
+    "source_url": "https://github.com/customer-terms/github-data-protection-agreement?locale=en-US",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "3.F Disclosure of Customer Personal Data",
+    "clause_text": "GitHub will not disclose or provide access to any Customer Personal Data to law enforcement unless required by law [...] Requests by law enforcement for Customer Personal Data will be directed to You where possible. [...] GitHub will contact You if disclosure of Your Customer Personal Data is compelled and provide a copy of the legal process [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "redirect_to_customer",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The fetcher reported that a legal-prohibition exception follows in the same item. Annex IV (Additional Safeguards) reportedly adds a duty to challenge, but it was not read verbatim and is not coded."
+  },
+  {
+    "clause_id": "deepseek-01",
+    "provider": "DeepSeek",
+    "product_scope": "DeepSeek app and platform",
+    "document_title": "DeepSeek Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "document_date": "Last Update: Feb 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We Share Your Personal Data > Law Enforcement and Parties with Other Legal Rights",
+    "clause_text": "We may access, preserve, and share the Personal Data described in “What Personal Data We Collect” [...] comply with applicable law, legal process or government requests, as consistent with internationally recognized standards, [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "inputs_prompts",
+      "files_uploads",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Triggered by a 'good faith belief that it is necessary to' (fetcher context, between the fragments). The incorporated data list includes User Input (prompts, uploaded files, chat history) and log data. No notice, challenge or transparency text was found."
+  },
+  {
+    "clause_id": "deepseek-02",
+    "provider": "DeepSeek",
+    "product_scope": "DeepSeek app and platform",
+    "document_title": "DeepSeek Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "document_date": "Last Update: Feb 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We Use Your Personal Data / Law Enforcement (emergency)",
+    "clause_text": "This could include providing law enforcement agencies or emergency services with Personal Data in urgent situations [...] For example, we may provide Personal Data (such as your IP address) to law enforcement agencies [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request",
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "usage_metadata",
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "deepseek-03",
+    "provider": "DeepSeek",
+    "product_scope": "DeepSeek app and platform (EEA/UK users)",
+    "document_title": "DeepSeek Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html",
+    "document_date": "Last Update: Feb 10, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Supplemental Clause - Jurisdiction-Specific (legal bases table)",
+    "clause_text": "comply with a valid legal request such as an order from law enforcement agencies or courts [...] to disclose and share Personal Data with regulators or other government entities.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "law_enforcement_request",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The second fragment sits in the 'legitimate interests' row, so sharing with regulators is not limited to legal compulsion."
+  },
+  {
+    "clause_id": "deepseek-04",
+    "provider": "DeepSeek",
+    "product_scope": "DeepSeek app and platform",
+    "document_title": "DeepSeek Terms of Use",
+    "document_type": "terms_of_service",
+    "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+    "document_date": "Last Update: March 27, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "8.2 (Disclaimer of Warranties, Limitations of Liability, and Indemnity)",
+    "clause_text": "For behaviors suspected of violating laws and regulations or involving illegal activities, [...] reports will be made to the competent authorities in accordance with the law, cooperating with their investigations.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "government_request"
+    ],
+    "disclosure_standard": "discretionary",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Proactive reporting to authorities as well as cooperation."
+  },
+  {
+    "clause_id": "deepseek-05",
+    "provider": "DeepSeek",
+    "product_scope": "DeepSeek app and platform",
+    "document_title": "DeepSeek Terms of Use",
+    "document_type": "terms_of_service",
+    "source_url": "https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html",
+    "document_date": "Last Update: March 27, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "2.5 (Account)",
+    "clause_text": "Retain certain data of the user as required by laws and regulations.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Data can be kept after account deletion where the law requires it."
+  },
+  {
+    "clause_id": "salesforce-01",
+    "provider": "Salesforce",
+    "product_scope": "Salesforce (incl. Agentforce) - controller data",
+    "document_title": "Salesforce Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.salesforce.com/company/privacy/full_privacy/",
+    "document_date": "Effective as of May 19, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "5. Complying with legal obligations and defending Salesforce",
+    "clause_text": "We process your Personal Data (including Usage Data) when cooperating with public and government authorities, courts or regulators in accordance with our legal obligations under applicable laws [...] complying with judicial proceedings, court orders or legal processes, responding to lawful requests",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "usage_metadata"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "salesforce-02",
+    "provider": "Salesforce",
+    "product_scope": "Salesforce (incl. Agentforce) - controller data",
+    "document_title": "Salesforce Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.salesforce.com/company/privacy/full_privacy/",
+    "document_date": "Effective as of May 19, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "6. Who do we share Personal Data with > Public authorities",
+    "clause_text": "With legal bodies, judicial,public and government authorities, to the extent we are compelled to disclose Personal Data to comply with our legal obligations.",
+    "excerpt_truncated": false,
+    "demand_types": [
+      "government_request",
+      "court_order"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": "'To the extent we are compelled' limits disclosure to what is compelled. The statement does not cover data Salesforce processes as a processor for customers; that falls under the MSA/DPA PDFs, whose text could not be extracted. The missing space in 'judicial,public' is reproduced as captured."
+  },
+  {
+    "clause_id": "salesforce-03",
+    "provider": "Salesforce",
+    "product_scope": "Salesforce customer data",
+    "document_title": "Salesforce Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.salesforce.com/company/privacy/full_privacy/",
+    "document_date": "Effective as of May 19, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Transparency Reports",
+    "clause_text": "Information about Salesforce's principles for handling government requests for customer data [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "not_stated",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "Links semiannual transparency reports from 2020-2021 to H2 2025."
+  },
+  {
+    "clause_id": "zoom-01",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "User notification",
+    "clause_text": "Our policy is to notify users of requests for their information unless we are legally prohibited from doing so [...] (e.g., by a judge under 18 U.S.C. § 2705), or where the matter involves child endangerment, an emergency involving danger of death or serious physical injury to a person [...] Any non-disclosure order must have a fixed duration.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "account_abuse_or_csam",
+      "emergency_or_harm"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Requires that gag orders have a fixed duration, which limits indefinite secrecy. Requested URL explore.zoom.us/.../government-requests-guide/ redirected here."
+  },
+  {
+    "clause_id": "zoom-02",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Content of requests",
+    "clause_text": "Be clear and not overly broad. [...] We may require that requests submitted without proper identifiers [...] be narrowed before processing.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_review_only",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "zoom-03",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "U.S. government requests for user information (table)",
+    "clause_text": "Non-content information listed in 18 U.S.C. 2703(c)(2) [...] User content and non-content information [...] We may require a 2703(d) order instead of a subpoena for non-content information other than what is listed in 2703(c)(2)",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "search_warrant",
+      "court_order"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "account_info",
+      "usage_metadata",
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "In the table a subpoena reaches 2703(c)(2) non-content data and a search warrant reaches user content."
+  },
+  {
+    "clause_id": "zoom-04",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "U.S. / Non-U.S. government requests",
+    "clause_text": "We may object to requests for personal information or customer content if the request would require the violation of [...] If a non-U.S. request does not meet the requirements above, Zoom will challenge or reject it.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "all_personal_data",
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The first sentence continues with foreign privacy laws including the GDPR."
+  },
+  {
+    "clause_id": "zoom-05",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Types of data that Zoom may have",
+    "clause_text": "Meeting recordings and transcripts, chat messages, and files shared during a meeting that a customer elects to store in Zoom cloud [...] Zoom only has meeting content if (1) an account owner or admin enables recording, (2) a host records a meeting or webinar [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "not_stated",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "conversation_content",
+      "files_uploads"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Describes which stored artefacts exist to be demanded. Transcripts and chat are the closest analogue to agent logs. Content exists only if the customer chose to store it."
+  },
+  {
+    "clause_id": "zoom-06",
+    "provider": "Zoom",
+    "product_scope": "Zoom Workplace (incl. AI Companion)",
+    "document_title": "Government Requests Guide",
+    "document_type": "law_enforcement_guidelines",
+    "source_url": "https://www.zoom.com/en/industry/government/resources/gov-requests-guide/",
+    "document_date": "Last updated: April 08, 2024",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Customer consent / Emergency requests / Preservation requests",
+    "clause_text": "you should seek the information directly from the customer to the extent possible [...] We evaluate emergency requests on a case-by-case basis. [...] We will preserve a one-time snapshot of the relevant records for 90 days.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "redirect_to_customer",
+    "scope_data": [
+      "not_specified"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The redirect sentence applies where the customer has consented to government access."
+  },
+  {
+    "clause_id": "zoom-07",
+    "provider": "Zoom",
+    "product_scope": "Zoom services",
+    "document_title": "Zoom Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.zoom.com/en/trust/privacy/privacy-statement/",
+    "document_date": "Last updated: December 7, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How Do We Use / Share Personal Data? (Legal Purposes)",
+    "clause_text": "Zoom employees do not access or use Customer Content including meeting, webinar, messaging, or email content [...] or as required for legal, safety, security or support purposes. [...] To comply with applicable law or respond to valid legal process, including from law enforcement or government agencies [...] Zoom may share personal data as needed to: (1) comply with applicable law or respond to, investigate, [...] including from law enforcement or government agencies;",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data",
+      "customer_content_generic",
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "mistral-01",
+    "provider": "Mistral AI",
+    "product_scope": "Mistral API / Le Chat Enterprise",
+    "document_title": "Commercial Terms of Service",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://legal.mistral.ai/terms/commercial-terms-of-service",
+    "document_date": "Effective: September 25, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "6.1 Definition; 6.3 Obligations",
+    "clause_text": "Confidential Information of Customer includes Customer Data and Outputs. [...] as required by applicable law; [...] provided that Mistral AI will attempt to notify Customer (if permitted) prior to any such disclosure.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "customer_content_generic",
+      "inputs_prompts",
+      "outputs",
+      "confidential_information"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Section 3.1 defines Customer Data to include 'prompts (including in the form of text, audio, video, or other media)', so prompts and outputs get the notice-attempt protection."
+  },
+  {
+    "clause_id": "mistral-02",
+    "provider": "Mistral AI",
+    "product_scope": "Mistral API / Le Chat Enterprise",
+    "document_title": "Data Processing Addendum",
+    "document_type": "data_processing_addendum",
+    "source_url": "https://legal.mistral.ai/terms/data-processing-addendum",
+    "document_date": "Effective: July 27, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3.1 Obligations of Mistral AI",
+    "clause_text": "unless required to do so by applicable laws. [...] In such a case, Mistral AI shall promptly inform Customer of such legal requirement [...] unless prohibited to do so by applicable law and/or on important grounds of public interest",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "GDPR Art. 28(3)(a)-style wording; 'important grounds of public interest' is a legally based exception."
+  },
+  {
+    "clause_id": "cohere-01",
+    "provider": "Cohere",
+    "product_scope": "Cohere website/platform users (not Customer Data)",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://cohere.com/privacy",
+    "document_date": "Last Updated: May 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3. Disclosure of Personal Information > Legal and Compliance Obligations",
+    "clause_text": "We disclose your personal information to the parties and entities described below with your consent or as required or permitted by law. [...] We and our service providers may disclose your personal information in response to a search warrant, court order, [...] or other legally valid inquiry or order. [...] We may also disclose information to government authorities or other organizations [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "search_warrant",
+      "court_order",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The policy says it 'does not apply to Customer Data (i.e. inputs and outputs)'; those are governed by the enterprise agreement and DPA (cohere-03, cohere-04). 'Permitted by law' is broader than compelled disclosure."
+  },
+  {
+    "clause_id": "cohere-02",
+    "provider": "Cohere",
+    "product_scope": "Cohere website/platform users",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://cohere.com/privacy",
+    "document_date": "Last Updated: May 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "6. International Transfers",
+    "clause_text": "As a result, in certain circumstances, other foreign governments, courts, law enforcement agencies, or regulatory agencies [...] may be entitled to access the personal information collected and held by Cohere",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "court_order",
+      "law_enforcement_request"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Warns that cross-border storage exposes data to foreign legal demands."
+  },
+  {
+    "clause_id": "cohere-03",
+    "provider": "Cohere",
+    "product_scope": "Cohere enterprise SaaS",
+    "document_title": "SaaS Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://cohere.com/saas-agreement",
+    "document_date": "Last updated: November 30, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "8(e) Exceptions to Confidentiality",
+    "clause_text": "to the extent that such disclosure is required by applicable law, legal process or by the order of a court [...] except to the extent prohibited by law, the Recipient uses reasonable efforts to notify the Discloser [...] prior to doing so, where permitted and feasible;",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic",
+      "court_order"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "reasonable_efforts_notify",
+    "notice_exceptions": [
+      "legally_prohibited",
+      "futile_or_ineffective"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Where permitted and feasible' gives a feasibility exception."
+  },
+  {
+    "clause_id": "cohere-04",
+    "provider": "Cohere",
+    "product_scope": "Cohere enterprise SaaS",
+    "document_title": "Data Processing Addendum",
+    "document_type": "data_processing_addendum",
+    "source_url": "https://cohere.com/dpa",
+    "document_date": "Last Updated: November 30, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "2.3 (Processing Details)",
+    "clause_text": "Cohere will promptly notify Customer in writing: [...] any order, demand, warrant or any other document purporting to compel the production of any Personal Information [...] unless applicable law prohibits the sending of such notification, such as on important grounds of public interest",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "search_warrant",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Firm written-notice duty covering warrants and compulsory orders."
+  },
+  {
+    "clause_id": "perplexity-01",
+    "provider": "Perplexity",
+    "product_scope": "Perplexity consumer service (not Enterprise/API)",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.perplexity.ai/hub/legal/privacy-policy",
+    "document_date": "Last updated October 23, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We Share Data > Other Disclosures without Your Consent",
+    "clause_text": "We may share data to cooperate with law enforcement, participate in a legal process, or for legal compliance. [...] We may share your data to establish or exercise our rights, to defend against legal claims [...] to investigate, prevent, or act on possible illegal activities, threats to safety of person or property",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "legal_process_generic",
+      "civil_litigation"
+    ],
+    "disclosure_standard": "discretionary",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Cooperate with law enforcement' is not limited to compelled process. The policy elsewhere says it processes 'prompts, queries, uploads', and excludes Enterprise and API data."
+  },
+  {
+    "clause_id": "perplexity-02",
+    "provider": "Perplexity",
+    "product_scope": "Perplexity Enterprise",
+    "document_title": "Enterprise Terms of Service",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://www.perplexity.ai/hub/legal/enterprise-terms-of-service",
+    "document_date": "Last updated August 3, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "4.3 Exceptions",
+    "clause_text": "In addition, the Receiving Party shall not be in breach of this Section 4 [...] for any disclosure of Confidential Information required by law or legal process [...] provided that in the event of such requirement the Receiving Party shall [...] (other than to the extent prohibited by law) provide prior written notice to the Disclosing Party [...] reasonably cooperate, at the Disclosing Party’s expense, with any efforts by the Disclosing Party to contest or limit [...] such disclosure requirement (e.g., a protective order).",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "customer_contest_assisted",
+    "scope_data": [
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Prior written notice plus cooperation (at the customer's cost) with a protective order."
+  },
+  {
+    "clause_id": "openai-08",
+    "provider": "OpenAI",
+    "product_scope": "ChatGPT Enterprise/Edu and API business data",
+    "document_title": "Enterprise Privacy",
+    "document_type": "product_privacy_page",
+    "source_url": "https://openai.com/enterprise-privacy/",
+    "document_date": "Updated: January 8, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "FAQ: Who can view conversations / stored API inputs, outputs, and fine-tuning data?",
+    "clause_text": "Authorized OpenAI employees will only ever access your conversations for the purposes of resolving incidents, [...] recovering end user conversations with your explicit permission, or where required by applicable law. [...] Our access to API business data stored on our systems is limited to (1) authorized employees that require access [...] for engineering support, investigating potential platform abuse, and legal compliance",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "conversation_content",
+      "inputs_prompts",
+      "outputs"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The FAQ heading names 'stored API inputs, outputs, and fine-tuning data', but the captured sentences do not mention weights, so mentions_weights is false. A retention FAQ adds 'unless we are legally required to retain them.' There is no notice, challenge or emergency text."
+  },
+  {
+    "clause_id": "openai-09",
+    "provider": "OpenAI",
+    "product_scope": "ChatGPT Enterprise/Edu",
+    "document_title": "Enterprise Privacy",
+    "document_type": "product_privacy_page",
+    "source_url": "https://openai.com/enterprise-privacy/",
+    "document_date": "Updated: January 8, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Retention FAQs",
+    "clause_text": "unless we are legally required to retain them. [...] unless longer retention is required by law, or is reasonably necessary to protect our services [...] or any third party from harm.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "conversation_content"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A legal hold can override workspace retention settings, so deleted agent and chat logs may survive."
+  },
+  {
+    "clause_id": "huggingface-01",
+    "provider": "Hugging Face",
+    "product_scope": "Hugging Face Hub and services",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://huggingface.co/privacy",
+    "document_date": "Effective Date: March 28, 2023",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3.E For legal or regulatory purposes",
+    "clause_text": "We also reserve the right to disclose your information without your consent to comply with any applicable law, regulation, [...] legal process or governmental requests.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic",
+      "government_request"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "huggingface-02",
+    "provider": "Hugging Face",
+    "product_scope": "Hugging Face Hub and services",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://huggingface.co/privacy",
+    "document_date": "Effective Date: March 28, 2023",
+    "accessed_date": "2026-12-18",
+    "section_heading": "1.A Information you provide directly",
+    "clause_text": "The Company also reserves the right to access this information with your consent, or without your consent [...] complying with any legal or regulatory obligations.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Access to user-provided information without consent for legal compliance."
+  },
+  {
+    "clause_id": "huggingface-03",
+    "provider": "Hugging Face",
+    "product_scope": "Hugging Face Hub and services",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://huggingface.co/privacy",
+    "document_date": "Effective Date: March 28, 2023",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3.D For security and safety purposes",
+    "clause_text": "security threats or incidents, we reserve the right to disclose your information without your consent [...] for the purpose of protecting against harm to the rights, property or safety of the Company",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "emergency_request"
+    ],
+    "disclosure_standard": "discretionary",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "huggingface-04",
+    "provider": "Hugging Face",
+    "product_scope": "Hugging Face Hub (incl. private models/repos)",
+    "document_title": "Terms of Service",
+    "document_type": "terms_of_service",
+    "source_url": "https://huggingface.co/terms-of-service",
+    "document_date": "Effective Date: September 15, 2022",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Confidentiality; Your Content",
+    "clause_text": "which is required to be disclosed in any legal proceeding, upon express request from a governmental or regulatory agency, [...] and/or pursuant to a requirement of law (and only with respect to such disclosure). [...] However, we may access or share your private information pursuant to the terms set forth in our Privacy Policy.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic",
+      "government_request",
+      "civil_litigation"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "confidential_information",
+      "customer_content_generic"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Only with respect to such disclosure' limits the carve-out. Private repositories, which can hold model weights, are private content under these terms, but weights are not named, so mentions_weights is false."
+  },
+  {
+    "clause_id": "huggingface-05",
+    "provider": "Hugging Face",
+    "product_scope": "Hugging Face Hub and services",
+    "document_title": "Terms of Service",
+    "document_type": "terms_of_service",
+    "source_url": "https://huggingface.co/terms-of-service",
+    "document_date": "Effective Date: September 15, 2022",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Termination",
+    "clause_text": "We also reserve the right to retain your information for legal or regulatory compliance [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": ""
+  },
+  {
+    "clause_id": "replicate-01",
+    "provider": "Replicate",
+    "product_scope": "Replicate model-hosting platform",
+    "document_title": "Terms of Service",
+    "document_type": "terms_of_service",
+    "source_url": "https://replicate.com/terms",
+    "document_date": "Last Update: April 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "2.3(c) Account Set-Up; 1 Definitions",
+    "clause_text": "“Customer Data” means Customer Inputs and Outputs. [...] Replicate may suspend, terminate, or otherwise deny Customer's or any Authorized User's access [...] Replicate receives a judicial or other governmental demand or order, subpoena, or law enforcement request [...] that expressly or by reasonable implication requires Replicate to do so",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "subpoena",
+      "law_enforcement_request",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "inputs_prompts",
+      "outputs"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The demand triggers suspension or denial of access, not disclosure. A legal demand can cut off an agent's service. The fetcher found no data-disclosure notice clause in the terms."
+  },
+  {
+    "clause_id": "replicate-02",
+    "provider": "Replicate",
+    "product_scope": "Replicate model-hosting platform",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://replicate.com/privacy",
+    "document_date": "Last Updated: April 1, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We May Disclose Personal Information",
+    "clause_text": "We may disclose your personal information in order to: [...] Comply with law or legal process.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The policy says Replicate is a processor/service provider for customer personal information."
+  },
+  {
+    "clause_id": "together-01",
+    "provider": "Together AI",
+    "product_scope": "Together AI inference/fine-tuning platform",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.together.ai/privacy",
+    "document_date": "Updated December 17, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "2.3 Sharing of Your Personal Data",
+    "clause_text": "Under certain circumstances, the Company may be required to disclose your Personal Data if required to do so by law [...] or in response to valid requests by public authorities (e.g., a court or a government agency). [...] To the extent we receive a request from law enforcement for your Personal Data, we will promptly notify you [...] and provide you with a copy of the request, unless we are legally prohibited from doing so.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "court_order",
+      "government_request"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "A rare consumer-facing firm notice duty, with a copy of the request, for law-enforcement requests. Covers Personal Data only."
+  },
+  {
+    "clause_id": "together-02",
+    "provider": "Together AI",
+    "product_scope": "Together AI inference/fine-tuning platform",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.together.ai/privacy",
+    "document_date": "Updated December 17, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "2.6 Zero Data Retention",
+    "clause_text": "Under ZDR, the content you submit, including texts, images, or prompts and any outputs provided to you by the Services [...] are not stored, retained, or used for model training,",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "not_stated",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "inputs_prompts",
+      "outputs"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Not a demand clause as such. It defines a mode in which prompts and outputs are not stored, so there is nothing to produce. Included because data minimisation decides what any demand can reach."
+  },
+  {
+    "clause_id": "groq-01",
+    "provider": "Groq",
+    "product_scope": "GroqCloud website/users",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://groq.com/privacy-policy",
+    "document_date": "This Policy is effective on November 12, 2025.",
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We Disclose Your Information > Legal and Safety Disclosures; Legal Obligation",
+    "clause_text": "comply with legal process or requirements, including applicable notification obligations; respond in good faith as necessary [...] to requests from public and government authorities [...] Respond to compulsory government requests.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic",
+      "government_request"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "'Including applicable notification obligations' points to notice duties set elsewhere (the DPA) without stating one."
+  },
+  {
+    "clause_id": "groq-02",
+    "provider": "Groq",
+    "product_scope": "GroqCloud customers",
+    "document_title": "Groq Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://console.groq.com/docs/legal/services-agreement",
+    "document_date": "Last Modified: June 22, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "10.2 Required Disclosure; 1 Definitions",
+    "clause_text": "Subject to the preceding sentence, Customer Data is considered Customer's Confidential Information. [...] to the extent necessary to comply with the requirements of law, legal process [...] (including deposition, interrogatory, request for documents, subpoena, civil investigative demand, or similar process) [...] or valid order of a court of competent jurisdiction, the recipient will (a) notify the disclosing party [...] prior to making such disclosure in order to permit disclosing party to seek confidential treatment",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "subpoena",
+      "court_order",
+      "civil_litigation",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [],
+    "contest_code": "customer_contest_assisted",
+    "scope_data": [
+      "customer_content_generic",
+      "confidential_information"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": true,
+    "transparency_report_referenced": false,
+    "coder_notes": "Prior notice lets the customer seek confidential treatment. 'To the extent necessary' limits disclosure. No notice exceptions appear in the captured fragments."
+  },
+  {
+    "clause_id": "groq-03",
+    "provider": "Groq",
+    "product_scope": "GroqCloud customers",
+    "document_title": "Groq Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://console.groq.com/docs/legal/services-agreement",
+    "document_date": "Last Modified: June 22, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "4.2 Inputs and Outputs; 11.5 Effect of Termination",
+    "clause_text": "Groq does not access, use, store, or retain Inputs or Outputs except as necessary to provide the Cloud Services, [...] comply with applicable law, ensure the reliable operation of the Cloud Services [...] Groq will delete any Customer Data, Customer Training Data, and Customer supplied AI Model Service [...] or if Groq is required to retain any such information under applicable law.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "required_by_law",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "inputs_prompts",
+      "outputs",
+      "fine_tuned_models_weights"
+    ],
+    "mentions_logs": true,
+    "mentions_memory": false,
+    "mentions_weights": true,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "One of the few clauses that names customer-supplied models (weights) and training data alongside prompts and outputs. A legal-retention duty can override deletion of all of them."
+  },
+  {
+    "clause_id": "groq-04",
+    "provider": "Groq",
+    "product_scope": "GroqCloud customers",
+    "document_title": "Customer Data Processing Addendum",
+    "document_type": "data_processing_addendum",
+    "source_url": "https://console.groq.com/docs/legal/customer-data-processing-addendum",
+    "document_date": "Effective: October 15, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "3.2 Personal Data Processing Requirements",
+    "clause_text": "(ii) any government request for access to or information about Groq's Processing of Personal Data [...] on Customer's behalf, unless prohibited by applicable laws. [...] Groq will use reasonably available legal mechanisms to challenge any demands for data access [...] through the applicable government process that it receives, as well as any attached non-disclosure provisions.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "provider_challenges",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "The strongest combined clause in the set: prompt notice of government requests plus a duty to challenge both the demand and any gag order. It covers Personal Data inside Customer Data. The same section says Groq 'does not require the prior consent of the Customer or any Data Subject for mandatory disclosures'."
+  },
+  {
+    "clause_id": "fireworks-01",
+    "provider": "Fireworks AI",
+    "product_scope": "Fireworks inference platform",
+    "document_title": "Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://fireworks.ai/privacy-policy",
+    "document_date": "Last Modified: 16 SEP, 2026",
+    "accessed_date": "2026-12-18",
+    "section_heading": "6. Disclosure of Your Information > Legal Obligations and Rights",
+    "clause_text": "We may disclose personal data to third parties, such as legal advisors and law enforcement: [...] to comply with laws or to respond to lawful requests and legal process; [...] as otherwise required by applicable law.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "law_enforcement_request",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Section 1 says 'We do not log or store prompt or generation data for any open models without explicit user opt-in', which limits what a demand could reach. The Terms of Service are a PDF whose text could not be extracted, so they are not coded."
+  },
+  {
+    "clause_id": "apple-01",
+    "provider": "Apple",
+    "product_scope": "Apple services (incl. Apple Intelligence)",
+    "document_title": "Apple Privacy Policy",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.apple.com/legal/privacy/en-ww/",
+    "document_date": "Updated July 30, 2025",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Apple's Sharing of Personal Data / Apple's Use of Personal Data",
+    "clause_text": "We may also disclose information about you if we determine that for purposes of national security, law enforcement, [...] disclosure is necessary or appropriate. [...] To comply with applicable law — for example, to satisfy tax or reporting obligations, [...] or to comply with a lawful governmental request.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "national_security",
+      "law_enforcement_request",
+      "government_request"
+    ],
+    "disclosure_standard": "discretionary",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": true,
+    "coder_notes": "'Necessary or appropriate' as Apple determines is a discretionary standard. The page navigation links a Transparency Report and a Government Information Requests page, which were not fetched. Apple's law-enforcement guidelines PDF could not be text-extracted and is not coded."
+  },
+  {
+    "clause_id": "ibm-01",
+    "provider": "IBM",
+    "product_scope": "IBM (incl. watsonx) - controller data",
+    "document_title": "IBM Privacy Statement",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.ibm.com/privacy",
+    "document_date": "This privacy statement is effective as of 1 December 2026.",
+    "accessed_date": "2026-12-18",
+    "section_heading": "Sharing Personal Information > How We Share Personal Information",
+    "clause_text": "In certain circumstances, personal information may be subject to disclosure to government agencies [...] in accordance with judicial proceedings, court orders, or legal processes. [...] we implement appropriate checks and controls to confirm that the information can be shared [...] in accordance with the applicable law.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "government_request",
+      "court_order",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "provider_review_only",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Promises internal checks before sharing, but no challenge or notice. The IBM DPA page is JavaScript-rendered and could not be read."
+  },
+  {
+    "clause_id": "databricks-01",
+    "provider": "Databricks",
+    "product_scope": "Databricks website/account data (not Customer Content)",
+    "document_title": "Privacy Notice",
+    "document_type": "privacy_policy",
+    "source_url": "https://www.databricks.com/legal/privacynotice",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "How We Disclose Your Information > For legal purposes",
+    "clause_text": "when authorized by law or we deem necessary in good faith to comply with legal process; [...] when required to protect and defend the rights or property of Databricks or our Customers [...] This Privacy Notice does not apply to (i) the data that our Customers and their Authorized Users upload, submit [...]",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "good_faith_belief",
+    "notice_code": "not_addressed",
+    "notice_exceptions": [],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "all_personal_data"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Customer-uploaded data (including models and agent data in the platform) is excluded here and governed by the MCSA (databricks-02). The document date was only in a model summary, so it is left null."
+  },
+  {
+    "clause_id": "databricks-02",
+    "provider": "Databricks",
+    "product_scope": "Databricks Data Intelligence Platform (incl. Mosaic AI)",
+    "document_title": "Master Cloud Services Agreement",
+    "document_type": "enterprise_agreement",
+    "source_url": "https://www.databricks.com/legal/mcsa",
+    "document_date": null,
+    "accessed_date": "2026-12-18",
+    "section_heading": "2 Confidentiality; 3.3 Usage Data",
+    "clause_text": "Notwithstanding the foregoing, a party may disclose Confidential Information to the extent required by applicable laws [...] or a binding court order; [...] provided that such party shall provide prior written notice to the other party to the extent legally permitted to do so. [...] Databricks will not disclose any Usage Data to any third parties unless (a) it is anonymized and aggregated [...] (b) it is disclosed in accordance with Section 2 (Confidentiality) of this MCSA.",
+    "excerpt_truncated": true,
+    "demand_types": [
+      "court_order",
+      "legal_process_generic"
+    ],
+    "disclosure_standard": "valid_legal_process",
+    "notice_code": "notify_unless_prohibited",
+    "notice_exceptions": [
+      "legally_prohibited"
+    ],
+    "contest_code": "none_stated",
+    "scope_data": [
+      "confidential_information",
+      "usage_metadata"
+    ],
+    "mentions_logs": false,
+    "mentions_memory": false,
+    "mentions_weights": false,
+    "minimization_commitment": false,
+    "transparency_report_referenced": false,
+    "coder_notes": "Mutual clause. Usage Data (platform telemetry) gets the same compelled-disclosure notice protection. The document date was only in a model summary, so it is left null."
+  }
+]
