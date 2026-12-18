@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/AIUNION-wtf/bounty-work/prop_1793727502_claude/schema.json",
+  "title": "Agent Subpoena and Data Demand Response Clause",
+  "description": "One verbatim excerpt from a public AI-platform document (terms, privacy policy, DPA, law-enforcement guide) about how the provider handles legal demands for user/agent data, coded for notice, contest rights and scope.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clause_id", "provider", "product_scope", "document_title", "document_type",
+    "source_url", "document_date", "accessed_date", "section_heading", "clause_text",
+    "excerpt_truncated", "demand_types", "disclosure_standard", "notice_code",
+    "notice_exceptions", "contest_code", "scope_data", "mentions_logs",
+    "mentions_memory", "mentions_weights", "minimization_commitment",
+    "transparency_report_referenced", "coder_notes"
+  ],
+  "properties": {
+    "clause_id": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*-[0-9]{2}$", "description": "provider slug + two-digit sequence, e.g. openai-01"},
+    "provider": {"type": "string", "minLength": 2},
+    "product_scope": {"type": "string", "description": "Which product/customer tier the document governs, e.g. 'consumer apps', 'API / enterprise'."},
+    "document_title": {"type": "string"},
+    "document_type": {"enum": ["privacy_policy", "terms_of_service", "enterprise_agreement", "data_processing_addendum", "law_enforcement_guidelines", "transparency_page", "product_privacy_page"]},
+    "source_url": {"type": "string", "pattern": "^https://"},
+    "document_date": {"type": ["string", "null"], "description": "'Last updated' / effective date as printed on the document, or null if none shown."},
+    "accessed_date": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "section_heading": {"type": "string"},
+    "clause_text": {"type": "string", "minLength": 20, "description": "Verbatim excerpt. '[...]' marks an omission made by the coder."},
+    "excerpt_truncated": {"type": "boolean", "description": "true if clause_text contains a coder omission marked [...]"},
+    "demand_types": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["subpoena", "court_order", "search_warrant", "government_request", "law_enforcement_request", "legal_process_generic", "emergency_request", "national_security", "civil_litigation"]}
+    },
+    "disclosure_standard": {
+      "enum": ["valid_legal_process", "required_by_law", "good_faith_belief", "discretionary", "not_stated"],
+      "description": "Strongest threshold the clause sets before disclosure. valid_legal_process = provider says it requires/validates formal legal process; required_by_law = disclose when legally required; good_faith_belief = disclose when provider believes in good faith it is necessary/required (includes broader 'to protect rights' wording); discretionary = provider may disclose at its discretion; not_stated."
+    },
+    "notice_code": {
+      "enum": ["notify_unless_prohibited", "reasonable_efforts_notify", "may_notify", "no_notice_commitment", "not_addressed"],
+      "description": "Notice to the user/customer (the agent operator). notify_unless_prohibited = firm commitment with only stated exceptions; reasonable_efforts_notify = 'commercially reasonable efforts'/'where possible'/'policy is to'; may_notify = discretionary; no_notice_commitment = clause explicitly reserves the right not to notify; not_addressed = silent."
+    },
+    "notice_exceptions": {
+      "type": "array", "uniqueItems": true,
+      "items": {"enum": ["legally_prohibited", "emergency_or_harm", "investigation_integrity", "futile_or_ineffective", "provider_discretion", "account_abuse_or_csam"]}
+    },
+    "contest_code": {
+      "enum": ["provider_challenges", "customer_contest_assisted", "redirect_to_customer", "provider_review_only", "none_stated"],
+      "description": "provider_challenges = provider commits to, or expressly reserves the right to, object to/challenge overbroad or invalid demands; customer_contest_assisted = provider gives notice/assistance so the customer can seek a protective order or contest; redirect_to_customer = provider tries to send the requester to the customer first; provider_review_only = provider says it reviews requests for validity but makes no challenge commitment; none_stated."
+    },
+    "scope_data": {
+      "type": "array", "minItems": 1, "uniqueItems": true,
+      "items": {"enum": ["account_info", "usage_metadata", "inputs_prompts", "outputs", "conversation_content", "files_uploads", "memory", "customer_content_generic", "confidential_information", "fine_tuned_models_weights", "all_personal_data", "not_specified"]}
+    },
+    "mentions_logs": {"type": "boolean", "description": "Clause (or its quoted defined terms) expressly reaches logs, conversation/communication content or history, prompts/inputs or outputs."},
+    "mentions_memory": {"type": "boolean", "description": "Clause expressly reaches agent/assistant memory or persistent saved context."},
+    "mentions_weights": {"type": "boolean", "description": "Clause expressly reaches model weights, fine-tuned models or customer-trained models."},
+    "minimization_commitment": {"type": "boolean", "description": "Provider commits to disclose only the minimum data legally required / narrowly tailored."},
+    "transparency_report_referenced": {"type": "boolean"},
+    "coder_notes": {"type": "string"}
+  }
+}
