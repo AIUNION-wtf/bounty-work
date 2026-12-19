@@ -1,0 +1,32 @@
+provider,document,document_type,source_url,effective_date,retrieved,clause_count,clause_ids
+Anthropic,Consumer Terms of Service,terms_of_service,https://www.anthropic.com/legal/consumer-terms,2025-10-08,2026-12-19,6,MON-001;MON-002;MON-003;MON-004;MON-005;MON-006
+Anthropic,Commercial Terms of Service,commercial_terms,https://www.anthropic.com/legal/commercial-terms,2025-06-17,2026-12-19,3,MON-007;MON-008;MON-009
+Anthropic,Privacy Policy,privacy_policy,https://www.anthropic.com/legal/privacy,2026-12-10,2026-12-19,2,MON-010;MON-011
+Anthropic,Privacy Center: How long do you store my organization's data?,product_documentation,https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data,2026-07-01,2026-12-19,2,MON-012;MON-013
+Anthropic,Usage Policy,usage_policy,https://www.anthropic.com/legal/aup,2026-12-08,2026-12-19,2,MON-014;MON-015
+OpenAI,API Platform docs: Data controls (Your data),product_documentation,https://developers.openai.com/api/docs/guides/your-data,,2026-12-19,4,MON-016;MON-017;MON-018;MON-019
+OpenAI,OpenAI Services Agreement,commercial_terms,https://openai.com/policies/services-agreement/,2026-01-01,2026-12-19,6,MON-020;MON-021;MON-022;MON-023;MON-024;MON-025
+OpenAI,Enterprise privacy at OpenAI,product_documentation,https://openai.com/enterprise-privacy/,2026-01-08,2026-12-19,1,MON-026
+OpenAI,Privacy Policy (Rest of World),privacy_policy,https://openai.com/policies/row-privacy-policy/,2026-02-06,2026-12-19,1,MON-027
+OpenAI,Terms of Use (Rest of World),terms_of_service,https://openai.com/policies/row-terms-of-use/,2026-01-01,2026-12-19,1,MON-028
+OpenAI,Service Terms,service_terms,https://openai.com/policies/service-terms/,2026-12-14,2026-12-19,4,MON-029;MON-030;MON-031;MON-032
+OpenAI,Usage Policies,usage_policy,https://openai.com/policies/usage-policies/,2026-12-17,2026-12-19,1,MON-033
+Google,Gemini API Additional Terms of Service,terms_of_service,https://aistudio.google.com/docs/terms,2026-03-23,2026-12-19,3,MON-034;MON-035;MON-036
+Google,Vertex AI generative AI data governance,product_documentation,https://docs.cloud.google.com/vertex-ai/generative-ai/docs/data-governance,,2026-12-19,3,MON-037;MON-038;MON-039
+Microsoft,"Data, privacy, and security for Azure OpenAI",product_documentation,https://learn.microsoft.com/en-us/azure/ai-foundry/responsible-ai/openai/data-privacy,2026-12-15,2026-12-19,3,MON-040;MON-041;MON-042
+Microsoft,Microsoft Copilot Supplemental Terms of Use,terms_of_service,https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/termsofuse,2026-08-18,2026-12-19,3,MON-043;MON-044;MON-045
+Amazon Web Services,Amazon Bedrock User Guide: Abuse detection,product_documentation,https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html,,2026-12-19,2,MON-046;MON-047
+Amazon Web Services,Amazon Bedrock User Guide: Data protection,product_documentation,https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html,,2026-12-19,1,MON-048
+Amazon Web Services,AWS Service Terms,service_terms,https://aws.amazon.com/service-terms/,2026-12-04,2026-12-19,3,MON-049;MON-050;MON-051
+Mistral AI,Commercial Terms of Service,commercial_terms,https://legal.mistral.ai/terms/commercial-terms-of-service,2026-09-25,2026-12-19,4,MON-052;MON-053;MON-054;MON-055
+Cohere,Terms of Use,terms_of_service,https://cohere.com/terms-of-use,2022-09-07,2026-12-19,1,MON-056
+Cohere,Privacy Policy,privacy_policy,https://cohere.com/privacy,2026-05-01,2026-12-19,1,MON-057
+GitHub (Microsoft),GitHub Terms for Additional Products and Features,terms_of_service,https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features,2026-08-27,2026-12-19,2,MON-058;MON-059
+GitHub (Microsoft),GitHub Terms of Service,terms_of_service,https://docs.github.com/en/site-policy/github-terms/github-terms-of-service,2026-04-27,2026-12-19,2,MON-060;MON-061
+Hugging Face,Terms of Service,terms_of_service,https://huggingface.co/terms-of-service,2022-09-15,2026-12-19,3,MON-062;MON-063;MON-064
+Perplexity,Perplexity Terms of Service,terms_of_service,https://www.perplexity.ai/hub/legal/terms-of-service,2027-01-01,2026-12-19,2,MON-065;MON-066
+DeepSeek,DeepSeek Terms of Use,terms_of_service,https://cdn.deepseek.com/policies/en-US/deepseek-terms-of-use.html,2026-03-27,2026-12-19,3,MON-067;MON-068;MON-069
+DeepSeek,DeepSeek Privacy Policy,privacy_policy,https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html,2026-02-10,2026-12-19,2,MON-070;MON-071
+Together AI,Terms of Service,terms_of_service,https://www.together.ai/terms-of-service,2026-05-19,2026-12-19,3,MON-072;MON-073;MON-074
+OpenRouter,Terms of Service,terms_of_service,https://openrouter.ai/terms,2026-08-31,2026-12-19,2,MON-075;MON-076
+OpenRouter,Privacy Policy,privacy_policy,https://openrouter.ai/privacy,2026-12-02,2026-12-19,1,MON-077
