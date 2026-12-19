@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent-monitoring-disclosure-clauses/schema.json",
+  "title": "Agent Workplace Monitoring Disclosure Clause Dataset",
+  "description": "Verbatim clauses from public AI platform terms about monitoring, logging, review and inspection of user, API and agent activity, annotated for disclosure and notice duties.",
+  "type": "object",
+  "required": ["dataset", "version", "retrieved", "clauses"],
+  "additionalProperties": false,
+  "properties": {
+    "dataset": {"type": "string"},
+    "version": {"type": "string"},
+    "retrieved": {"type": "string", "description": "Date the source pages were fetched (YYYY-MM-DD)."},
+    "license_note": {"type": "string"},
+    "clauses": {
+      "type": "array",
+      "minItems": 40,
+      "items": {"$ref": "#/$defs/clause"}
+    }
+  },
+  "$defs": {
+    "clause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id", "provider", "document", "document_type", "source_url", "section",
+        "effective_date", "clause_text", "excerpt_note", "monitoring_types",
+        "data_scope", "who_monitors", "human_review", "retention_stated",
+        "disclosure_specificity", "notice_to_monitored_party",
+        "customer_must_notify_end_users", "opt_out", "agent_relevance", "annotation_note"
+      ],
+      "properties": {
+        "id": {"type": "string", "pattern": "^MON-[0-9]{3}$"},
+        "provider": {"type": "string", "description": "Company operating the AI platform."},
+        "document": {"type": "string", "description": "Title of the public document the clause comes from."},
+        "document_type": {
+          "enum": ["terms_of_service", "commercial_terms", "privacy_policy", "usage_policy", "service_terms", "product_documentation"]
+        },
+        "source_url": {"type": "string", "pattern": "^https://"},
+        "section": {"type": "string", "description": "Heading or section number as shown on the page."},
+        "effective_date": {"type": ["string", "null"], "description": "'Last updated' / effective date shown on the page, or null if none was shown."},
+        "clause_text": {"type": "string", "minLength": 20, "description": "Verbatim text. '...' marks words omitted inside the excerpt."},
+        "excerpt_note": {"type": ["string", "null"], "description": "Explains any omission, or null if the excerpt is contiguous."},
+        "monitoring_types": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": [
+            "automated_abuse_detection",
+            "human_review",
+            "logging_retention",
+            "training_or_improvement_use",
+            "usage_telemetry",
+            "investigation_inspection",
+            "third_party_disclosure",
+            "enforcement_action"
+          ]}
+        },
+        "data_scope": {
+          "type": "array", "minItems": 1, "uniqueItems": true,
+          "items": {"enum": ["inputs", "outputs", "files", "usage_metadata", "account_data", "all_content"]}
+        },
+        "who_monitors": {
+          "enum": ["provider", "provider_personnel", "provider_and_third_parties", "customer", "unspecified"]
+        },
+        "human_review": {
+          "enum": ["yes", "possible", "no", "not_addressed"],
+          "description": "Whether the clause says humans read or may read monitored content."
+        },
+        "retention_stated": {
+          "type": ["string", "null"],
+          "description": "Retention period named in the clause (e.g. '30 days'), or null if none is stated."
+        },
+        "disclosure_specificity": {
+          "enum": ["specific", "general", "reserved_right"],
+          "description": "specific = says what is monitored, why and for how long/by whom; general = says monitoring happens without those details; reserved_right = only reserves a right to monitor ('may', 'reserve the right') with no commitment about practice."
+        },
+        "notice_to_monitored_party": {
+          "enum": ["advance_notice", "best_efforts_notice", "notice_unless_prohibited", "no_notice_stated", "explicitly_no_notice", "not_applicable"],
+          "description": "What the clause says about telling the monitored user/account holder when monitoring, review, disclosure or enforcement happens in a specific case. advance_notice = notice before the action (even if only on a reasonable-efforts basis); best_efforts_notice = notice promised with no timing; notice_unless_prohibited = notice except where law or listed exceptions prevent it; no_notice_stated = clause is silent on notice; explicitly_no_notice = clause says notice may not or need not be given; not_applicable = clause limits monitoring rather than describing an act that could be notified."
+        },
+        "customer_must_notify_end_users": {
+          "type": "boolean",
+          "description": "True if the clause puts a duty on the customer/developer to give notice to or get consent from their own end users."
+        },
+        "opt_out": {
+          "enum": ["yes", "conditional", "no", "not_addressed"],
+          "description": "Whether the clause offers a way to opt out of or limit the monitoring it describes."
+        },
+        "agent_relevance": {"type": "string", "description": "How the clause applies when the activity is carried out by an autonomous AI agent."},
+        "annotation_note": {"type": "string", "description": "Annotator's short reasoning for the tags."}
+      }
+    }
+  }
+}
