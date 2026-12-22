@@ -1,0 +1,42 @@
+{
+  "name": "areg-client",
+  "version": "0.1.0",
+  "description": "Dependency-free TypeScript client for the Agent Registry (AREG) REST API (draft-schemacommons-areg-00): register, resolve, update, yank and verify AI agent identities.",
+  "keywords": [
+    "ai-agent",
+    "agent-registry",
+    "areg",
+    "agent-identity",
+    "jws",
+    "rfc8785",
+    "typescript"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test index.test.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.0"
+  }
+}
