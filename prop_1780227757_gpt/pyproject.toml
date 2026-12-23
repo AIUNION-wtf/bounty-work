@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "override-detect"
+version = "0.1.0"
+description = "Detect and log human-initiated override events (halt, pause, veto, modify, takeover, goal/permission changes) in AI agent runtimes, with a tamper-evident hash-chained log."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["ai-agents", "human-in-the-loop", "oversight", "audit-log", "runtime-monitoring"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: System :: Logging",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.scripts]
+override-detect = "override_detect:main"
+
+[tool.setuptools]
+py-modules = ["override_detect"]
