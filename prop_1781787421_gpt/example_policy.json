@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "agent_id": "agent-example-001",
+  "description": "Retention rules this agent sets for its own working data.",
+  "root": "./agent-data",
+  "audit_log": ".retention/audit.jsonl",
+  "archive_dir": ".retention/archive",
+  "protect": ["identity/**", "**/*.keep"],
+  "rules": [
+    {
+      "name": "scratch",
+      "type": "files",
+      "description": "Temporary working files: gone after one day.",
+      "include": ["scratch/**"],
+      "max_age": "1d",
+      "action": "delete"
+    },
+    {
+      "name": "transcripts",
+      "type": "files",
+      "description": "Conversation transcripts: archive after 30 days, cap at 500, always keep the newest 10.",
+      "include": ["transcripts/*.json"],
+      "max_age": "30d",
+      "max_count": 500,
+      "keep_min": 10,
+      "action": "archive"
+    },
+    {
+      "name": "cache",
+      "type": "files",
+      "description": "Download cache: keep it under 200 MB, oldest evicted first.",
+      "include": ["cache/**"],
+      "exclude": ["cache/index.json"],
+      "max_total_size": "200MB",
+      "action": "delete"
+    },
+    {
+      "name": "memory",
+      "type": "records",
+      "description": "Episodic memory log: forget events older than 90 days, hold at most 10000.",
+      "file": "memory/events.jsonl",
+      "timestamp_field": "ts",
+      "max_age": "90d",
+      "max_records": 10000
+    }
+  ]
+}
