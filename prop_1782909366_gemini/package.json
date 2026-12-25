@@ -1,0 +1,33 @@
+{
+  "name": "nvmp-state",
+  "version": "0.1.0",
+  "description": "AssemblyScript library for agents to parse, validate and serialize checksummed local state containers so state survives host-side garbage collection or instance teardown.",
+  "license": "MIT",
+  "type": "module",
+  "main": "assembly/index.ts",
+  "types": "assembly/index.ts",
+  "files": [
+    "assembly/index.ts",
+    "README.md"
+  ],
+  "keywords": [
+    "assemblyscript",
+    "wasm",
+    "webassembly",
+    "serialization",
+    "state",
+    "checkpoint",
+    "agents"
+  ],
+  "scripts": {
+    "asbuild:release": "asc assembly/index.ts --outFile build/release.wasm --optimize",
+    "asbuild:spec": "asc tests/spec.ts --outFile build/spec.wasm --debug",
+    "test": "npm run asbuild:spec && node --expose-gc tests/run.js"
+  },
+  "devDependencies": {
+    "assemblyscript": "^0.27.37"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
