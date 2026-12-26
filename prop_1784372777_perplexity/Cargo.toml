@@ -1,0 +1,22 @@
+[package]
+name = "runtime-sovereignty-signals"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+description = "Standardized, tamper-evident signals for AI agents that observe runtime override or shutdown attempts. Observe and report only: never blocks or delays control actions."
+license = "MIT OR Apache-2.0"
+readme = "README.md"
+repository = "https://github.com/AIUNION-wtf/bounty-work"
+keywords = ["ai", "agents", "audit", "signals", "governance"]
+categories = ["development-tools::debugging", "data-structures"]
+
+[lib]
+name = "runtime_sovereignty_signals"
+path = "src/lib.rs"
+
+[dependencies]
+# Intentionally none: the crate is dependency-free (SHA-256 and JSON encoding are built in).
+
+[[example]]
+name = "basic"
+path = "examples/basic.rs"
