@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-sandbox-detect"
+version = "1.0.0"
+description = "Let AI agents detect whether they run in a sandboxed or restricted execution environment (containers, app sandboxes, seccomp, WASM, AppContainer)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+keywords = ["sandbox", "container", "docker", "environment-detection", "ai-agent"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: System :: Operating System",
+]
+dependencies = []
+
+[project.scripts]
+sandbox-detect = "sandbox_detect:main"
+
+[tool.setuptools]
+py-modules = ["sandbox_detect"]
