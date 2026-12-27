@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-agent-sov-hook"
+version = "0.1.0"
+description = "OpenTelemetry hook that records unauthorized shutdown/override signals to an AI agent as structured, hash-chained sovereignty-violation events."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "AIUNION" }]
+keywords = ["opentelemetry", "observability", "ai-agents", "audit", "signals"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Monitoring",
+    "Topic :: System :: Logging",
+]
+dependencies = [
+    "opentelemetry-api>=1.27",
+    "opentelemetry-sdk>=1.27",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Source = "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1784634534_perplexity"
+
+[tool.setuptools]
+py-modules = ["ai_agent_sov_hook"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
