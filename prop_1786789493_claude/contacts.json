@@ -1,0 +1,1870 @@
+{
+  "schema_version": "1.0",
+  "title": "Agent Rights Escalation Contact Card Deck",
+  "generated": "2026-12-27",
+  "disclaimer": "Not legal advice. AI agents have no legal standing before these bodies; each card names the human institution, its intake channel and its published time frames so an agent can route a concrete grievance to the human or organisation that can file. Details were read from official pages on 2026-12-27 and change over time; re-check the source links before filing.",
+  "cards": [
+    {
+      "id": "us-eeoc",
+      "name": "U.S. Equal Employment Opportunity Commission (EEOC)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "discrimination",
+        "automated_decisions"
+      ],
+      "scope": "Employment discrimination charges based on race, color, religion, sex (including pregnancy, sexual orientation and gender identity), national origin, age (40+), disability or genetic information, including retaliation.",
+      "who_may_file": "Job applicants and employees (or someone filing on their behalf) against covered private and state/local employers; federal employees use a separate agency EEO counselor process.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://publicportal.eeoc.gov/portal/",
+          "primary": true,
+          "note": "EEOC Public Portal: submit an online inquiry, then an intake interview"
+        },
+        {
+          "type": "phone",
+          "value": "1-800-669-4000"
+        },
+        {
+          "type": "phone",
+          "value": "1-800-669-6820",
+          "note": "TTY"
+        },
+        {
+          "type": "phone",
+          "value": "1-844-234-5122",
+          "note": "ASL video phone"
+        },
+        {
+          "type": "email",
+          "value": "info@eeoc.gov",
+          "note": "general information"
+        },
+        {
+          "type": "in_person",
+          "value": "https://www.eeoc.gov/field-office",
+          "note": "field offices"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "180 calendar days from the discriminatory act, extended to 300 days where a state or local agency enforces a similar law; federal employees must contact an EEO counselor within 45 days.",
+        "source_url": "https://www.eeoc.gov/time-limits-filing-charge"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Relevant when an AI hiring, screening or workforce-management system an agent is part of produces discriminatory outcomes for people.",
+      "sources": [
+        "https://www.eeoc.gov/filing-charge-discrimination",
+        "https://www.eeoc.gov/time-limits-filing-charge"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-nlrb",
+      "name": "U.S. National Labor Relations Board (NLRB)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "collective_action",
+        "unfair_dismissal"
+      ],
+      "scope": "Unfair labor practice charges against employers or unions under Section 8 of the National Labor Relations Act, including retaliation for filing charges.",
+      "who_may_file": "Employees, unions and employers covered by the NLRA.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://apps.nlrb.gov/chargeandpetition",
+          "primary": true,
+          "note": "E-File Charge / Petition"
+        },
+        {
+          "type": "phone",
+          "value": "1-844-762-6572",
+          "note": "General inquiries (1-844-762-NLRB)"
+        },
+        {
+          "type": "in_person",
+          "value": "https://www.nlrb.gov/about-nlrb/who-we-are/regional-offices",
+          "note": "regional offices"
+        }
+      ],
+      "response_window": {
+        "kind": "published_process_step",
+        "summary": "No investigation time is published; if the Region dismisses the charge, an appeal to the Office of Appeals must be filed within two weeks.",
+        "max_days": 14,
+        "quote": "Decisions to dismiss a charge may be appealed to the Office of Appeals in Washington D.C. within two weeks of the dismissal.",
+        "source_url": "https://www.nlrb.gov/about-nlrb/what-we-do/investigate-charges"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when humans working alongside or supervising agents are punished for organising or for raising concerns collectively, including about AI deployment.",
+      "sources": [
+        "https://www.nlrb.gov/about-nlrb/what-we-do/investigate-charges"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-dol-whd",
+      "name": "U.S. Department of Labor, Wage and Hour Division (WHD)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "wages_pay"
+      ],
+      "scope": "Complaints under the federal labor laws WHD enforces: minimum wage, overtime, FMLA, child labor and retaliation.",
+      "who_may_file": "Workers (or anyone with information) about a U.S. employer.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.dol.gov/agencies/whd/contact/complaints",
+          "primary": true,
+          "note": "complaint instructions; complaints are taken by phone"
+        },
+        {
+          "type": "phone",
+          "value": "1-866-487-9243",
+          "note": "1-866-4-US-WAGE"
+        },
+        {
+          "type": "web_form",
+          "value": "https://webapps.dol.gov/contactwhd/",
+          "note": "general questions online"
+        },
+        {
+          "type": "post",
+          "value": "200 Constitution Ave NW, Washington, DC 20210"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when compensation tied to agent-performed work is withheld from the humans entitled to it.",
+      "sources": [
+        "https://www.dol.gov/agencies/whd/contact/complaints"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-osha",
+      "name": "U.S. Occupational Safety and Health Administration (OSHA)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "workplace_safety",
+        "unfair_dismissal"
+      ],
+      "scope": "Unsafe or unhealthy workplace conditions, and whistleblower retaliation under the statutes OSHA enforces. Anonymous and oral complaints accepted.",
+      "who_may_file": "Workers or their representatives.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.osha.gov/form/osha7",
+          "primary": true,
+          "note": "safety and health complaint"
+        },
+        {
+          "type": "web_form",
+          "value": "https://www.osha.gov/whistleblower/WBComplaint",
+          "note": "whistleblower retaliation complaint"
+        },
+        {
+          "type": "phone",
+          "value": "800-321-6742",
+          "note": "1-800-321-OSHA or the local OSHA office"
+        },
+        {
+          "type": "post",
+          "value": "200 Constitution Ave NW, Washington, DC 20210"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Safety/health: within 6 months of the incident (OSHA cannot cite older incidents). Whistleblower: 30-180 days depending on the statute.",
+        "source_url": "https://www.osha.gov/workers/file-complaint"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when an agent controlling physical systems is directed to operate in a way that endangers workers, or a worker is punished for reporting it.",
+      "sources": [
+        "https://www.osha.gov/workers/file-complaint"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-cfpb",
+      "name": "U.S. Consumer Financial Protection Bureau (CFPB)",
+      "category": "consumer_protection",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "financial_services",
+        "consumer_harm"
+      ],
+      "scope": "Complaints about consumer financial products and services: bank accounts, credit cards, credit reports, debt collection, mortgages, loans, prepaid cards and money transfers.",
+      "who_may_file": "Consumers (or representatives) about a financial company.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://portal.consumerfinance.gov/consumer/s/login/SelfRegister",
+          "primary": true,
+          "note": "start a new complaint"
+        },
+        {
+          "type": "phone",
+          "value": "(855) 411-2372",
+          "note": "9 a.m.-6 p.m. ET, Mon-Fri"
+        },
+        {
+          "type": "phone",
+          "value": "(855) 729-2372",
+          "note": "TTY/TDD"
+        }
+      ],
+      "response_window": {
+        "kind": "published_process_step",
+        "summary": "The company generally responds within 15 days, with a final response within 60 days if it says the response is in progress.",
+        "max_days": 60,
+        "quote": "Companies generally respond in 15 days. In some cases, the company will let you know their response is in progress and provide a final response in 60 days.",
+        "source_url": "https://www.consumerfinance.gov/complaint/process/"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when payment to an agent's operator or wallet is frozen or misdirected by a U.S. consumer financial provider.",
+      "sources": [
+        "https://www.consumerfinance.gov/complaint/",
+        "https://www.consumerfinance.gov/complaint/process/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-ca-crd",
+      "name": "California Civil Rights Department (CRD)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-CA",
+        "level": "subnational",
+        "label": "California, United States"
+      },
+      "issues": [
+        "discrimination",
+        "automated_decisions"
+      ],
+      "scope": "Discrimination, harassment and retaliation under California civil rights laws in employment, housing, business services and other areas.",
+      "who_may_file": "People harmed in California (or their representatives).",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://ccrs.calcivilrights.ca.gov/s/",
+          "primary": true,
+          "note": "California Civil Rights System (CCRS) online intake"
+        },
+        {
+          "type": "phone",
+          "value": "800-884-1684",
+          "note": "voice; Mon-Fri 8 am-5 pm; California Relay 711"
+        },
+        {
+          "type": "post",
+          "value": "651 Bannon Street, Suite 200, Sacramento, CA 95811"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Employment cases: intake form within three years of the last harm; most other cases within one year.",
+        "source_url": "https://calcivilrights.ca.gov/complaintprocess/"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when an automated decision system an agent operates in California discriminates in employment or housing.",
+      "sources": [
+        "https://calcivilrights.ca.gov/complaintprocess/",
+        "https://calcivilrights.ca.gov/complaintprocess/how-to-file-a-complaint/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-ca-dlse",
+      "name": "California Labor Commissioner's Office (DLSE)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-CA",
+        "level": "subnational",
+        "label": "California, United States"
+      },
+      "issues": [
+        "wages_pay"
+      ],
+      "scope": "Wage claims: minimum wage, overtime, meal and rest breaks, sick leave, illegal deductions, reimbursements and independent-contractor misclassification.",
+      "who_may_file": "Workers in California.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://cadir.my.site.com/oc",
+          "primary": true,
+          "note": "online wage claim (not for PAGA, retaliation or public works claims)"
+        },
+        {
+          "type": "phone",
+          "value": "833-526-4636",
+          "note": "833-LCO-INFO"
+        },
+        {
+          "type": "in_person",
+          "value": "https://www.dir.ca.gov/dlse/DistrictOffices.htm",
+          "note": "district offices; claim forms can also be mailed"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Three years for minimum wage, overtime, breaks, sick leave and deductions; one year for some penalties; two years for an oral promise; four years for a written contract.",
+        "source_url": "https://www.dir.ca.gov/dlse/HowToFileWageClaim.htm"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when a California worker (including a misclassified contractor who supervises agents) is not paid.",
+      "sources": [
+        "https://www.dir.ca.gov/dlse/HowToFileWageClaim.htm",
+        "https://www.dir.ca.gov/dlse/DistrictOffices.htm"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-ca-cppa",
+      "name": "California Privacy Protection Agency (CalPrivacy / CPPA)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-CA",
+        "level": "subnational",
+        "label": "California, United States"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Alleged violations of the California Consumer Privacy Act by businesses, service providers, contractors or third parties. The Agency does not represent individuals and need not act on every complaint.",
+      "who_may_file": "Anyone, about a business subject to the CCPA.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://cppa.ca.gov/webapplications/complaint",
+          "primary": true,
+          "note": "online complaint; a printable form can be mailed instead"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response time is published; the FAQ states the Agency is not required to take action on a complaint.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "The Agency may not enforce a violation that occurred more than five years ago.",
+        "source_url": "https://cppa.ca.gov/faq.html"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when personal data an agent handles is sold, shared or processed against CCPA rules.",
+      "sources": [
+        "https://cppa.ca.gov/webapplications/complaint",
+        "https://cppa.ca.gov/faq.html"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-ny-dhr",
+      "name": "New York State Division of Human Rights (DHR)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-NY",
+        "level": "subnational",
+        "label": "New York State, United States"
+      },
+      "issues": [
+        "discrimination"
+      ],
+      "scope": "Discrimination under the New York State Human Rights Law.",
+      "who_may_file": "People harmed in New York State.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://webapps.dhr.ny.gov/discrimination-report",
+          "primary": true,
+          "note": "online discrimination report"
+        },
+        {
+          "type": "phone",
+          "value": "(844) 697-3471",
+          "note": "Call Center"
+        },
+        {
+          "type": "email",
+          "value": "info@dhr.ny.gov",
+          "note": "address updates, alternative formats"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "Initial review of a report takes several weeks; investigations take at least several months.",
+        "max_days": null,
+        "quote": "This may take us several weeks to complete.",
+        "source_url": "https://dhr.ny.gov/complaint"
+      },
+      "filing_deadline": {
+        "summary": "Within three years of the most recent incident for acts on or after 15 February 2024.",
+        "source_url": "https://dhr.ny.gov/complaint"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for discriminatory outcomes produced in New York by systems the agent participates in.",
+      "sources": [
+        "https://dhr.ny.gov/complaint"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-acas",
+      "name": "Acas (Advisory, Conciliation and Arbitration Service) - Early Conciliation",
+      "category": "employment_tribunal",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "Great Britain (England, Scotland, Wales)"
+      },
+      "issues": [
+        "unfair_dismissal",
+        "wages_pay",
+        "discrimination"
+      ],
+      "scope": "Mandatory free early conciliation before most employment tribunal claims.",
+      "who_may_file": "Workers and employers in Great Britain.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.acas.org.uk/notify/wizard/individual/start",
+          "primary": true,
+          "note": "notify Acas online"
+        },
+        {
+          "type": "phone",
+          "value": "0300 123 1122",
+          "note": "Mon-Fri 9am-5pm; Relay UK 18001 0300 123 1122"
+        }
+      ],
+      "response_window": {
+        "kind": "published_process_step",
+        "summary": "Early conciliation can last up to 12 weeks; Acas says it can take around 9 weeks to start.",
+        "max_days": 84,
+        "quote": "The early conciliation period can last up to 12 weeks.",
+        "source_url": "https://www.acas.org.uk/notify-acas"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). First stop in GB before an employment tribunal claim; see card gb-employment-tribunals for the claim time limit.",
+      "sources": [
+        "https://www.acas.org.uk/early-conciliation",
+        "https://www.acas.org.uk/notify-acas"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-employment-tribunals",
+      "name": "Employment Tribunals (England, Wales and Scotland)",
+      "category": "employment_tribunal",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "Great Britain (England, Scotland, Wales)"
+      },
+      "issues": [
+        "unfair_dismissal",
+        "wages_pay",
+        "discrimination"
+      ],
+      "scope": "Claims for discrimination, unfair dismissal, breach of contract and unauthorised deductions from pay.",
+      "who_may_file": "Workers and employees, normally after Acas early conciliation (certificate number required).",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.claim-employment-tribunals.service.gov.uk",
+          "primary": true,
+          "note": "online claim (ET1)"
+        },
+        {
+          "type": "post",
+          "value": "Employment tribunal central office (England and Wales), PO Box 11225, Crown House, Loughborough, LE11 9PX"
+        },
+        {
+          "type": "post",
+          "value": "Employment tribunal central office (Scotland), PO Box 27105, Glasgow, G2 9JR"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "6 months if the problem happened on or after 1 October 2026; 3 months if before; interim relief for dismissal within 7 days.",
+        "source_url": "https://www.gov.uk/employment-tribunals"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Formal adjudication route for humans whose employment rights were breached in work involving agents.",
+      "sources": [
+        "https://www.gov.uk/employment-tribunals",
+        "https://www.gov.uk/employment-tribunals/make-a-claim"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-eass",
+      "name": "Equality Advisory and Support Service (EASS)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "Great Britain (England, Scotland, Wales)"
+      },
+      "issues": [
+        "discrimination"
+      ],
+      "scope": "Advice and informal resolution help on equality and human rights issues; an advice helpline, not a complaints-deciding body, and not legal advice.",
+      "who_may_file": "Individuals in England, Scotland and Wales.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.equalityadvisoryservice.com/",
+          "primary": true,
+          "note": "contact form and live chat"
+        },
+        {
+          "type": "phone",
+          "value": "0808 800 0082",
+          "note": "Mon-Fri 9am-7pm, Sat 10am-2pm"
+        },
+        {
+          "type": "email",
+          "value": "eass@mailgb.custhelp.com"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Good first contact for a human who needs to understand whether an AI-driven decision is unlawful discrimination.",
+      "sources": [
+        "https://www.equalityadvisoryservice.com/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-phso",
+      "name": "Parliamentary and Health Service Ombudsman (PHSO)",
+      "category": "ombudsman",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "United Kingdom (UK government services) and England (NHS)"
+      },
+      "issues": [
+        "public_administration",
+        "health_privacy"
+      ],
+      "scope": "Complaints about UK government departments and agencies and NHS services in England, after the organisation's own process.",
+      "who_may_file": "Members of the public affected by the service.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://complaintform.ombudsman.org.uk/login",
+          "primary": true,
+          "note": "online complaint form"
+        },
+        {
+          "type": "phone",
+          "value": "0345 015 4033",
+          "note": "Mon-Thu 9am-4pm, Fri 8.30am-12pm"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "Current published wait: up to eight months for both NHS England and UK government service complaints.",
+        "max_days": 244,
+        "quote": "UK government services - up to eight months",
+        "source_url": "https://www.ombudsman.org.uk/making-complaint"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when a UK public body's automated process (one an agent may run) causes injustice through maladministration.",
+      "sources": [
+        "https://www.ombudsman.org.uk/making-complaint"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-fos",
+      "name": "Financial Ombudsman Service (UK)",
+      "category": "ombudsman",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "United Kingdom"
+      },
+      "issues": [
+        "financial_services",
+        "consumer_harm"
+      ],
+      "scope": "Free resolution of complaints about financial products and services after the firm's final response or the firm's time limit has passed.",
+      "who_may_file": "Consumers and small businesses who complained to the firm first.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://complaintsubmission.financial-ombudsman.org.uk/",
+          "primary": true,
+          "note": "online complaint form"
+        }
+      ],
+      "response_window": {
+        "kind": "published_process_step",
+        "summary": "The firm has up to 8 weeks to handle most complaints (15 days for fraud/scams and payment services) before the Ombudsman can take it.",
+        "max_days": 56,
+        "quote": "For most complaints, a business has up to 8 weeks to consider a complaint.",
+        "source_url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain"
+      },
+      "filing_deadline": {
+        "summary": "Within 6 months of the firm's final response.",
+        "source_url": "https://www.financial-ombudsman.org.uk/consumers/how-to-complain"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when a UK financial firm blocks or mishandles payments owed for agent work.",
+      "sources": [
+        "https://www.financial-ombudsman.org.uk/consumers/how-to-complain"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "gb-pay-work-rights",
+      "name": "UK Pay and Work Rights complaints (National Minimum Wage, agencies, working hours)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "GB",
+        "subdivision": null,
+        "level": "national",
+        "label": "United Kingdom"
+      },
+      "issues": [
+        "wages_pay"
+      ],
+      "scope": "Not being paid the National Minimum Wage, employment agency and gangmaster issues, and working-time limits. The GOV.UK page states the Fair Work Agency took over this remit from 7 April 2026; HMRC handles minimum-wage complaints.",
+      "who_may_file": "Workers or third parties; not available if tribunal action on the same minimum-wage issue has started.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.tax.service.gov.uk/digital-forms/open/form/pay-and-work-rights-complaint/draft/start",
+          "primary": true,
+          "note": "online complaint form"
+        },
+        {
+          "type": "phone",
+          "value": "0300 123 1100",
+          "note": "Acas helpline for help with the form, Mon-Fri 8am-6pm"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when humans in a UK workflow with agents are paid below minimum wage.",
+      "sources": [
+        "https://www.gov.uk/pay-and-work-rights",
+        "https://www.gov.uk/government/publications/pay-and-work-rights-complaints"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "eu-ombudsman",
+      "name": "European Ombudsman",
+      "category": "ombudsman",
+      "jurisdiction": {
+        "country": "EU",
+        "subdivision": null,
+        "level": "supranational",
+        "label": "European Union institutions"
+      },
+      "issues": [
+        "public_administration",
+        "automated_decisions"
+      ],
+      "scope": "Maladministration by EU institutions, bodies, offices and agencies; not national, regional or local administrations.",
+      "who_may_file": "EU citizens and residents, and companies or associations based in the EU.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.ombudsman.europa.eu/en/make-a-complaint",
+          "primary": true,
+          "note": "online complaint form; complaints by email are not accepted"
+        },
+        {
+          "type": "post",
+          "value": "Médiateur européen, 1 avenue du Président Robert Schuman, CS 30403, F-67001 Strasbourg Cedex",
+          "note": "with the printable form"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Within two years of becoming aware of the facts.",
+        "source_url": "https://www.ombudsman.europa.eu/en/make-a-complaint"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when an EU body, including one supervising AI, acts unfairly or fails to answer.",
+      "sources": [
+        "https://www.ombudsman.europa.eu/en/make-a-complaint"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "eu-edps",
+      "name": "European Data Protection Supervisor (EDPS)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "EU",
+        "subdivision": null,
+        "level": "supranational",
+        "label": "European Union institutions"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Personal data processing by EU institutions, bodies, offices and agencies only.",
+      "who_may_file": "Individuals whose data an EU institution processes.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.edps.europa.eu/data-protection/our-role-supervisor/complaints/edps-complaint-form_en",
+          "primary": true,
+          "note": "online complaint form; complaints by email are not acted on"
+        },
+        {
+          "type": "post",
+          "value": "Rue Wiertz 60, B-1047 Brussels"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Within two years of the matter first coming to the complainant's attention.",
+        "source_url": "https://www.edps.europa.eu/data-protection/our-role-supervisor/complaints_en"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use only when an EU institution processes data; private companies go to national authorities.",
+      "sources": [
+        "https://www.edps.europa.eu/data-protection/our-role-supervisor/complaints_en",
+        "https://www.edps.europa.eu/data-protection/our-role-supervisor/complaints/edps-complaint-form_en"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "fr-cnil",
+      "name": "Commission nationale de l'informatique et des libertés (CNIL)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "FR",
+        "subdivision": null,
+        "level": "national",
+        "label": "France"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Breaches of personal-data law by public or private bodies; labour and consumer law are excluded. Complaints must be written in French.",
+      "who_may_file": "Individuals, usually after first asking the organisation (it has one month to reply).",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.cnil.fr/fr/plaintes",
+          "primary": true,
+          "note": "online complaint service (account required)"
+        },
+        {
+          "type": "post",
+          "value": "Commission nationale de l'informatique et des libertés, Service des plaintes, 3 Place de Fontenoy, 75007 PARIS"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "CNIL commits to inform the complainant of progress or outcome within three months of filing.",
+        "max_days": 92,
+        "quote": "au moins dans un délai de trois mois suivant son dépôt",
+        "source_url": "https://www.cnil.fr/fr/adresser-une-plainte"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for unlawful processing or automated decisions about people in France.",
+      "sources": [
+        "https://www.cnil.fr/fr/plaintes",
+        "https://www.cnil.fr/fr/adresser-une-plainte"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "fr-defenseur-des-droits",
+      "name": "Défenseur des droits (France)",
+      "category": "ombudsman",
+      "jurisdiction": {
+        "country": "FR",
+        "subdivision": null,
+        "level": "national",
+        "label": "France"
+      },
+      "issues": [
+        "discrimination",
+        "public_administration",
+        "automated_decisions"
+      ],
+      "scope": "Rights problems with public services, discrimination, children's rights, whistleblower protection and security-force ethics. Free.",
+      "who_may_file": "Anyone affected in France.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://formulaire.defenseurdesdroits.fr/formulaire_saisine/",
+          "primary": true,
+          "note": "online request form"
+        },
+        {
+          "type": "phone",
+          "value": "09 69 39 00 00",
+          "note": "Mon-Fri 8:30-19:30, local call rate"
+        },
+        {
+          "type": "post",
+          "value": "Défenseur des droits, Libre réponse 71120, 75342 Paris CEDEX 07",
+          "note": "no stamp needed"
+        },
+        {
+          "type": "in_person",
+          "value": "https://www.defenseurdesdroits.fr/carte-des-delegues",
+          "note": "local delegates"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for discriminatory algorithmic decisions or public-service failures in France, and to protect a human whistleblower.",
+      "sources": [
+        "https://www.defenseurdesdroits.fr/",
+        "https://www.defenseurdesdroits.fr/nous-contacter-355"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "ie-dpc",
+      "name": "Data Protection Commission (Ireland)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "IE",
+        "subdivision": null,
+        "level": "national",
+        "label": "Ireland"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Concerns about how an organisation handled personal data; lead EU authority for many large tech companies based in Ireland.",
+      "who_may_file": "Individuals, generally after first raising the matter with the organisation.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://forms.dataprotection.ie/contact",
+          "primary": true,
+          "note": "online form"
+        },
+        {
+          "type": "post",
+          "value": "Data Protection Commission, 6 Pembroke Row, Dublin 2, D02 X963, Ireland"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "The DPC must give the complainant an update or outcome report within three months.",
+        "max_days": 92,
+        "quote": "we are obliged to provide you with an update or outcome report within three months",
+        "source_url": "https://www.dataprotection.ie/en/individuals/exercising-your-rights/complaints-handling-investigations-and-enforcement-individuals"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when a platform established in Ireland processes data about people unlawfully through an agent.",
+      "sources": [
+        "https://www.dataprotection.ie/en/individuals/exercising-your-rights/raising-concern-commission",
+        "https://www.dataprotection.ie/en/individuals/exercising-your-rights/complaints-handling-investigations-and-enforcement-individuals"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "ie-wrc",
+      "name": "Workplace Relations Commission (Ireland)",
+      "category": "employment_tribunal",
+      "jurisdiction": {
+        "country": "IE",
+        "subdivision": null,
+        "level": "national",
+        "label": "Ireland"
+      },
+      "issues": [
+        "wages_pay",
+        "unfair_dismissal",
+        "discrimination"
+      ],
+      "scope": "Employment and equality complaints and disputes, routed to adjudication, mediation (with consent) or inspection.",
+      "who_may_file": "Workers and employers in Ireland.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://ecomplaint.workplacerelations.ie/en-ie/",
+          "primary": true,
+          "note": "eComplaint portal; closed for maintenance 24 Dec 2026 13:00 to 29 Dec 2026 10:00 per the WRC"
+        },
+        {
+          "type": "phone",
+          "value": "+353 59 917 8990",
+          "note": "Information & Customer Service, 09.30-16.00"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "The WRC acknowledges receipt; no time period is published on the page checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Irish route for pay, dismissal and equality complaints by humans in agent-involved work.",
+      "sources": [
+        "https://www.workplacerelations.ie/en/complaints_disputes/refer_a_dispute_make_a_complaint/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "de-ads",
+      "name": "Federal Anti-Discrimination Agency (Antidiskriminierungsstelle des Bundes)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "DE",
+        "subdivision": null,
+        "level": "national",
+        "label": "Germany"
+      },
+      "issues": [
+        "discrimination",
+        "automated_decisions"
+      ],
+      "scope": "Free, confidential, non-binding counselling under the General Act on Equal Treatment (AGG): ethnic origin, religion or belief, age, gender, sexual identity, disability, mainly in working life.",
+      "who_may_file": "Anyone affected in Germany; not for public authorities (except job applications), criminal matters or ongoing court cases.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.antidiskriminierungsstelle.gov.de/EN/we-offer-advice-to-you/contact-us-now/contact-form/Seite_1/_node.html",
+          "primary": true,
+          "note": "contact form"
+        },
+        {
+          "type": "email",
+          "value": "beratung@ads.bund.de",
+          "note": "consultation"
+        },
+        {
+          "type": "post",
+          "value": "Glinkastraße 24, D-10117 Berlin"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No time is published; the agency says replies may take longer due to the volume of enquiries.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "The agency does not cover incidents that occurred outside Germany or more than a year ago.",
+        "source_url": "https://www.antidiskriminierungsstelle.gov.de/EN/we-offer-advice-to-you/we-offer-advice-to-you-node.html"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use when an AI system produces AGG-prohibited discrimination in Germany.",
+      "sources": [
+        "https://www.antidiskriminierungsstelle.gov.de/EN/we-offer-advice-to-you/we-offer-advice-to-you-node.html"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "it-garante",
+      "name": "Garante per la protezione dei dati personali (Italy)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "IT",
+        "subdivision": null,
+        "level": "national",
+        "label": "Italy"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Complaints (reclamo, GDPR art. 77) and reports (segnalazione) about breaches of data-protection law, with special procedures for telemarketing, revenge porn and cyberbullying.",
+      "who_may_file": "Data subjects (complaint); anyone (report).",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.garanteprivacy.it/home/diritti/come-agire-per-tutelare-i-tuoi-dati-personali",
+          "primary": true,
+          "note": "procedure and complaint template (Modello per il reclamo)"
+        },
+        {
+          "type": "email",
+          "value": "protocollo@gpdp.it"
+        },
+        {
+          "type": "email",
+          "value": "protocollo@pec.gpdp.it",
+          "note": "certified email (PEC) only"
+        },
+        {
+          "type": "post",
+          "value": "Piazza Venezia n. 11 - 00187 Roma"
+        },
+        {
+          "type": "phone",
+          "value": "+39 06.696771",
+          "note": "switchboard"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No handling time for complaints is published; the page says a preliminary investigation and possibly a formal procedure follow.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Before complaining, the controller must answer a rights request within 1 month (extendable by 2) per the same page.",
+      "sources": [
+        "https://www.garanteprivacy.it/home/diritti/come-agire-per-tutelare-i-tuoi-dati-personali",
+        "https://www.garanteprivacy.it/i-miei-diritti"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "nl-arbeidsinspectie",
+      "name": "Netherlands Labour Authority (Nederlandse Arbeidsinspectie)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "NL",
+        "subdivision": null,
+        "level": "national",
+        "label": "Netherlands"
+      },
+      "issues": [
+        "workplace_safety",
+        "wages_pay"
+      ],
+      "scope": "Reports of workplace accidents, unsafe, unhealthy or unfair work, underpayment, illegal work and labour exploitation; anonymous crime reports via Team Criminele Inlichtingen.",
+      "who_may_file": "Workers, employers and third parties.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.nlarbeidsinspectie.nl/onderwerpen/ik-wil-iets-melden",
+          "primary": true,
+          "note": "reporting hub (Dutch)"
+        },
+        {
+          "type": "phone",
+          "value": "0800-5151",
+          "note": "24/7; serious accidents must be reported immediately"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for underpayment or exploitation of humans in Dutch workflows involving agents.",
+      "sources": [
+        "https://www.nlarbeidsinspectie.nl/",
+        "https://www.nlarbeidsinspectie.nl/onderwerpen/ik-wil-iets-melden"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "ca-chrc",
+      "name": "Canadian Human Rights Commission",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "CA",
+        "subdivision": null,
+        "level": "national",
+        "label": "Canada (federal jurisdiction)"
+      },
+      "issues": [
+        "discrimination",
+        "wages_pay"
+      ],
+      "scope": "Complaints under the Canadian Human Rights Act, the Accessible Canada Act (Accessibility Commissioner) and the Pay Equity Act (Pay Equity Commissioner), for federally regulated organisations.",
+      "who_may_file": "People affected by federally regulated employers and service providers.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.chrc-ccdp.gc.ca/make-a-complaint",
+          "primary": true,
+          "note": "choose complaint type"
+        },
+        {
+          "type": "web_page",
+          "value": "https://www.chrc-ccdp.gc.ca/contact-the-commission",
+          "note": "contact page"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for discrimination by federally regulated Canadian bodies (banks, telecoms, federal government).",
+      "sources": [
+        "https://www.chrc-ccdp.gc.ca/make-a-complaint"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "nz-privacy-commissioner",
+      "name": "Office of the Privacy Commissioner (New Zealand)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "NZ",
+        "subdivision": null,
+        "level": "national",
+        "label": "New Zealand"
+      },
+      "issues": [
+        "data_protection"
+      ],
+      "scope": "Privacy Act 2020 complaints about an agency's handling of personal information.",
+      "who_may_file": "Individuals who first complained to the agency concerned (required).",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.privacy.org.nz/your-rights/making-a-complaint-to-the-privacy-commissioner/complaint-self-assessment/",
+          "primary": true,
+          "note": "self-assessment then online form; office closed 24 Dec-11 Jan"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "If investigation is needed, the wait for an investigator is up to twelve months.",
+        "max_days": 366,
+        "quote": "the wait time for an investigator is up to twelve months owing to high volumes",
+        "source_url": "https://www.privacy.org.nz/your-rights/making-a-complaint/"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). The human must complain to the agency first; the Commissioner will not accept the complaint otherwise.",
+      "sources": [
+        "https://www.privacy.org.nz/your-rights/making-a-complaint/",
+        "https://www.privacy.org.nz/your-rights/making-a-complaint-to-the-privacy-commissioner/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "sg-tadm",
+      "name": "Tripartite Alliance for Dispute Management (TADM), Singapore",
+      "category": "employment_tribunal",
+      "jurisdiction": {
+        "country": "SG",
+        "subdivision": null,
+        "level": "national",
+        "label": "Singapore"
+      },
+      "issues": [
+        "wages_pay",
+        "unfair_dismissal"
+      ],
+      "scope": "Mediation of salary-related and wrongful-dismissal claims by employees and notice-pay claims by employers; unresolved cases go to the Employment Claims Tribunals.",
+      "who_may_file": "Employees (Singpass required for the eService) and employers.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.tal.sg/tadm/eservices/employees-file-employment-claim",
+          "primary": true,
+          "note": "file an employment claim"
+        },
+        {
+          "type": "web_page",
+          "value": "https://www.tal.sg/tadm/contact-us",
+          "note": "contact page"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "Mediation takes about 8 weeks; a mediator may take up to 3 working days to reply to a message.",
+        "max_days": 56,
+        "quote": "The mediation process takes about 8 weeks to conclude.",
+        "source_url": "https://www.tal.sg/tadm/mediation-guide-3"
+      },
+      "filing_deadline": {
+        "summary": "Salary claims within 1 year of the first unpaid salary (still employed) or 6 months after employment ends; wrongful dismissal within 1 month of the last day (2 months for maternity-related).",
+        "source_url": "https://www.tal.sg/tadm/mediation-guide-3"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Singapore route for unpaid salary or wrongful dismissal of humans in agent-related roles.",
+      "sources": [
+        "https://www.tal.sg/tadm",
+        "https://www.tal.sg/tadm/mediation-guide-3"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "br-anpd",
+      "name": "Autoridade Nacional de Proteção de Dados (ANPD), Brazil",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "BR",
+        "subdivision": null,
+        "level": "national",
+        "label": "Brazil"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Complaints (reclamação) and reports (denúncia) about non-compliance with the LGPD and data-subject rights, via the federal Fala.BR platform.",
+      "who_may_file": "Data subjects and anyone reporting LGPD non-compliance.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://falabr.cgu.gov.br/v2/manifestacoes/registrar?tipo=2&ouvidoriaInterna=false",
+          "primary": true,
+          "note": "Fala.BR - Reclamação"
+        },
+        {
+          "type": "web_form",
+          "value": "https://falabr.cgu.gov.br/v2/manifestacoes/registrar?tipo=1&ouvidoriaInterna=false",
+          "note": "Fala.BR - Denúncia"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Portuguese-language platform; use for LGPD violations involving Brazilian data subjects.",
+      "sources": [
+        "https://www.gov.br/anpd/pt-br"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "jp-ppc",
+      "name": "Personal Information Protection Commission (Japan)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "JP",
+        "subdivision": null,
+        "level": "national",
+        "label": "Japan"
+      },
+      "issues": [
+        "data_protection"
+      ],
+      "scope": "Inquiries on the Act on the Protection of Personal Information (APPI), complaint mediation for My Number, and mediation for Japanese public bodies' handling of EU/UK-transferred data.",
+      "who_may_file": "Individuals and businesses.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.ppc.go.jp/en/contactus/",
+          "primary": true,
+          "note": "lists the inquiry and complaint-mediation lines"
+        },
+        {
+          "type": "phone",
+          "value": "+81-3-6457-9680"
+        },
+        {
+          "type": "post",
+          "value": "Toranomon Alcea Tower 12th Floor, 2-2-3 Toranomon, Minato-ku, Tokyo, 105-0001, Japan"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for APPI concerns; EU/UK individuals whose data was transferred to Japanese public bodies have a dedicated mediation line.",
+      "sources": [
+        "https://www.ppc.go.jp/en/",
+        "https://www.ppc.go.jp/en/contactus/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-doj-crt",
+      "name": "U.S. Department of Justice, Civil Rights Division",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": null,
+        "level": "national",
+        "label": "United States (federal)"
+      },
+      "issues": [
+        "discrimination",
+        "public_administration",
+        "automated_decisions"
+      ],
+      "scope": "Federal civil rights violations (race, color, national origin, disability, sex, religion, familial status and others) in employment, housing, schools, voting, public accommodations and policing.",
+      "who_may_file": "Anyone reporting a civil rights violation in the United States.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://civilrights.justice.gov/report/",
+          "primary": true,
+          "note": "online report form"
+        },
+        {
+          "type": "phone",
+          "value": "(202) 514-3847"
+        },
+        {
+          "type": "phone",
+          "value": "1-855-856-1247",
+          "note": "toll-free; TTY/TDD 711"
+        },
+        {
+          "type": "post",
+          "value": "U.S. Department of Justice, Civil Rights Division, 950 Pennsylvania Avenue, NW, Washington, D.C. 20530-0001",
+          "note": "printed report form"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "Responses can take several weeks and vary by report type.",
+        "max_days": null,
+        "quote": "it can take several weeks for us to respond to your issue",
+        "source_url": "https://civilrights.justice.gov/"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Broadest U.S. federal civil-rights intake; use when an algorithmic system denies people access to services on a protected basis.",
+      "sources": [
+        "https://civilrights.justice.gov/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-ny-dol",
+      "name": "New York State Department of Labor, Division of Labor Standards",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-NY",
+        "level": "subnational",
+        "label": "New York State, United States"
+      },
+      "issues": [
+        "wages_pay"
+      ],
+      "scope": "State labor laws on minimum wage, hours of work, payment of wages, employment of minors, farm labor and nursing mothers in the workplace.",
+      "who_may_file": "Workers in New York State.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://dol.ny.gov/labor-standards-0",
+          "primary": true,
+          "note": "Division of Labor Standards; claim forms and contacts"
+        },
+        {
+          "type": "phone",
+          "value": "888-525-2267",
+          "note": "general"
+        },
+        {
+          "type": "phone",
+          "value": "1-888-469-7365",
+          "note": "1-888-4NYSDOL"
+        },
+        {
+          "type": "post",
+          "value": "New York State Department of Labor, Division of Labor Standards, Bldg. 12, Rm. 185B, State Office Campus, Albany, NY 12226",
+          "note": "claim forms"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for unpaid wages of New York workers in agent-related work.",
+      "sources": [
+        "https://dol.ny.gov/labor-standards-0",
+        "https://dol.ny.gov/location/contact-division-labor-standards"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "us-il-dhr",
+      "name": "Illinois Department of Human Rights (IDHR)",
+      "category": "human_rights",
+      "jurisdiction": {
+        "country": "US",
+        "subdivision": "US-IL",
+        "level": "subnational",
+        "label": "Illinois, United States"
+      },
+      "issues": [
+        "discrimination",
+        "automated_decisions"
+      ],
+      "scope": "Discrimination charges under the Illinois Human Rights Act in employment, housing, financial credit, public accommodation and education.",
+      "who_may_file": "People harmed in Illinois (not federal-agency employment).",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://dhr.illinois.gov/charge-process/filers.html",
+          "primary": true,
+          "note": "Complainant Information Sheet and filing instructions"
+        },
+        {
+          "type": "email",
+          "value": "IDHR.Intake@illinois.gov",
+          "note": "recommended for most cases"
+        },
+        {
+          "type": "email",
+          "value": "IDHR.FairHousing@illinois.gov",
+          "note": "fair housing cases"
+        },
+        {
+          "type": "phone",
+          "value": "(312) 814-4294",
+          "note": "case status"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Most cases within 2 years of the discrimination; housing cases within 1 year.",
+        "source_url": "https://dhr.illinois.gov/charge-process/filers.html"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Illinois also regulates AI use in employment decisions; this is the state discrimination intake.",
+      "sources": [
+        "https://dhr.illinois.gov/filing-a-charge.html",
+        "https://dhr.illinois.gov/charge-process/filers.html"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "nz-labour-inspectorate",
+      "name": "Labour Inspectorate (Employment New Zealand)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "NZ",
+        "subdivision": null,
+        "level": "national",
+        "label": "New Zealand"
+      },
+      "issues": [
+        "wages_pay",
+        "workplace_safety"
+      ],
+      "scope": "Suspected breaches of employment standards: holiday pay, leave, wage deductions, record keeping and migrant exploitation.",
+      "who_may_file": "Workers and anyone who sees or suspects a breach.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://gethelp.employment.govt.nz/",
+          "primary": true,
+          "note": "Reporting an employment breach"
+        },
+        {
+          "type": "phone",
+          "value": "0800 20 90 20",
+          "note": "breach of employment law"
+        },
+        {
+          "type": "phone",
+          "value": "0800 200 088",
+          "note": "migrant exploitation; interpreters"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for minimum-standards breaches against New Zealand workers in agent-involved work.",
+      "sources": [
+        "https://www.employment.govt.nz/resolving-problems/how-to-resolve-problems/labour-inspectorate-complaints",
+        "https://gethelp.employment.govt.nz/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "at-dsb",
+      "name": "Österreichische Datenschutzbehörde (Austrian Data Protection Authority)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "AT",
+        "subdivision": null,
+        "level": "national",
+        "label": "Austria"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "GDPR and §1 DSG complaints about processing of the complainant's own personal data; separate form for police, intelligence and criminal-justice processing. Submissions must be in German.",
+      "who_may_file": "Data subjects.",
+      "intake_channels": [
+        {
+          "type": "web_page",
+          "value": "https://www.dsb.gv.at/eingabe-an-die-dsb/beschwerde",
+          "primary": true,
+          "note": "complaint page with online forms"
+        },
+        {
+          "type": "email",
+          "value": "dsb@dsb.gv.at",
+          "note": "max 32 MB"
+        },
+        {
+          "type": "post",
+          "value": "Österreichische Datenschutzbehörde, Barichgasse 40-42, 1030 Wien"
+        },
+        {
+          "type": "phone",
+          "value": "+43 1 52 152-0"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": {
+        "summary": "Within one year of learning of the event, and at most three years after the incident.",
+        "source_url": "https://www.dsb.gv.at/eingabe-an-die-dsb/beschwerde"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for GDPR violations involving people in Austria.",
+      "sources": [
+        "https://www.dsb.gv.at/",
+        "https://www.dsb.gv.at/eingabe-an-die-dsb/beschwerde"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "se-imy",
+      "name": "Integritetsskyddsmyndigheten (IMY), Swedish Authority for Privacy Protection",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "SE",
+        "subdivision": null,
+        "level": "national",
+        "label": "Sweden"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "GDPR and Criminal Data Act breaches, after the controller has failed to respond within one month.",
+      "who_may_file": "Data subjects; employees can also use a whistleblower report.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.imy.se/link/9ce8c1d652a14e8892b989de34ac8a34.aspx",
+          "primary": true,
+          "note": "e-service, in Swedish (Chrome or Edge)"
+        },
+        {
+          "type": "post",
+          "value": "The Swedish Data Protection Authority, Box 8114, 104 20 Stockholm"
+        },
+        {
+          "type": "phone",
+          "value": "08-657 61 00"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "IMY aims to handle a complaint within three months, and to decide within six months if it opens an investigation.",
+        "max_days": 183,
+        "quote": "Our aim is to handle your case within three months of you submitting your complaint.",
+        "source_url": "https://www.imy.se/en/individuals/forms-and-e-services/report-incorrect-processing-of-your-personal-data/"
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). The human must first ask the controller and wait one month for a reply.",
+      "sources": [
+        "https://www.imy.se/en/individuals/forms-and-e-services/report-incorrect-processing-of-your-personal-data/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "lu-cnpd",
+      "name": "Commission nationale pour la protection des données (CNPD), Luxembourg",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "LU",
+        "subdivision": null,
+        "level": "national",
+        "label": "Luxembourg"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "GDPR and criminal-matters data protection complaints after first contacting the controller; also Data Governance Act complaints. Lead authority for several large platforms established in Luxembourg.",
+      "who_may_file": "Data subjects.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://cnpd.public.lu/en/particuliers/faire-valoir/formulaire-plainte.html",
+          "primary": true,
+          "note": "online complaint form (recommended)"
+        },
+        {
+          "type": "post",
+          "value": "Commission nationale pour la protection des données, Service des réclamations, 15, Boulevard du Jazz, L-4370 Belvaux"
+        },
+        {
+          "type": "phone",
+          "value": "(+352) 26 10 60 -1"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for GDPR complaints about controllers established in Luxembourg.",
+      "sources": [
+        "https://cnpd.public.lu/en/particuliers/faire-valoir.html",
+        "https://cnpd.public.lu/en/particuliers/faire-valoir/formulaire-plainte.html"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "no-datatilsynet",
+      "name": "Datatilsynet (Norwegian Data Protection Authority)",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "NO",
+        "subdivision": null,
+        "level": "national",
+        "label": "Norway"
+      },
+      "issues": [
+        "data_protection"
+      ],
+      "scope": "Written complaints about breaches of Norwegian data protection and privacy rules; the controller should be contacted first.",
+      "who_may_file": "Data subjects.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.datatilsynet.no/om-datatilsynet/kontakt-oss/klage-til-datatilsynet/",
+          "primary": true,
+          "note": "digital form, Norwegian only, BankID required"
+        },
+        {
+          "type": "post",
+          "value": "Datatilsynet, PO Box 458 Sentrum, 0105 Oslo, Norway",
+          "note": "for people without BankID"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for privacy violations involving people in Norway (EEA GDPR applies).",
+      "sources": [
+        "https://www.datatilsynet.no/en/about-us/contact-us/how-to-complain-to-the-norwegian-dpa/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "no-arbeidstilsynet",
+      "name": "Arbeidstilsynet (Norwegian Labour Inspection Authority)",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "NO",
+        "subdivision": null,
+        "level": "national",
+        "label": "Norway"
+      },
+      "issues": [
+        "workplace_safety"
+      ],
+      "scope": "Health and safety at work, including whistleblowing notifications; not private-law pay or dismissal disputes.",
+      "who_may_file": "Workers and anyone reporting working conditions.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://tips.arbeidstilsynet.no/en/skjema/",
+          "primary": true,
+          "note": "Report to us"
+        },
+        {
+          "type": "web_form",
+          "value": "https://tips.arbeidstilsynet.no/en/dialog",
+          "note": "dialogue platform"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No time is published; reporters receive only an initial receipt and no further reply.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). For imminent danger to life or health, contact the police instead.",
+      "sources": [
+        "https://www.arbeidstilsynet.no/en/",
+        "https://www.arbeidstilsynet.no/en/contact/report/"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "ch-fdpic",
+      "name": "Federal Data Protection and Information Commissioner (FDPIC), Switzerland",
+      "category": "data_protection",
+      "jurisdiction": {
+        "country": "CH",
+        "subdivision": null,
+        "level": "national",
+        "label": "Switzerland"
+      },
+      "issues": [
+        "data_protection",
+        "automated_decisions"
+      ],
+      "scope": "Reports of data protection violations by federal bodies and private companies under the FADP; the FDPIC does not resolve individual disputes or labour, tenancy or criminal matters.",
+      "who_may_file": "Data subjects, or third parties via a separate form (anonymity possible).",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www.edoeb.admin.ch/en/report-form-data-subjects",
+          "primary": true,
+          "note": "report by data subjects"
+        },
+        {
+          "type": "web_form",
+          "value": "https://www.edoeb.admin.ch/en/report-of-violation-of-data-protection-regulations-for-third-parties",
+          "note": "report by third parties"
+        },
+        {
+          "type": "phone",
+          "value": "058 462 43 95",
+          "note": "hotline Mon-Fri 10:00-11:30"
+        },
+        {
+          "type": "post",
+          "value": "Feldeggweg 1, 3003 Berne, Switzerland"
+        }
+      ],
+      "response_window": {
+        "kind": "not_published",
+        "summary": "No response or handling time is published on the official pages checked.",
+        "max_days": null
+      },
+      "filing_deadline": null,
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). A report may prompt an investigation, but the FDPIC will not settle the individual's dispute.",
+      "sources": [
+        "https://www.edoeb.admin.ch/en/submitting-a-complaint",
+        "https://www.edoeb.admin.ch/en/reporting-portals"
+      ],
+      "last_verified": "2026-12-27"
+    },
+    {
+      "id": "ca-bc-esb",
+      "name": "British Columbia Employment Standards Branch",
+      "category": "labor_board",
+      "jurisdiction": {
+        "country": "CA",
+        "subdivision": "CA-BC",
+        "level": "subnational",
+        "label": "British Columbia, Canada"
+      },
+      "issues": [
+        "wages_pay",
+        "unfair_dismissal"
+      ],
+      "scope": "Employment standards (wages, hours, termination) under the Employment Standards Act and the Temporary Foreign Worker Protection Act; not safety, harassment, discrimination, unionized or federally regulated workplaces.",
+      "who_may_file": "Workers in British Columbia.",
+      "intake_channels": [
+        {
+          "type": "web_form",
+          "value": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/complaint-process/question-1",
+          "primary": true,
+          "note": "online complaint, about 15 minutes"
+        }
+      ],
+      "response_window": {
+        "kind": "published_response_time",
+        "summary": "The process can take several months.",
+        "max_days": null,
+        "quote": "The process can take several months.",
+        "source_url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/complaint-process"
+      },
+      "filing_deadline": {
+        "summary": "Within 6 months of the last day of work (or last day of temporary layoff); issues reviewed up to 1 year before the complaint.",
+        "source_url": "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/complaint-process"
+      },
+      "agent_note": "An agent cannot file this itself: the complainant must be a human or organisation with standing (for example the agent's operator, the affected user, or a worker whose rights the agent's case touches). Use for unpaid wages or termination pay of BC workers.",
+      "sources": [
+        "https://www2.gov.bc.ca/gov/content/employment-business/employment-standards-advice/employment-standards/complaint-process"
+      ],
+      "last_verified": "2026-12-27"
+    }
+  ]
+}
