@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-appeal"
+version = "0.1.0"
+description = "LangChain callback handler that turns tool denials and truncations into structured, time-boxed appeals."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["langchain", "callbacks", "agents", "appeals", "guardrails"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["langchain-core>=1.0,<2"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["langchain_appeal.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["langchain_appeal.py", "demo.py", "test_langchain_appeal.py", "README.md"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
