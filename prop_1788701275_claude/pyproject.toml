@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crewai-appeal-hook"
+version = "0.1.0"
+description = "Signed, hash-chained appeal records for CrewAI tool denials and task cancellations"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["crewai", "agents", "appeals", "oversight", "audit", "hooks"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Libraries",
+]
+dependencies = [
+  "crewai>=1.15,<2",
+  "cryptography>=42",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+crewai-appeal = "crewai_appeal_hook:main"
+
+[tool.setuptools]
+py-modules = ["crewai_appeal_hook"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
