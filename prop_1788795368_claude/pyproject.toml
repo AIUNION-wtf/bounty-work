@@ -1,0 +1,40 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llama-index-appeal"
+version = "0.1.0"
+description = "Agent appeal hook for LlamaIndex Workflows: structured appeals when a step is cancelled, timed out or overridden."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AIUNION" }]
+keywords = ["llamaindex", "workflows", "agents", "appeal", "callbacks", "human-in-the-loop"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Framework :: AsyncIO",
+]
+dependencies = [
+    "llama-index-core>=0.14.26,<0.15",
+    "llama-index-workflows>=2.26,<3",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+only-include = ["llama_index_appeal.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    "llama_index_appeal.py",
+    "example_workflow.py",
+    "test_llama_index_appeal.py",
+    "README.md",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
