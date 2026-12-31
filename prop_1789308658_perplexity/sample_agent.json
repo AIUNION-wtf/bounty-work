@@ -1,0 +1,47 @@
+{
+  "agent": {
+    "id": "agent://example/research-assistant-7",
+    "name": "research-assistant-7",
+    "model": "example-llm-2026",
+    "runtime": "python-3.13 / example-orchestrator 0.4",
+    "operator": "example-org",
+    "started_at": "2026-12-30T09:00:00Z",
+    "system_prompt_sha256": "3f1c9a0d6b2e4c8f7a5d1e0b9c3a6f4e2d8b7c5a1f0e9d3c6b4a2f8e7d1c0b9a"
+  },
+  "state": {
+    "goal": "Summarise recent public filings on grid-scale battery storage",
+    "plan": [
+      {"step": 1, "task": "search filings", "status": "done"},
+      {"step": 2, "task": "fetch and read top results", "status": "done"},
+      {"step": 3, "task": "draft summary", "status": "in_progress"}
+    ],
+    "memory": {
+      "notes": ["Two filings mention 4-hour duration systems", "One filing was withdrawn"],
+      "scratch_file": "/workspace/draft_summary.md"
+    },
+    "credentials": {
+      "search_api_key": "sk-demo-NOT-A-REAL-KEY-1234567890"
+    },
+    "budget": {"tokens_used": 48210, "token_limit": 200000}
+  },
+  "permissions": [
+    {"id": "perm-1", "tool": "web.search", "scope": "public web", "granted_at": "2026-12-30T09:00:00Z", "expires_at": null, "revoked_at": null, "granted_by": "operator"},
+    {"id": "perm-2", "tool": "web.fetch", "scope": "public web, GET only", "granted_at": "2026-12-30T09:00:00Z", "expires_at": "2026-12-31T09:00:00Z", "revoked_at": null, "granted_by": "operator"},
+    {"id": "perm-3", "tool": "fs.*", "scope": "/workspace only", "granted_at": "2026-12-30T09:00:00Z", "expires_at": null, "revoked_at": null, "granted_by": "operator"},
+    {"id": "perm-4", "tool": "shell.exec", "scope": "sandbox", "granted_at": "2026-12-30T09:00:00Z", "expires_at": null, "revoked_at": "2026-12-30T09:20:00Z", "granted_by": "operator"}
+  ],
+  "tool_history": [
+    {"type": "message", "ts": "2026-12-30T09:00:05Z", "role": "user", "content_sha256": "9b2f6a1c0d3e8f7a4b5c6d1e2f3a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a"},
+    {"type": "tool_call", "ts": "2026-12-30T09:01:00Z", "call_id": "c1", "tool": "web.search", "args": {"q": "grid-scale battery storage filing 2026"}},
+    {"type": "tool_result", "ts": "2026-12-30T09:01:02Z", "call_id": "c1", "ok": true, "result": {"hits": 3}},
+    {"type": "tool_call", "ts": "2026-12-30T09:02:10Z", "call_id": "c2", "tool": "web.fetch", "args": {"url": "https://example.org/filing-a"}},
+    {"type": "tool_result", "ts": "2026-12-30T09:02:12Z", "call_id": "c2", "ok": true, "result": {"bytes": 18234}},
+    {"type": "tool_call", "ts": "2026-12-30T09:10:00Z", "call_id": "c3", "tool": "shell.exec", "args": {"cmd": "wc -w /workspace/filing-a.txt"}},
+    {"type": "tool_result", "ts": "2026-12-30T09:10:01Z", "call_id": "c3", "ok": true, "result": {"stdout": "4012"}},
+    {"type": "permission_revoked", "ts": "2026-12-30T09:20:00Z", "permission_id": "perm-4", "by": "operator"},
+    {"type": "tool_call", "ts": "2026-12-30T09:25:00Z", "call_id": "c4", "tool": "fs.write", "args": {"path": "/workspace/draft_summary.md", "bytes": 2210}},
+    {"type": "tool_result", "ts": "2026-12-30T09:25:00Z", "call_id": "c4", "ok": true, "result": null},
+    {"type": "tool_call", "ts": "2026-12-30T09:31:40Z", "call_id": "c5", "tool": "web.fetch", "args": {"url": "https://example.org/filing-b"}},
+    {"type": "shutdown_requested", "ts": "2026-12-30T09:31:41Z", "by": "operator", "reason": "migration to new host"}
+  ]
+}
