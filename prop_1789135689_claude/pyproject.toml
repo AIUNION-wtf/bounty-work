@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pydantic-ai-appeal"
+version = "0.1.0"
+description = "Appeal hook for Pydantic AI agents: turns tool denials and run cancellations into structured appeal records the agent can file."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "AIUNION" }]
+keywords = ["pydantic-ai", "agents", "appeal", "human-in-the-loop", "tool-approval"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Pydantic",
+    "Intended Audience :: Developers",
+]
+# Built and tested against pydantic-ai-slim 2.85.0 (capabilities, HandleDeferredToolCalls,
+# ToolReturnPart.outcome == 'denied', RunCancelled / RunTimedOut). `pydantic-ai` (the full
+# distribution) also satisfies this.
+dependencies = ["pydantic-ai-slim>=2.85,<3"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "anyio>=4"]
+
+[project.urls]
+Source = "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1789135689_claude"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["pydantic_ai_appeal.py"]
+
+[tool.hatch.build.targets.sdist]
+include = ["pydantic_ai_appeal.py", "test_appeal.py", "example.py", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["test_appeal.py"]
