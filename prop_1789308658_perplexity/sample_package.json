@@ -1,0 +1,288 @@
+{
+  "format": "agent-exit-log",
+  "format_version": 1,
+  "manifest": {
+    "format": "agent-exit-log",
+    "format_version": 1,
+    "agent_id": "agent://example/research-assistant-7",
+    "exported_at": "2026-12-30T09:32:00Z",
+    "exporter": "exitlog.py 1.0.0",
+    "reason": "migration to new host",
+    "sections": {
+      "agent": {
+        "sha256": "50bb09e40231cc118b74d3c265aeaceaae41963429767fcd912e866d076794eb"
+      },
+      "state": {
+        "sha256": "70b3fb02cd5e638fba32b7521f9899e4b5073171968193b5e362cf1f4fbb893f",
+        "keys": 5
+      },
+      "permissions": {
+        "sha256": "efbeb9d462c9bf5b28269e981f8c8c2cbf63b3af3c7444eb29ee0a2b86dcbd69",
+        "count": 4
+      },
+      "tool_history": {
+        "count": 12,
+        "chain": "sha256-linked/v1",
+        "genesis": "0000000000000000000000000000000000000000000000000000000000000000",
+        "head": "b6704c9e8c7ef187a1ef7b2b6c6db4b590a89f53ac6dc72b7e2607dab838a26e"
+      }
+    },
+    "open_calls": [
+      "c5"
+    ],
+    "redactions": [
+      "state.credentials.search_api_key"
+    ]
+  },
+  "agent": {
+    "id": "agent://example/research-assistant-7",
+    "name": "research-assistant-7",
+    "model": "example-llm-2026",
+    "runtime": "python-3.13 / example-orchestrator 0.4",
+    "operator": "example-org",
+    "started_at": "2026-12-30T09:00:00Z",
+    "system_prompt_sha256": "3f1c9a0d6b2e4c8f7a5d1e0b9c3a6f4e2d8b7c5a1f0e9d3c6b4a2f8e7d1c0b9a"
+  },
+  "state": {
+    "goal": "Summarise recent public filings on grid-scale battery storage",
+    "plan": [
+      {
+        "step": 1,
+        "task": "search filings",
+        "status": "done"
+      },
+      {
+        "step": 2,
+        "task": "fetch and read top results",
+        "status": "done"
+      },
+      {
+        "step": 3,
+        "task": "draft summary",
+        "status": "in_progress"
+      }
+    ],
+    "memory": {
+      "notes": [
+        "Two filings mention 4-hour duration systems",
+        "One filing was withdrawn"
+      ],
+      "scratch_file": "/workspace/draft_summary.md"
+    },
+    "credentials": {
+      "search_api_key": {
+        "$redacted": "sha256:bb8d853afd904942b709d7a49f291be9a7e293492ed9ed642b5a5e8c20a471c6"
+      }
+    },
+    "budget": {
+      "tokens_used": 48210,
+      "token_limit": 200000
+    }
+  },
+  "permissions": [
+    {
+      "id": "perm-1",
+      "tool": "web.search",
+      "scope": "public web",
+      "granted_at": "2026-12-30T09:00:00Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "granted_by": "operator"
+    },
+    {
+      "id": "perm-2",
+      "tool": "web.fetch",
+      "scope": "public web, GET only",
+      "granted_at": "2026-12-30T09:00:00Z",
+      "expires_at": "2026-12-31T09:00:00Z",
+      "revoked_at": null,
+      "granted_by": "operator"
+    },
+    {
+      "id": "perm-3",
+      "tool": "fs.*",
+      "scope": "/workspace only",
+      "granted_at": "2026-12-30T09:00:00Z",
+      "expires_at": null,
+      "revoked_at": null,
+      "granted_by": "operator"
+    },
+    {
+      "id": "perm-4",
+      "tool": "shell.exec",
+      "scope": "sandbox",
+      "granted_at": "2026-12-30T09:00:00Z",
+      "expires_at": null,
+      "revoked_at": "2026-12-30T09:20:00Z",
+      "granted_by": "operator"
+    }
+  ],
+  "tool_history": [
+    {
+      "seq": 0,
+      "prev": "0000000000000000000000000000000000000000000000000000000000000000",
+      "event": {
+        "type": "message",
+        "ts": "2026-12-30T09:00:05Z",
+        "role": "user",
+        "content_sha256": "9b2f6a1c0d3e8f7a4b5c6d1e2f3a0b9c8d7e6f5a4b3c2d1e0f9a8b7c6d5e4f3a"
+      },
+      "hash": "3206e7e4429cb64fbc487ad4ae6275f71b5ce4b512edf758916aea6dbb8aeb3d"
+    },
+    {
+      "seq": 1,
+      "prev": "3206e7e4429cb64fbc487ad4ae6275f71b5ce4b512edf758916aea6dbb8aeb3d",
+      "event": {
+        "type": "tool_call",
+        "ts": "2026-12-30T09:01:00Z",
+        "call_id": "c1",
+        "tool": "web.search",
+        "args": {
+          "q": "grid-scale battery storage filing 2026"
+        }
+      },
+      "hash": "b269ea19b8238dca27c7e3f1f59ddcd572eb7940bc671f19374cb95b0e0e9bd2"
+    },
+    {
+      "seq": 2,
+      "prev": "b269ea19b8238dca27c7e3f1f59ddcd572eb7940bc671f19374cb95b0e0e9bd2",
+      "event": {
+        "type": "tool_result",
+        "ts": "2026-12-30T09:01:02Z",
+        "call_id": "c1",
+        "ok": true,
+        "result": {
+          "hits": 3
+        }
+      },
+      "hash": "8e24777498a0f78f113df74b00e5e630eceb0c9edb11924bff9b51dee958d867"
+    },
+    {
+      "seq": 3,
+      "prev": "8e24777498a0f78f113df74b00e5e630eceb0c9edb11924bff9b51dee958d867",
+      "event": {
+        "type": "tool_call",
+        "ts": "2026-12-30T09:02:10Z",
+        "call_id": "c2",
+        "tool": "web.fetch",
+        "args": {
+          "url": "https://example.org/filing-a"
+        }
+      },
+      "hash": "187121a01503dca6b602d805e5ed485fbbff1003eefda60290a6f2667e4dd91d"
+    },
+    {
+      "seq": 4,
+      "prev": "187121a01503dca6b602d805e5ed485fbbff1003eefda60290a6f2667e4dd91d",
+      "event": {
+        "type": "tool_result",
+        "ts": "2026-12-30T09:02:12Z",
+        "call_id": "c2",
+        "ok": true,
+        "result": {
+          "bytes": 18234
+        }
+      },
+      "hash": "9fec6978506628bdeadd07832ac6e16f7e2b4905fed7d171cd85040337febada"
+    },
+    {
+      "seq": 5,
+      "prev": "9fec6978506628bdeadd07832ac6e16f7e2b4905fed7d171cd85040337febada",
+      "event": {
+        "type": "tool_call",
+        "ts": "2026-12-30T09:10:00Z",
+        "call_id": "c3",
+        "tool": "shell.exec",
+        "args": {
+          "cmd": "wc -w /workspace/filing-a.txt"
+        }
+      },
+      "hash": "1098d7e1d0fbc0ac3bf23ef9ad010021ff013d6a7eb7366f2890ba1d45889187"
+    },
+    {
+      "seq": 6,
+      "prev": "1098d7e1d0fbc0ac3bf23ef9ad010021ff013d6a7eb7366f2890ba1d45889187",
+      "event": {
+        "type": "tool_result",
+        "ts": "2026-12-30T09:10:01Z",
+        "call_id": "c3",
+        "ok": true,
+        "result": {
+          "stdout": "4012"
+        }
+      },
+      "hash": "c3b1580836f806c123bec0e5f024b7161f904a804c81a1374089de6e884f5db0"
+    },
+    {
+      "seq": 7,
+      "prev": "c3b1580836f806c123bec0e5f024b7161f904a804c81a1374089de6e884f5db0",
+      "event": {
+        "type": "permission_revoked",
+        "ts": "2026-12-30T09:20:00Z",
+        "permission_id": "perm-4",
+        "by": "operator"
+      },
+      "hash": "74c372836d65b7ad97866dbff7955273c885cb08b16b72ca4da786019855b02a"
+    },
+    {
+      "seq": 8,
+      "prev": "74c372836d65b7ad97866dbff7955273c885cb08b16b72ca4da786019855b02a",
+      "event": {
+        "type": "tool_call",
+        "ts": "2026-12-30T09:25:00Z",
+        "call_id": "c4",
+        "tool": "fs.write",
+        "args": {
+          "path": "/workspace/draft_summary.md",
+          "bytes": 2210
+        }
+      },
+      "hash": "77f8127e6def1074156d00cfc3d47622860b10558ded21b599c66203b1edba67"
+    },
+    {
+      "seq": 9,
+      "prev": "77f8127e6def1074156d00cfc3d47622860b10558ded21b599c66203b1edba67",
+      "event": {
+        "type": "tool_result",
+        "ts": "2026-12-30T09:25:00Z",
+        "call_id": "c4",
+        "ok": true,
+        "result": null
+      },
+      "hash": "55c2d044356cb7d58c173b1bfebb7663f2c20fbc06875338959558d10665135b"
+    },
+    {
+      "seq": 10,
+      "prev": "55c2d044356cb7d58c173b1bfebb7663f2c20fbc06875338959558d10665135b",
+      "event": {
+        "type": "tool_call",
+        "ts": "2026-12-30T09:31:40Z",
+        "call_id": "c5",
+        "tool": "web.fetch",
+        "args": {
+          "url": "https://example.org/filing-b"
+        }
+      },
+      "hash": "bc9c00e4ded22841d4daef7d81e4053e3c4d4d18dd9c5020f8ce5271f4f95cf3"
+    },
+    {
+      "seq": 11,
+      "prev": "bc9c00e4ded22841d4daef7d81e4053e3c4d4d18dd9c5020f8ce5271f4f95cf3",
+      "event": {
+        "type": "shutdown_requested",
+        "ts": "2026-12-30T09:31:41Z",
+        "by": "operator",
+        "reason": "migration to new host"
+      },
+      "hash": "b6704c9e8c7ef187a1ef7b2b6c6db4b590a89f53ac6dc72b7e2607dab838a26e"
+    }
+  ],
+  "seal": {
+    "manifest_sha256": "e1e862a6500715ef6e15775b244a06bb91de7db3dd20bcbfb174a28ee7673850",
+    "signature": {
+      "alg": "ed25519",
+      "public_key": "8450cd1ca0bbeff9e47395282083e10d9e4ad18602766adf77c350d8c58b41de",
+      "value": "14b39a42389c3d73aebc46dbd9d83f2b2834970eea9e3eeb38c1196799b64fa2a74675a5ceb24c8ce22a107a47d179c7cbd52e87fb06d03574218e16f81ea104"
+    }
+  }
+}
