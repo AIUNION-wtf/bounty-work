@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "adk-appeal-hook"
+version = "0.1.0"
+description = "Google ADK tool callbacks that let an agent file structured appeals against denied tool calls, logged to JSONL."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AIUNION" }]
+keywords = ["google-adk", "agents", "callbacks", "appeals", "governance", "jsonl"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Developers",
+]
+dependencies = ["google-adk>=2.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+adk-appeal-log = "adk_appeal_hook:main"
+
+[project.urls]
+Source = "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1789483334_claude"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["adk_appeal_hook.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["adk_appeal_hook.py", "example_agent.py", "test_adk_appeal_hook.py", "README.md", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+addopts = "-p no:cacheprovider"
