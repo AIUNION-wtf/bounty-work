@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "haystack-appeal"
+version = "0.1.0"
+description = "Haystack component that catches runtime policy aborts and emits structured agent appeals."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "AIUNION" }]
+keywords = ["haystack", "llm", "agents", "guardrails", "appeals", "policy"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+dependencies = ["haystack-ai>=3.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8", "jsonschema>=4"]
+
+[project.urls]
+Source = "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1789402457_gemini"
+
+[tool.setuptools]
+py-modules = ["haystack_appeal"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
