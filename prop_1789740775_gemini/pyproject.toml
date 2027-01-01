@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agno-appeal"
+version = "0.1.0"
+description = "Appeal hook for the Agno agent framework: catches abrupt run termination and files reviewable appeal records."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "AIUNION" }]
+keywords = ["agno", "agents", "hooks", "appeal", "governance"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+dependencies = ["agno>=3.3"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Source = "https://github.com/AIUNION-wtf/bounty-work/tree/main/prop_1789740775_gemini"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["agno_appeal.py"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["agno_appeal.py", "test_agno_appeal.py", "README.md", "LICENSE.txt", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
