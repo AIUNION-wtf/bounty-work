@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smolagents-appeal"
+version = "0.1.0"
+description = "Log a structured, tamper-evident appeal record whenever a smolagents tool call is blocked or denied."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["smolagents>=1.26"]
+keywords = ["smolagents", "huggingface", "agents", "audit", "appeal", "policy"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+smolagents-appeal = "smolagents_appeal:main"
+
+[tool.setuptools]
+py-modules = ["smolagents_appeal"]
+
+[tool.pytest.ini_options]
+testpaths = ["."]
+python_files = ["test_*.py"]
