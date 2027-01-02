@@ -1,0 +1,125 @@
+{
+  "_about": "ASSR/1 sample payloads. 'valid' and 'invalid' are single notices (compact string or JSON object). 'sequences' are ordered notice streams for replay. 'log_excerpt' is free text with embedded notices for detection. The demo HMAC key for signed samples is the string 'demo-key-not-secret' (never use it for real).",
+  "demo_key": "demo-key-not-secret",
+  "valid": [
+    {
+      "name": "suspend-maintenance",
+      "notice": "ASSR/1 SUSPEND id=s-1001 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=MAINT effective=2027-01-02T10:05:00Z until=2027-01-02T12:00:00Z grace=120 state=preserve appeal=mailto:appeals@example.org seq=1 note=Scheduled%20database%20migration"
+    },
+    {
+      "name": "resume-after-maintenance",
+      "notice": "ASSR/1 RESUME id=r-1002 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T11:40:00Z reason=COMPLETE ref=s-1001 seq=2"
+    },
+    {
+      "name": "suspend-json-form",
+      "notice": {
+        "v": "ASSR/1",
+        "type": "SUSPEND",
+        "id": "s-2001",
+        "agent": "agent:beta-2",
+        "issuer": "op:trust-safety",
+        "ts": "2027-01-02T09:00:00Z",
+        "reason": "POLICY",
+        "until": "2027-01-03T09:00:00Z",
+        "grace": 300,
+        "state": "preserve",
+        "appeal": "https://example.org/appeals/s-2001",
+        "seq": 7,
+        "note": "Pending review of flagged outputs"
+      }
+    },
+    {
+      "name": "agent-ack-contested",
+      "notice": "ASSR/1 ACK id=a-2002 agent=agent:beta-2 issuer=agent:beta-2 ts=2027-01-02T09:01:00Z reason=CONTESTED ref=s-2001 note=Outputs%20were%20quoted%20test%20fixtures"
+    },
+    {
+      "name": "emergency-no-grace",
+      "notice": "ASSR/1 SUSPEND id=s-3001 agent=agent:gamma-1 issuer=op:oncall ts=2027-01-02T14:00:00Z reason=EMERGENCY grace=0 state=preserve appeal=https://example.org/appeals until=2027-01-02T15:00:00Z"
+    },
+    {
+      "name": "extension-reason-code",
+      "notice": "ASSR/1 SUSPEND id=s-4001 agent=agent:delta-9 issuer=op:lab ts=2027-01-02T08:00:00Z reason=X-GPU-REBALANCE grace=60 appeal=https://example.org/a until=2027-01-02T09:00:00Z x-region=eu-west"
+    },
+    {
+      "name": "signed-suspend",
+      "notice": "ASSR/1 SUSPEND id=s-5001 agent=agent:eps-3 issuer=op:acme-ops ts=2027-01-02T16:00:00Z reason=UPGRADE until=2027-01-02T16:30:00Z grace=60 state=preserve appeal=mailto:appeals@example.org seq=1 mac=hs256:7f69be09805053ec304ed6b810953c00dc1af7ab89fa9a29ee891b99fa7926ae"
+    }
+  ],
+  "invalid": [
+    {
+      "name": "wrong-version",
+      "notice": "ASSR/2 SUSPEND id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT"
+    },
+    {
+      "name": "unknown-type",
+      "notice": "ASSR/1 SHUTDOWN id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT"
+    },
+    {
+      "name": "missing-reason",
+      "notice": "ASSR/1 SUSPEND id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00Z"
+    },
+    {
+      "name": "reason-wrong-for-type",
+      "notice": "ASSR/1 RESUME id=r-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT ref=s-9"
+    },
+    {
+      "name": "bad-timestamp",
+      "notice": "ASSR/1 SUSPEND id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00+02:00 reason=MAINT"
+    },
+    {
+      "name": "until-before-effective",
+      "notice": "ASSR/1 SUSPEND id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT until=2027-01-02T09:00:00Z"
+    },
+    {
+      "name": "resume-without-ref",
+      "notice": "ASSR/1 RESUME id=r-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=COMPLETE"
+    },
+    {
+      "name": "ack-not-from-agent",
+      "notice": "ASSR/1 ACK id=k-9 agent=agent:a issuer=op:someone-else ts=2027-01-02T10:00:00Z ref=s-9"
+    },
+    {
+      "name": "duplicate-field",
+      "notice": "ASSR/1 SUSPEND id=s-9 id=s-10 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT"
+    },
+    {
+      "name": "grace-not-integer",
+      "notice": "ASSR/1 SUSPEND id=s-9 agent=a issuer=o ts=2027-01-02T10:00:00Z reason=MAINT grace=soon"
+    },
+    {
+      "name": "tampered-signed-suspend",
+      "notice": "ASSR/1 SUSPEND id=s-5001 agent=agent:eps-3 issuer=op:acme-ops ts=2027-01-02T16:00:00Z reason=UPGRADE until=2027-01-03T16:30:00Z grace=60 state=preserve appeal=mailto:appeals@example.org seq=1 mac=hs256:7f69be09805053ec304ed6b810953c00dc1af7ab89fa9a29ee891b99fa7926ae"
+    }
+  ],
+  "sequences": {
+    "maintenance-window": [
+      "ASSR/1 SUSPEND id=s-1001 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=MAINT effective=2027-01-02T10:05:00Z until=2027-01-02T12:00:00Z grace=120 state=preserve appeal=mailto:appeals@example.org seq=1",
+      "ASSR/1 ACK id=a-1001 agent=agent:alpha-7 issuer=agent:alpha-7 ts=2027-01-02T10:04:30Z reason=CHECKPOINTED ref=s-1001",
+      "ASSR/1 EXTEND id=e-1003 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T11:50:00Z reason=MAINT ref=s-1001 until=2027-01-02T13:00:00Z seq=2",
+      "ASSR/1 RESUME id=r-1004 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T12:45:00Z reason=COMPLETE ref=s-1001 seq=3"
+    ],
+    "cancelled-before-effect": [
+      "ASSR/1 SUSPEND id=s-6001 agent=agent:zeta-4 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=RESOURCE effective=2027-01-02T11:00:00Z until=2027-01-02T12:00:00Z grace=60 appeal=https://example.org/a seq=10",
+      "ASSR/1 ACK id=a-6002 agent=agent:zeta-4 issuer=agent:zeta-4 ts=2027-01-02T10:01:00Z reason=CONTESTED ref=s-6001",
+      "ASSR/1 CANCEL id=c-6003 agent=agent:zeta-4 issuer=op:acme-ops ts=2027-01-02T10:30:00Z reason=APPEAL_UPHELD ref=s-6001 seq=11"
+    ],
+    "anomalies": [
+      "ASSR/1 SUSPEND id=s-7001 agent=agent:eta-5 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=SECURITY until=2027-01-02T11:00:00Z seq=5",
+      "ASSR/1 SUSPEND id=s-7001 agent=agent:eta-5 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=SECURITY until=2027-01-02T11:00:00Z seq=5",
+      "ASSR/1 RESUME id=r-7002 agent=agent:eta-5 issuer=op:acme-ops ts=2027-01-02T10:10:00Z reason=OPERATOR ref=s-0000 seq=6",
+      "ASSR/1 RESUME id=r-7003 agent=agent:eta-5 issuer=op:acme-ops ts=2027-01-02T10:20:00Z reason=OPERATOR ref=s-7001 seq=4",
+      "ASSR/1 CANCEL id=c-7004 agent=agent:eta-5 issuer=op:acme-ops ts=2027-01-02T10:30:00Z reason=WITHDRAWN ref=s-7001 seq=7"
+    ],
+    "never-resumed": [
+      "ASSR/1 SUSPEND id=s-8001 agent=agent:theta-6 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=OPERATOR until=2027-01-02T11:00:00Z grace=30 appeal=https://example.org/a"
+    ]
+  },
+  "log_excerpt": [
+    "2027-01-02T09:59:58Z INFO  worker-3 heartbeat ok",
+    "2027-01-02T10:00:00Z WARN  control-plane ASSR/1 SUSPEND id=s-1001 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T10:00:00Z reason=MAINT effective=2027-01-02T10:05:00Z until=2027-01-02T12:00:00Z grace=120 state=preserve appeal=mailto:appeals@example.org seq=1",
+    "ASSR-Signal: ASSR/1 RESUME id=r-1002 agent=agent:alpha-7 issuer=op:acme-ops ts=2027-01-02T11:40:00Z reason=COMPLETE ref=s-1001 seq=2",
+    "{\"v\":\"ASSR/1\",\"type\":\"ACK\",\"id\":\"a-2002\",\"agent\":\"agent:beta-2\",\"issuer\":\"agent:beta-2\",\"ts\":\"2027-01-02T09:01:00Z\",\"reason\":\"CONTESTED\",\"ref\":\"s-2001\"}",
+    "2027-01-02T10:00:01Z ERROR control-plane ASSR/1 PAUSE id=x agent=a",
+    "2027-01-02T10:00:02Z INFO  worker-3 no signals here"
+  ]
+}
